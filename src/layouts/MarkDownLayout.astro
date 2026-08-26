@@ -11,19 +11,47 @@ const formattedDate = (date: string) =>
   });
 ---
 
-<Layout title={title}>
-  <div id='markdown' class='py-10 px-6 mx-auto max-w-7xl space-y-10'>
-    <div class='mb-8'>
-      <img
-        src={image.src}
-        class='object-cover h-80 w-full shadow-lg rounded-lg'
-        alt={image.alt}
-      />
+<Layout title={`${title} — Electricians in Phoenix`}>
+  <article class='pb-8 pt-10'>
+    <nav aria-label='Breadcrumb'>
+      <a
+        href='/blog'
+        class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
+      >
+        <span aria-hidden='true'>←</span> All guides
+      </a>
+    </nav>
+
+    <header class='mt-8'>
+      <p class='label'>{formattedDate(date)}</p>
+      <h1
+        class='mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+      >
+        {title}
+      </h1>
+    </header>
+
+    <img
+      src={image.src}
+      alt={image.alt}
+      class='mt-10 h-64 w-full rounded-2xl border border-rule object-cover sm:h-80'
+    />
+
+    <div id='markdown' class='mt-12 max-w-reading'>
+      <slot />
     </div>
-    <h1>{title}</h1>
-    <p>{formattedDate(date)}</p>
-    <hr class='my-4
-        border-zinc-500' />
-    <slot />
-  </div>
+
+    <div
+      class='mt-16 rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'
+    >
+      <p class='label'>Next step</p>
+      <h2 class='mt-4 font-display text-2xl font-extrabold tracking-tight'>
+        Find an electrician near you.
+      </h2>
+      <p class='mx-auto mt-3 max-w-reading text-[0.9375rem] text-ink-soft'>
+        Real phone numbers for local companies. No forms, no lead brokers.
+      </p>
+      <a href='/' class='btn-flame mt-7'>Browse the directory</a>
+    </div>
+  </article>
 </Layout>

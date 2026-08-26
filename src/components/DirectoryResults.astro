@@ -1,0 +1,88 @@
+---
+import FeaturedListing from '@components/FeaturedListing.astro';
+import ListingRows from '@components/ListingRows.astro';
+import Section from '@components/Section.astro';
+
+interface Props {
+  items: Record<string, any>[];
+  featured?: Record<string, any>[];
+  q?: string;
+  page: number;
+  totalItems: number;
+  totalPages: number;
+  limit: number;
+}
+
+const {
+  items,
+  featured = [],
+  q = '',
+  page,
+  totalItems,
+  totalPages,
+  limit,
+} = Astro.props;
+
+const showFeatured = featured.length > 0 && !q && page === 1;
+const featuredIds = new Set(featured.map((f) => f.id));
+// Don't print the featured company twice on the first screen.
+const rows = showFeatured ? items.filter((c) => !featuredIds.has(c.id)) : items;
+
+const count = totalItems - (showFeatured ? featuredIds.size : 0);
+const meta =
+  count > 0 ? `${count} ${count === 1 ? 'company' : 'companies'}` : undefined;
+---
+
+{
+  showFeatured && (
+    <div class='mb-12 space-y-4'>
+      {featured.map((company) => (
+        <FeaturedListing company={company} />
+      ))}
+    </div>
+  )
+}
+
+{
+  items.length > 0 ? (
+    <>
+      <Section
+        label={q ? `Results for “${q}”` : 'All electricians · A–Z'}
+        meta={meta}
+      />
+      <ol class='mt-2'>
+        <ListingRows
+          items={rows}
+          q={q}
+          page={page}
+          totalPages={totalPages}
+          offset={(page - 1) * limit}
+        />
+      </ol>
+    </>
+  ) : (
+    <div class='rounded-2xl border border-dashed border-rule-strong px-6 py-16 text-center'>
+      <p class='font-mono text-xs uppercase tracking-label text-ink-faint'>
+        Nothing found
+      </p>
+      <h2 class='mt-4 font-display text-2xl font-bold tracking-tight'>
+        {q ? <>No electricians match “{q}” yet.</> : 'The list is empty.'}
+      </h2>
+      <p class='mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft'>
+        {q
+          ? 'Try a nearby city, a ZIP code, or part of the company name.'
+          : 'No published listings are available right now. Check back shortly.'}
+      </p>
+      <div class='mt-7 flex flex-wrap items-center justify-center gap-3'>
+        {q && (
+          <a href='/' class='btn-ghost'>
+            Clear search
+          </a>
+        )}
+        <a href='/submit' class='btn-flame'>
+          Add a company
+        </a>
+      </div>
+    </div>
+  )
+}

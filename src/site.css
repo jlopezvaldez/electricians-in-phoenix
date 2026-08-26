@@ -2,45 +2,191 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   The Phoenix Register — design tokens
+   Warm neutral canvas, deep navy structure, burnt orange used sparingly so
+   the paid featured slot is the loudest thing on any page.
+   ========================================================================== */
+
+/* Stored as space-separated RGB channels so Tailwind can apply opacity
+   modifiers (bg-flame/20, ring-navy/15, …) via rgb(var(--x) / <alpha-value>). */
+:root {
+  --canvas: 250 248 245; /* #faf8f5 bone */
+  --surface: 255 255 255;
+
+  --ink: 20 22 26; /* #14161a */
+  --ink-soft: 92 95 102; /* #5c5f66 */
+  --ink-faint: 139 141 147; /* #8b8d93 */
+
+  --rule: 227 222 214; /* #e3ded6 */
+  --rule-strong: 207 200 189; /* #cfc8bd */
+
+  --navy: 27 58 107; /* #1b3a6b */
+  --navy-deep: 18 39 74; /* #12274a */
+  --navy-soft: 238 242 248; /* #eef2f8 */
+
+  --flame: 228 98 42; /* #e4622a */
+  --flame-deep: 196 78 28; /* #c44e1c */
+  --flame-soft: 251 238 231; /* #fbeee7 */
+}
+
+@layer base {
+  html {
+    font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    /* Fine paper grain. Inline SVG so there is no extra request. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgb(var(--flame));
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--flame));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Small-caps mono eyebrow used above every section. */
+  .label {
+    @apply font-mono text-[0.6875rem] uppercase tracking-label text-ink-faint;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5
+           font-sans text-sm font-semibold transition
+           duration-200 ease-out;
+  }
+
+  .btn-flame {
+    @apply btn bg-flame text-white hover:bg-flame-deep;
+  }
+
+  .btn-navy {
+    @apply btn bg-navy text-white hover:bg-navy-deep;
+  }
+
+  .btn-ghost {
+    @apply btn border border-rule bg-surface text-ink hover:border-ink-faint hover:bg-canvas;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-rule bg-surface px-4 py-3 font-sans text-base
+           text-ink placeholder:text-ink-faint focus:border-navy focus:outline-none
+           focus:ring-2 focus:ring-navy/15;
+  }
+
+  .field-label {
+    @apply mb-2 block font-mono text-[0.6875rem] uppercase tracking-label text-ink-soft;
+  }
+}
+
+/* Staggered entrance for the listing rows. One orchestrated page load beats
+   scattered micro-interactions. Disabled for reduced-motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Long-form article body (blog posts)
+   ========================================================================== */
+
 @layer base {
   #markdown {
-    @apply text-white dark:text-white;
+    @apply font-sans text-[1.0625rem] leading-[1.75] text-ink-soft;
   }
+
+  #markdown h1,
+  #markdown h2,
+  #markdown h3 {
+    @apply font-display font-semibold tracking-tight text-ink;
+  }
+
   #markdown h1 {
-    @apply text-4xl font-extrabold tracking-tight mt-0;
+    @apply mt-0 text-4xl sm:text-5xl;
   }
 
   #markdown h2 {
-    @apply text-3xl font-extrabold tracking-tight mt-10;
+    @apply mt-12 text-2xl sm:text-3xl;
   }
 
   #markdown h3 {
-    @apply text-2xl font-extrabold tracking-tight mt-10;
+    @apply mt-10 text-xl sm:text-2xl;
   }
 
   #markdown h4 {
-    @apply mt-4 text-gray-500 mb-4;
+    @apply mb-2 mt-8 font-sans text-base font-semibold text-ink;
   }
 
   #markdown p {
-    @apply mt-4;
+    @apply mt-5;
+  }
+
+  #markdown a {
+    @apply text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy;
+  }
+
+  #markdown strong {
+    @apply font-semibold text-ink;
   }
 
   #markdown ul,
   #markdown ol {
-    @apply mt-2  list-inside;
+    @apply mt-5 space-y-2 pl-5;
   }
+
   #markdown ul {
     @apply list-disc;
   }
+
   #markdown ol {
     @apply list-decimal;
   }
-  #markdown li {
-    @apply pt-2;
+
+  #markdown li::marker {
+    @apply text-flame;
   }
 
-  /* #markdown img {
-    @apply dark:invert;
-  } */
+  #markdown blockquote {
+    @apply my-8 border-l-2 border-flame pl-5 font-display text-xl italic text-ink;
+  }
+
+  #markdown img {
+    @apply my-8 rounded-xl;
+  }
+
+  #markdown hr {
+    @apply my-10 border-rule;
+  }
 }

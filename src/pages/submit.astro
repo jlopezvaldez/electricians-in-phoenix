@@ -1,170 +1,215 @@
 ---
-import Layout from '../layouts/Layout.astro';
-
-import { createElectricians } from '../lib/pocketbase';
-
-let company = {};
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
+import { createElectricians } from '@lib/pocketbase';
 
 if (Astro.request.method === 'POST') {
   const formData = await Astro.request.formData();
-  const companyName = formData.get('companyName')?.toString() || '';
-  const href = formData.get('website')?.toString() || '';
-  const address = formData.get('address')?.toString() || '';
-  const city = formData.get('city')?.toString() || '';
-  const zip = formData.get('zip')?.toString() || '';
-  const userEmail = formData.get('userEmail')?.toString || '';
 
   const company = await createElectricians({
-    companyName,
-    href,
-    address,
-    city,
-    zip,
-    userEmail,
+    companyName: formData.get('companyName')?.toString() || '',
+    href: formData.get('website')?.toString() || '',
+    phone: formData.get('phone')?.toString() || '',
+    address: formData.get('address')?.toString() || '',
+    city: formData.get('city')?.toString() || '',
+    zip: formData.get('zip')?.toString() || '',
+    userEmail: formData.get('userEmail')?.toString() || '',
   });
 
-  const htmlResponse = `<div>
-    <h1>Thank you for your submission!</h1>
-    </div>
-    <style>
-        h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    margin-bottom: 0.5em;
-  }
-        </style>`;
+  const ok = Boolean(company);
+
+  const htmlResponse = ok
+    ? `<div class="rounded-2xl border-2 border-flame bg-flame-soft px-6 py-14 text-center">
+         <p class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-flame-deep">Submission received</p>
+         <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight">You're on the list.</h2>
+         <p class="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
+           We check every submission by hand before it goes live — usually within a day.
+           We'll email you at the address you gave us once it's published.
+         </p>
+         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+           <a href="/" class="btn-ghost">Back to the directory</a>
+           <a href="/advertise" class="btn-flame">Get the featured spot</a>
+         </div>
+       </div>`
+    : `<div class="rounded-2xl border border-rule bg-surface px-6 py-14 text-center">
+         <p class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">Something went wrong</p>
+         <h2 class="mt-4 font-display text-2xl font-extrabold tracking-tight">We couldn't save that submission.</h2>
+         <p class="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
+           Please try again in a moment, or email
+           <a href="mailto:holidaysmith524@gmail.com" class="text-flame underline underline-offset-4">holidaysmith524@gmail.com</a>
+           and we'll add you manually.
+         </p>
+       </div>`;
 
   return new Response(htmlResponse, {
-    headers: {
-      'Content-Type': 'text/html',
-    },
+    status: ok ? 200 : 500,
+    headers: { 'Content-Type': 'text/html' },
   });
 }
 ---
 
-<Layout title='Submit Your Company to Our Site'>
-  <main>
-    <h1>Add your company to our list</h1>
-    <p class='text-center text-2xl mb-12'>
-      👇 Get quick exposure to <span class='font-bold'>thousands</span> of residential
-      and commercial customers who find their partner for their next project using
-      our directory👇
+<Layout
+  title='Add Your Company — Electricians in Phoenix'
+  description='List your electrical company in the Phoenix directory for free. Takes about a minute. No contract, no lead resale.'
+>
+  <section class='pb-12 pt-16'>
+    <p class='label'>Free listing</p>
+    <h1
+      class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      Add your company to the list.
+    </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      Get in front of homeowners who are already looking for an electrician.
+      Listing is free and stays free — we check every submission by hand before
+      it goes live.
     </p>
-    <div class='my-8' id='form-submission'>
-      <form
-        class='max-w-full mx-auto'
-        hx-post='/submit'
-        hx-target='#form-submission'
-        hx-swap='outerHTTML swap:1s'
-        hx-encoding='appplication/x-www-form-urlenconded'
-      >
-        <div class='mb-5'>
-          <label
-            for='userEmail'
-            class='block mb-2 text-md font-medium text-white'
-            ><span class='text-amber-600'>* </span>Your Email</label
-          >
+  </section>
+
+  <div class='pb-12' id='form-submission'>
+    <Section label='Your details' />
+
+    <form
+      class='mt-8'
+      hx-post='/submit'
+      hx-target='#form-submission'
+      hx-swap='outerHTML swap:300ms'
+    >
+      <div class='space-y-6'>
+        <div>
+          <label for='userEmail' class='field-label'>
+            Your email <span class='text-flame'>*</span>
+          </label>
           <input
-            placeholder='jane@doe.com'
-            type='text'
             id='userEmail'
             name='userEmail'
+            type='email'
             required
-            class='w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
+            placeholder='jane@yourcompany.com'
+            class='field'
           />
+          <p class='mt-2 text-xs text-ink-faint'>
+            Only used to reach you about this listing. Never published, never
+            sold.
+          </p>
         </div>
-        <div class='mb-5'>
-          <label
-            for='companyName'
-            class='block mb-2 text-md font-medium text-white'
-            ><span class='text-amber-600'>* </span>Company Name</label
-          >
+
+        <div>
+          <label for='companyName' class='field-label'>
+            Company name <span class='text-flame'>*</span>
+          </label>
           <input
-            placeholder='Your company name...'
-            type='text'
             id='companyName'
-            required
             name='companyName'
-            class='w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
-          />
-        </div>
-        <div class='mb-5'>
-          <label for='website' class='block mb-2 text-md font-medium text-white'
-            >Website URL</label
-          >
-          <input
-            placeholder='Your website...'
             type='text'
-            id='website'
-            name='website'
-            class='w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
-          />
-        </div>
-        <div class='mb-5'>
-          <label for='address' class='block mb-2 text-md font-medium text-white'
-            ><span class='text-amber-600'>* </span>Address</label
-          >
-          <input
-            placeholder='Street Address...'
-            type='text'
-            name='address'
-            id='address'
             required
-            class='w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
+            placeholder='Sunstate Electric'
+            class='field'
           />
         </div>
-        <div class='md:mb-5 md:flex'>
-          <div class='mb-5 md:w-1/2 md:mr-2'>
-            <label for='city' class='block mb-2 text-md font-medium text-white'
-              ><span class='text-amber-600'>* </span>City</label
-            >
+
+        <div class='grid gap-6 sm:grid-cols-2'>
+          <div>
+            <label for='phone' class='field-label'>
+              Phone <span class='text-flame'>*</span>
+            </label>
             <input
-              placeholder='City...'
-              type='text'
-              name='city'
+              id='phone'
+              name='phone'
+              type='tel'
+              required
+              placeholder='(602) 555-0142'
+              class='field'
+            />
+          </div>
+          <div>
+            <label for='website' class='field-label'>Website</label>
+            <input
+              id='website'
+              name='website'
+              type='url'
+              placeholder='https://yourcompany.com'
+              class='field'
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for='address' class='field-label'>
+            Street address <span class='text-flame'>*</span>
+          </label>
+          <input
+            id='address'
+            name='address'
+            type='text'
+            required
+            placeholder='1200 N Central Ave'
+            class='field'
+          />
+        </div>
+
+        <div class='grid gap-6 sm:grid-cols-2'>
+          <div>
+            <label for='city' class='field-label'>
+              City <span class='text-flame'>*</span>
+            </label>
+            <input
               id='city'
-              required
-              class='w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
-            />
-          </div>
-          <div class='mb-5 md:w-1/2 md:ml-2'>
-            <label for='zip' class='block mb-2 text-md font-medium text-white'
-              ><span class='text-amber-600'>* </span>ZIP Code</label
-            >
-            <input
-              placeholder='Zip Code...'
+              name='city'
               type='text'
-              name='zip'
-              id='zip'
               required
-              class='w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
+              placeholder='Phoenix'
+              class='field'
+            />
+          </div>
+          <div>
+            <label for='zip' class='field-label'>
+              ZIP code <span class='text-flame'>*</span>
+            </label>
+            <input
+              id='zip'
+              name='zip'
+              type='text'
+              required
+              inputmode='numeric'
+              placeholder='85004'
+              class='field'
             />
           </div>
         </div>
-        <div class='flex flex-col items-center justify-center'>
-          <button
-            type='submit'
-            class='md:w-1/2 w-full transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 bg-amber-600 rounded-xl font-bold py-2 duration-300'
-            >Submit</button
-          >
-        </div>
-      </form>
+      </div>
+
+      <div
+        class='mt-10 flex flex-col items-start gap-4 border-t border-rule pt-8 sm:flex-row sm:items-center'
+      >
+        <button type='submit' class='btn-flame py-3 text-base'>
+          Submit my company
+        </button>
+        <p class='font-mono text-xs uppercase tracking-label text-ink-faint'>
+          Reviewed by hand · Live within ~24 hours
+        </p>
+      </div>
+    </form>
+  </div>
+
+  <section class='pb-8'>
+    <div class='rounded-2xl border border-rule bg-surface px-6 py-8 sm:px-8'>
+      <p class='label'>Want more than a listing?</p>
+      <h2 class='mt-3 font-display text-xl font-bold tracking-tight'>
+        One company sits at the very top.
+      </h2>
+      <p class='mt-3 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+        The featured spot puts your number above every other electrician on the
+        homepage. One company at a time, always labeled as paid.
+      </p>
+      <a href='/advertise' class='btn-ghost mt-5'>See featured placement</a>
     </div>
-  </main>
+  </section>
 </Layout>
 
 <style>
-  h1 {
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    margin-bottom: 0.5em;
-  }
   #form-submission.htmx-swapping {
     opacity: 0;
-    transition: opacity 1s ease-out;
+    transition: opacity 300ms ease-out;
   }
 </style>

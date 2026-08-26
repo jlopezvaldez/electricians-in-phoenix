@@ -1,60 +1,115 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
 import takumi from '../images/takumi.jpg';
+
+const links = [
+  {
+    label: 'Email',
+    value: 'holidaysmith524@gmail.com',
+    href: 'mailto:holidaysmith524@gmail.com',
+  },
+  {
+    label: 'X / Twitter',
+    value: '@thefakejona',
+    href: 'https://twitter.com/thefakejona',
+    external: true,
+  },
+];
 ---
 
-<Layout title='Contact Us'>
-  <main>
-    <div class='flex flex-col items-center my-8'>
+<Layout
+  title='Contact — Electricians in Phoenix'
+  description="Who runs this directory and why. Get in touch about a listing, a correction, or featured placement."
+>
+  <section class='pb-12 pt-16'>
+    <p class='label'>About · Contact</p>
+    <h1
+      class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      Hi, I'm Jonathan.
+    </h1>
+  </section>
+
+  <div class='grid gap-12 pb-12 lg:grid-cols-[1fr_16rem] lg:gap-16'>
+    <div class='max-w-reading'>
+      <p class='text-lg leading-relaxed text-ink-soft'>
+        I built this site with one goal: help electricians in Phoenix — big
+        shops and one-truck operations alike — get found by the people already
+        searching for them.
+      </p>
+      <p class='mt-5 text-lg leading-relaxed text-ink-soft'>
+        Most "find a contractor" sites are lead brokers. You fill in a form,
+        your number gets sold to four companies, and your phone doesn't stop for
+        a week. This one just lists the companies and their real phone numbers.
+        You call whoever you want.
+      </p>
+      <p class='mt-5 text-lg leading-relaxed text-ink-soft'>
+        Listings are free. The only thing I sell is the featured spot at the top
+        of the directory, and it's labeled as paid every time it appears. If
+        you're a fellow builder, I'd love to connect.
+      </p>
+
+      <div class='mt-10'>
+        <Section label='Get in touch' />
+        <dl class='mt-5 divide-y divide-rule border-y border-rule'>
+          {
+            links.map((link) => (
+              <div class='flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6'>
+                <dt class='w-28 shrink-0 font-mono text-xs uppercase tracking-label text-ink-faint'>
+                  {link.label}
+                </dt>
+                <dd>
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener' : undefined}
+                    class='text-[0.9375rem] text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+                  >
+                    {link.value}
+                  </a>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class='mt-8 flex flex-wrap gap-3'>
+        <a
+          href='https://twitter.com/thefakejona'
+          target='_blank'
+          rel='noopener'
+          class='btn-navy'>Find me on X</a
+        >
+        <a
+          href='https://paypal.me/ghostofakina?country.x=US&locale.x=en_US'
+          target='_blank'
+          rel='noopener'
+          class='btn-ghost'>Buy me a coffee</a
+        >
+      </div>
+    </div>
+
+    <aside class='lg:pt-2'>
       <img
         src={takumi.src}
-        class='rounded-full w-28 h-28 justify-center mb-8'
+        alt='Jonathan, who maintains this directory'
+        width='112'
+        height='112'
+        class='h-28 w-28 rounded-full border border-rule object-cover'
       />
-      <h1>Hi I'm Jonathan</h1>
-      <div id='gradient'>
-        <p class='text-center mb-6 text-2xl'>
-          I created this website with a simple goal in mind - help big and small
-          electricians be found by the people searching for them.
+      <p class='mt-5 font-mono text-xs uppercase tracking-label text-ink-faint'>
+        Maintained by hand<br />from Phoenix, AZ
+      </p>
+
+      <div class='mt-8 rounded-2xl border border-rule bg-surface p-6'>
+        <p class='label'>For electricians</p>
+        <p class='mt-3 text-sm leading-relaxed text-ink-soft'>
+          Getting listed is free and takes about a minute.
         </p>
-        <p class='text-center mb-6 text-2xl'>
-          You can find me on X (you can dm me) where I shared a bit on how this
-          website came to be and more.
-        </p>
-        <p class='text-center text-2xl'>
-          If you're a fellow builder I'd love to connect.
-        </p>
+        <a href='/submit' class='btn-flame mt-5 w-full'>Add your company</a>
       </div>
-      <button
-        class='md:w-1/2 w-full transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 bg-amber-600 rounded-xl font-bold py-2 duration-300 mb-6'
-        ><a href='https://twitter.com/thefakejona'>Find me on X</a></button
-      >
-      <button
-        class='md:w-1/2 w-full transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 bg-amber-600 rounded-xl font-bold py-2 duration-300 mb-6'
-        ><a href='https://paypal.me/ghostofakina?country.x=US&locale.x=en_US'
-          >Buy me a coffee</a
-        ></button
-      >
-    </div>
-  </main>
+    </aside>
+  </div>
 </Layout>
-
-<style>
-  h1 {
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    margin-bottom: 0.5em;
-  }
-
-  #gradient {
-    border: 1px solid rgba(var(--accent-light), 25%);
-    background: linear-gradient(
-      rgba(var(--accent-dark), 66%),
-      rgba(var(--accent-dark), 33%)
-    );
-    padding: 1.5rem;
-    border-radius: 6px;
-    margin-bottom: 2rem;
-  }
-</style>

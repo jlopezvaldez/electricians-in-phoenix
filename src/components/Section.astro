@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  /** Optional right-aligned counterpart, e.g. a result count. */
+  meta?: string;
+  class?: string;
+}
+
+const { label, meta, class: className = '' } = Astro.props;
+---
+
+<div class:list={['flex items-baseline gap-4', className]}>
+  <h2 class='label whitespace-nowrap'>{label}</h2>
+  <span class='h-px flex-1 bg-rule' aria-hidden='true'></span>
+  {
+    meta && (
+      <span class='label whitespace-nowrap tabular-nums text-ink-soft'>
+        {meta}
+      </span>
+    )
+  }
+</div>

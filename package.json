@@ -7,7 +7,12 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "listings:discover": "node scripts/places.mjs --discover --out data/places-electricians.csv",
+    "listings:import": "node scripts/import-listings.mjs",
+    "listings:refresh": "node scripts/places.mjs --refresh",
+    "listings:extract": "node scripts/extract-roc.mjs",
+    "listings:websites": "node scripts/find-websites.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.5.10",

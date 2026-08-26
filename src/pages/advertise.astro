@@ -1,32 +1,258 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
+
+const EMAIL = 'holidaysmith524@gmail.com';
+const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
+  'Featured spot — Electricians in Phoenix'
+)}&body=${encodeURIComponent(
+  'Company name:\nPhone:\nWebsite:\nCity you serve:\n\nI want the featured spot.'
+)}`;
+
+// TODO: set the real price before launch. Leave as-is and the card shows a
+// "request pricing" state rather than inventing a number.
+const PRICE: string | null = null;
+
+const included = [
+  {
+    title: 'Top of the directory',
+    body: 'Your listing sits above every alphabetical result on the homepage — the first company anyone sees.',
+  },
+  {
+    title: 'A card people cannot scroll past',
+    body: "Orange border, warm wash, and the only glowing element on an otherwise quiet page. It's built to interrupt.",
+  },
+  {
+    title: 'One tap to call',
+    body: 'A click-to-call button with your number on it, plus a direct link to your own site. No forms in between.',
+  },
+  {
+    title: 'Your full profile page',
+    body: 'Address, service area, rating, description, and directions — on a page search engines can index.',
+  },
+  {
+    title: 'One spot, one company',
+    body: "No rotation, no sharing it with three competitors. While you hold it, it's yours alone.",
+  },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Email us',
+    body: 'Tell us your company name and the number you want calls to land on.',
+  },
+  {
+    n: '02',
+    title: 'We verify the listing',
+    body: "We check you're a real, licensed Valley electrician and get your details right.",
+  },
+  {
+    n: '03',
+    title: "You're at the top",
+    body: 'Usually live within 24 hours. Cancel any time — no contract.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is the spot rotated between advertisers?',
+    a: "No. One company holds it at a time. If it's taken when you email, we'll tell you straight away and let you know when it frees up.",
+  },
+  {
+    q: 'Does paying change my rating or move me up the list?',
+    a: 'No. Ratings are never affected by payment, and the alphabetical list below the featured card is untouched. The paid card is labeled as paid, every time.',
+  },
+  {
+    q: 'What if I already have a free listing?',
+    a: "We use it. Nothing gets duplicated — your existing listing is promoted into the featured card and keeps its profile page.",
+  },
+  {
+    q: 'Can I cancel?',
+    a: 'Any time. Email us and the spot comes down. Your free listing stays exactly where it was.',
+  },
+  {
+    q: 'Do you sell my calls to other contractors?',
+    a: "Never. That's the whole reason this site exists. Calls go to your phone and stop there.",
+  },
+];
 ---
 
-<Layout title='Advertise Your Company'>
-  <main>
+<Layout
+  title='Advertise — Be the Featured Electrician in Phoenix'
+  description='One company holds the featured spot at the top of the Phoenix electrician directory. Click-to-call placement above every other listing. No lead resale, no contract.'
+>
+  <section class='relative isolate pb-14 pt-16 sm:pt-20'>
     <div
-      class='flex flex-col justify-center max-w-2xl items-center my-8 text-center mx-auto'
+      class='pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center'
+      aria-hidden='true'
     >
-      <h1 class='tracking-tight'>Boost your company to the top</h1>
-      <p class='text-center mb-6 text-2xl'>
-        This feature is coming <span class='italic'>soon</span>.
-      </p>
-      <p class='text-center mb-6 text-2xl'>
-        In the meantime please <a
-          href='mailto:holidaysmith524@gmail.com'
-          class='text-amber-600 italic'>email</a
-        > me for inquiries.
-      </p>
+      <div
+        class='h-72 w-[46rem] max-w-full rounded-full bg-flame/[0.16] blur-[90px]'
+      >
+      </div>
     </div>
-  </main>
-</Layout>
 
-<style>
-  h1 {
-    font-size: 4rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    margin-bottom: 0.5em;
-  }
-</style>
+    <p class='label'>Featured placement · One spot</p>
+
+    <h1
+      class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]'
+    >
+      Be the first electrician <span class='text-flame'>they call.</span>
+    </h1>
+
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      One company holds the featured spot at the top of the Phoenix directory.
+      Every visitor sees it before they see anyone else — including the people
+      searching at 11pm because the breaker won't reset.
+    </p>
+
+    <div class='mt-9 flex flex-wrap items-center gap-3'>
+      <a href={mailto} class='btn-flame py-3 text-base'
+        >Claim the featured spot</a
+      >
+      <a href='/' class='btn-ghost py-3'>See where it appears</a>
+    </div>
+  </section>
+
+  {/* What the placement actually looks like */}
+  <section class='pb-16'>
+    <Section label='What you get' />
+
+    <div class='mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2'>
+      {
+        included.map((item) => (
+          <div class='border-t border-rule pt-5'>
+            <h3 class='flex items-start gap-2.5 font-display text-lg font-bold tracking-tight'>
+              <span class='mt-0.5 text-flame' aria-hidden='true'>
+                ★
+              </span>
+              {item.title}
+            </h3>
+            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+              {item.body}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Pricing */}
+  <section class='pb-16'>
+    <Section label='The spot' />
+
+    <div
+      class='mt-8 overflow-hidden rounded-2xl border-2 border-flame bg-flame-soft shadow-flame'
+    >
+      <div class='border-b border-flame/30 bg-flame px-6 py-2.5 sm:px-8'>
+        <span
+          class='font-mono text-[0.6875rem] font-semibold uppercase tracking-label text-white'
+          >★ Featured partner — 1 of 1</span
+        >
+      </div>
+
+      <div
+        class='flex flex-col gap-8 px-6 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between'
+      >
+        <div class='max-w-lg'>
+          <h2 class='font-display text-2xl font-extrabold tracking-tight'>
+            Top of the Phoenix directory
+          </h2>
+          <p class='mt-3 text-[0.9375rem] leading-relaxed text-ink-soft'>
+            Exclusive placement above every listing, a click-to-call button, and
+            your own profile page. Month to month — cancel whenever you like.
+          </p>
+          <p
+            class='mt-5 font-mono text-xs uppercase tracking-label text-ink-faint'
+          >
+            No contract · No lead resale · Live in ~24 hours
+          </p>
+        </div>
+
+        <div class='shrink-0 lg:text-right'>
+          {
+            PRICE ? (
+              <p class='font-display text-4xl font-extrabold tracking-tight'>
+                {PRICE}
+                <span class='font-sans text-base font-medium text-ink-soft'>
+                  /month
+                </span>
+              </p>
+            ) : (
+              <p class='font-display text-2xl font-bold tracking-tight'>
+                Ask for current pricing
+              </p>
+            )
+          }
+          <a href={mailto} class='btn-flame mt-5 w-full py-3 text-base lg:w-auto'
+            >Claim the featured spot</a
+          >
+          <p class='mt-3 font-mono text-xs text-ink-faint'>
+            Replies usually same day
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* How it works */}
+  <section class='pb-16'>
+    <Section label='How it works' />
+
+    <div class='mt-8 grid gap-8 sm:grid-cols-3'>
+      {
+        steps.map((step) => (
+          <div>
+            <p class='font-mono text-sm text-flame'>{step.n}</p>
+            <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>
+              {step.title}
+            </h3>
+            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+              {step.body}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class='pb-16'>
+    <Section label='Questions' />
+
+    <dl class='mt-8 divide-y divide-rule border-y border-rule'>
+      {
+        faqs.map((faq) => (
+          <div class='py-6'>
+            <dt class='font-display text-lg font-bold tracking-tight'>
+              {faq.q}
+            </dt>
+            <dd class='mt-2 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+              {faq.a}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class='pb-8'>
+    <div
+      class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'
+    >
+      <h2
+        class='mx-auto max-w-xl font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl'
+      >
+        The spot is either yours or a competitor's.
+      </h2>
+      <p class='mx-auto mt-4 max-w-reading text-[0.9375rem] text-ink-soft'>
+        Send one email. We'll tell you straight away whether it's open.
+      </p>
+      <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
+        <a href={mailto} class='btn-flame'>Claim the featured spot</a>
+        <a href='/submit' class='btn-ghost'>Just list me for free</a>
+      </div>
+    </div>
+  </section>
+</Layout>

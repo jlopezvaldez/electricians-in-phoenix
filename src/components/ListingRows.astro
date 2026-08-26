@@ -1,0 +1,61 @@
+---
+import ListingRow from '@components/ListingRow.astro';
+
+interface Props {
+  items: Record<string, any>[];
+  q?: string;
+  page: number;
+  totalPages: number;
+  /** How many rows precede this batch, so rank numbers keep counting up. */
+  offset?: number;
+}
+
+const { items, q = '', page, totalPages, offset = 0 } = Astro.props;
+
+const hasMore = page < totalPages;
+const nextUrl = `/?rows=1&page=${page + 1}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
+---
+
+{
+  items.map((company, i) => (
+    <ListingRow company={company} index={offset + i + 1} />
+  ))
+}
+
+{
+  hasMore ? (
+    /* Canonical HTMX infinite scroll: the sentinel swaps *itself* out for the
+       next batch, so nothing nests and no id is ever duplicated. */
+    <li
+      id='load-more'
+      hx-get={nextUrl}
+      hx-trigger='revealed'
+      hx-target='this'
+      hx-swap='outerHTML'
+      class='flex items-center justify-center gap-3 py-8 font-mono text-xs uppercase tracking-label text-ink-faint'
+    >
+      <span
+        class='h-3.5 w-3.5 animate-spin rounded-full border-2 border-rule border-t-flame'
+        aria-hidden='true'
+      />
+      Loading more
+    </li>
+  ) : (
+    items.length > 0 && (
+      <li class='py-10 text-center'>
+        <p class='font-mono text-xs uppercase tracking-label text-ink-faint'>
+          End of list
+        </p>
+        <p class='mt-3 text-sm text-ink-soft'>
+          Missing someone?{' '}
+          <a
+            href='/submit'
+            class='font-medium text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'
+          >
+            Add a company
+          </a>
+        </p>
+      </li>
+    )
+  )
+}

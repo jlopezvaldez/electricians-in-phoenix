@@ -1,0 +1,307 @@
+---
+import Layout from '@layouts/Layout.astro';
+import RatingStars from '@components/RatingStars.astro';
+import LicenseBadge from '@components/LicenseBadge.astro';
+import Section from '@components/Section.astro';
+import { getElectricianById } from '@lib/pocketbase';
+import { idFromSlug, toSlug } from '@lib/slug';
+
+const { slug } = Astro.params;
+
+const id = idFromSlug(slug);
+const company = await getElectricianById(id);
+
+if (!company) {
+  return new Response(null, { status: 404, statusText: 'Listing not found' });
+}
+
+// Keep one canonical URL per listing: if the company was renamed, the old
+// slug still resolves by id, so send visitors to the current spelling.
+const canonicalSlug = toSlug(company);
+if (slug !== canonicalSlug) {
+  return Astro.redirect(`/electrician/${canonicalSlug}`, 301);
+}
+
+const telHref = company.phone
+  ? `tel:${String(company.phone).replace(/[^\d+]/g, '')}`
+  : null;
+
+const streetLine = [company.address, company.city, company.zip]
+  .filter(Boolean)
+  .join(', ');
+const mapsHref = streetLine
+  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${company.companyName} ${streetLine}`
+    )}`
+  : null;
+
+const rating = Number(company.rating);
+const hasRating = Number.isFinite(rating) && rating > 0;
+
+const facts = [
+  company.phone && { label: 'Phone', value: company.phone, href: telHref },
+  streetLine && { label: 'Address', value: streetLine, href: mapsHref },
+  company.href && {
+    label: 'Website',
+    value: company.href.replace(/^https?:\/\//, '').replace(/\/$/, ''),
+    href: company.href,
+    external: true,
+  },
+  hasRating && { label: 'Rating', value: `${rating.toFixed(1)} out of 5` },
+  company.licenseNumber && {
+    label: 'License',
+    value: `AZ ROC #${company.licenseNumber}${company.licenseClass ? ` (${company.licenseClass})` : ''}`,
+    href: 'https://roc.az.gov/search',
+    external: true,
+  },
+].filter(Boolean) as {
+  label: string;
+  value: string;
+  href?: string | null;
+  external?: boolean;
+}[];
+
+const pageUrl = new URL(
+  `/electrician/${canonicalSlug}`,
+  Astro.site ?? Astro.url.origin
+).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Electrician',
+  name: company.companyName,
+  url: pageUrl,
+  ...(company.href && { sameAs: [company.href] }),
+  ...(company.phone && { telephone: company.phone }),
+  ...(company.body && { description: company.body }),
+  ...(company.address || company.city || company.zip
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          ...(company.address && { streetAddress: company.address }),
+          addressLocality: company.city || 'Phoenix',
+          addressRegion: 'AZ',
+          ...(company.zip && { postalCode: company.zip }),
+          addressCountry: 'US',
+        },
+      }
+    : {}),
+  ...(hasRating && {
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: rating.toFixed(1),
+      bestRating: '5',
+    },
+  }),
+  areaServed: { '@type': 'City', name: 'Phoenix' },
+  ...(company.licenseNumber && {
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      identifier: String(company.licenseNumber),
+      ...(company.licenseClass && { name: `${company.licenseClass} Electrical Contractor License` }),
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Arizona Registrar of Contractors',
+        url: 'https://roc.az.gov/',
+      },
+    },
+  }),
+};
+
+const description = company.body
+  ? `${company.companyName} — ${String(company.body).slice(0, 140)}`
+  : `${company.companyName}, an electrician serving ${company.city || 'Phoenix'}, AZ. Phone number, address, and rating.`;
+---
+
+<Layout
+  title={`${company.companyName} — Electrician in ${company.city || 'Phoenix'}, AZ`}
+  description={description}
+>
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+
+  <nav class='pt-8' aria-label='Breadcrumb'>
+    <a
+      href='/'
+      class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
+    >
+      <span aria-hidden='true'>←</span> All electricians
+    </a>
+  </nav>
+
+  <article class='pb-4 pt-8'>
+    <header class='border-b border-rule pb-10'>
+      {
+        company.featured && (
+          <span class='mb-4 inline-flex items-center gap-2 rounded-full bg-flame px-3 py-1 font-mono text-[0.6875rem] font-semibold uppercase tracking-label text-white'>
+            <span aria-hidden='true'>★</span> Featured partner
+          </span>
+        )
+      }
+
+      <h1
+        class='font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+      >
+        {company.companyName}
+      </h1>
+
+      <div class='mt-5 flex flex-wrap items-center gap-x-5 gap-y-3'>
+        <RatingStars rating={company.rating} size='md' />
+        <LicenseBadge
+          licenseNumber={company.licenseNumber}
+          licenseClass={company.licenseClass}
+          size='md'
+        />
+        {
+          streetLine && (
+            <span class='font-mono text-xs uppercase tracking-label text-ink-faint'>
+              {streetLine}
+            </span>
+          )
+        }
+      </div>
+
+      <div class='mt-8 flex flex-wrap gap-3'>
+        {
+          telHref && (
+            <a href={telHref} class='btn-flame py-3 text-base'>
+              <svg
+                class='h-4 w-4'
+                fill='none'
+                viewBox='0 0 24 24'
+                stroke='currentColor'
+                stroke-width='1.75'
+                aria-hidden='true'
+              >
+                <path
+                  stroke-linecap='round'
+                  stroke-linejoin='round'
+                  d='M4 5c0 8.284 6.716 15 15 15l1.5-3-4-2-2 2a13 13 0 01-5.5-5.5l2-2-2-4L6 4C4.9 4 4 4.9 4 5z'
+                />
+              </svg>
+              Call {company.phone}
+            </a>
+          )
+        }
+        {
+          company.href && (
+            <a
+              href={company.href}
+              rel='nofollow noopener'
+              target='_blank'
+              class='btn-ghost py-3'
+            >
+              Visit website
+            </a>
+          )
+        }
+        {
+          mapsHref && (
+            <a
+              href={mapsHref}
+              rel='noopener'
+              target='_blank'
+              class='btn-ghost py-3'
+            >
+              Get directions
+            </a>
+          )
+        }
+      </div>
+    </header>
+
+    <div class='grid gap-12 py-12 lg:grid-cols-[1fr_18rem]'>
+      <div>
+        {
+          company.body && (
+            <section>
+              <Section label='About' />
+              <p class='mt-5 max-w-reading whitespace-pre-line text-[1.0625rem] leading-[1.75] text-ink-soft'>
+                {company.body}
+              </p>
+            </section>
+          )
+        }
+
+        <section class:list={[company.body && 'mt-12']}>
+          <Section label='Details' />
+          <dl class='mt-5 divide-y divide-rule border-y border-rule'>
+            {
+              facts.map((fact) => (
+                <div class='flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6'>
+                  <dt class='w-28 shrink-0 font-mono text-xs uppercase tracking-label text-ink-faint'>
+                    {fact.label}
+                  </dt>
+                  <dd class='text-[0.9375rem] text-ink'>
+                    {fact.href ? (
+                      <a
+                        href={fact.href}
+                        rel={fact.external ? 'nofollow noopener' : undefined}
+                        target={fact.external ? '_blank' : undefined}
+                        class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+                      >
+                        {fact.value}
+                      </a>
+                    ) : (
+                      fact.value
+                    )}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <p class='mt-8 text-sm text-ink-faint'>
+          Own this business or spotted something wrong?{' '}
+          <a
+            href={`mailto:holidaysmith524@gmail.com?subject=${encodeURIComponent(
+              `Listing update: ${company.companyName}`
+            )}`}
+            class='text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'
+            >Claim or correct this listing</a
+          >.
+        </p>
+      </div>
+
+      <aside class='lg:pt-2'>
+        {
+          !company.featured && (
+            <div class='rounded-2xl border-2 border-flame bg-flame-soft p-6'>
+              <p class='font-mono text-[0.6875rem] uppercase tracking-label text-flame-deep'>
+                ★ Featured placement
+              </p>
+              <h2 class='mt-3 font-display text-lg font-bold leading-snug tracking-tight'>
+                Want to be the first electrician they call?
+              </h2>
+              <p class='mt-3 text-sm leading-relaxed text-ink-soft'>
+                One company sits at the top of the Phoenix directory. Right now
+                that spot could be yours.
+              </p>
+              <a href='/advertise' class='btn-flame mt-5 w-full'>
+                See how it works
+              </a>
+            </div>
+          )
+        }
+
+        <div
+          class:list={[
+            'rounded-2xl border border-rule bg-surface p-6',
+            !company.featured && 'mt-6',
+          ]}
+        >
+          <p class='label'>Keep looking</p>
+          <p class='mt-3 text-sm leading-relaxed text-ink-soft'>
+            Comparing a few options is the right move on any electrical job.
+          </p>
+          <a href='/' class='btn-ghost mt-5 w-full'>Browse all electricians</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Layout>

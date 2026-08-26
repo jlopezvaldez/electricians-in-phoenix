@@ -1,0 +1,70 @@
+---
+interface Props {
+  /** Current query, echoed back into the input on a full page render. */
+  value?: string;
+  /**
+   * When false the input navigates to `/?q=` instead of swapping results
+   * in place — used on pages that have no results container to target.
+   */
+  live?: boolean;
+}
+
+const { value = '', live = true } = Astro.props;
+---
+
+<form
+  class='relative'
+  action='/'
+  method='get'
+  role='search'
+  onsubmit={live ? 'return false;' : undefined}
+>
+  <svg
+    class='pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink-faint'
+    fill='none'
+    viewBox='0 0 24 24'
+    stroke='currentColor'
+    stroke-width='1.75'
+    aria-hidden='true'
+  >
+    <circle cx='11' cy='11' r='7'></circle>
+    <path stroke-linecap='round' d='M20 20l-3.5-3.5'></path>
+  </svg>
+
+  <label for='search' class='sr-only'>Search electricians</label>
+  <input
+    id='search'
+    name='q'
+    type='search'
+    value={value}
+    autocomplete='off'
+    placeholder='Search by city, ZIP, or company name'
+    class='w-full rounded-full border border-rule-strong bg-surface py-4 pl-12 pr-4 font-sans text-base text-ink shadow-plate placeholder:text-ink-faint focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15 sm:text-lg'
+    hx-get={live ? '/' : undefined}
+    hx-trigger={live ? 'keyup changed delay:250ms, search' : undefined}
+    hx-target={live ? '#electrician-results' : undefined}
+    hx-swap={live ? 'innerHTML' : undefined}
+    hx-indicator={live ? '#search-spinner' : undefined}
+  />
+
+  {
+    live && (
+      <span
+        id='search-spinner'
+        class='htmx-indicator absolute right-5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin rounded-full border-2 border-rule border-t-flame'
+        aria-hidden='true'
+      />
+    )
+  }
+</form>
+
+<style is:global>
+  .htmx-indicator {
+    opacity: 0;
+    transition: opacity 150ms ease-in;
+  }
+  .htmx-request .htmx-indicator,
+  .htmx-request.htmx-indicator {
+    opacity: 1;
+  }
+</style>

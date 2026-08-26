@@ -1,9 +1,10 @@
 ---
 export const prerender = true;
 
-import Layout from '../layouts/Layout.astro';
-
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
 import { getCollection } from 'astro:content';
+
 let posts = await getCollection('blog');
 
 posts = posts.sort(
@@ -18,40 +19,78 @@ const formattedDate = (date: Date) =>
   });
 ---
 
-<Layout title={'Blog'}>
-  {/* Use grid layout with 3 columns */}
-  <div class='px-6 lg:px-8 max-w-2xl mx-auto text-center'>
-    <h1 class='text-4xl font-bold tracking-tight sm:text-6xl'>
-      Your Phoenix Electrician Hub
+<Layout
+  title='Guides — Electricians in Phoenix'
+  description='Plain-English guides on hiring an electrician in Phoenix, lowering your power bill, and getting electrical work done right in the Valley heat.'
+>
+  <section class='pb-12 pt-16'>
+    <p class='label'>Guides · Phoenix</p>
+    <h1
+      class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      What to know before you hire.
     </h1>
-    <p class='mt-10 mb-10 text-xl text-center md:text-2xl'>
-      Discover top-rated electricians near you and explore expert insights on
-      everything electrical.
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      Short, practical guides on electrical work in the Valley — what it should
+      cost, what to ask, and when it's genuinely an emergency.
     </p>
-  </div>
+  </section>
 
-  <ul
-    class='grid grid-cols-1 md:grid-cols-3 py-10 px-6 mx-auto max-w-7xl gap-10'
-  >
-    {
-      posts.map((post) => {
-        return (
-          // Remove the surrounding <div> as it's unnecessary
-          <li class='rounded-lg transition ease-in-out delay-150 hover:-translate-y-1 hover:scale-110 duration-200 ... bg-blue-800'>
-            {/* Ensure the image covers the width */}
-            <a href={`/blog/${post.slug}/`} class='text-2xl font-bold'>
-              {' '}
+  <section class='pb-8'>
+    <Section
+      label='All guides'
+      meta={`${posts.length} ${posts.length === 1 ? 'article' : 'articles'}`}
+    />
+
+    <ul class='mt-2'>
+      {
+        posts.map((post, i) => (
+          <li
+            class='rise group border-b border-rule transition-colors hover:bg-surface'
+            style={`animation-delay: ${i * 60}ms`}
+          >
+            <a
+              href={`/blog/${post.slug}/`}
+              class='flex flex-col gap-5 py-6 sm:flex-row sm:items-center sm:gap-7'
+            >
               <img
                 src={post.data.image.src}
-                class='h-48 object-cover w-full rounded-t-lg'
-              />{' '}
-              {/* Add block and margin-top for spacing */}
-              <p class='p-2'>{post.data.title}</p>
+                alt={post.data.image.alt}
+                loading='lazy'
+                class='h-40 w-full rounded-xl object-cover sm:h-24 sm:w-40 sm:shrink-0'
+              />
+              <div class='min-w-0 flex-1'>
+                <p class='font-mono text-xs uppercase tracking-label text-ink-faint'>
+                  {formattedDate(post.data.date)}
+                </p>
+                <h2 class='mt-2 font-display text-xl font-bold tracking-tight group-hover:text-navy sm:text-2xl'>
+                  {post.data.title}
+                </h2>
+              </div>
+              <span
+                class='hidden shrink-0 font-mono text-sm text-ink-faint transition-colors group-hover:text-flame sm:block'
+                aria-hidden='true'
+              >
+                →
+              </span>
             </a>
-            <p class='p-2 text-sm'>{formattedDate(post.data.date)}</p>
           </li>
-        );
-      })
-    }
-  </ul>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class='pb-8 pt-12'>
+    <div
+      class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'
+    >
+      <h2 class='font-display text-2xl font-extrabold tracking-tight'>
+        Ready to call someone?
+      </h2>
+      <p class='mx-auto mt-3 max-w-reading text-[0.9375rem] text-ink-soft'>
+        Browse licensed electricians across Phoenix and the wider Valley.
+      </p>
+      <a href='/' class='btn-flame mt-7'>Browse the directory</a>
+    </div>
+  </section>
 </Layout>

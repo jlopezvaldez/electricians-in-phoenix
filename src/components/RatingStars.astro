@@ -1,0 +1,46 @@
+---
+interface Props {
+  rating?: number | string | null;
+  size?: 'sm' | 'md';
+}
+
+const { rating, size = 'sm' } = Astro.props;
+
+// `rating` arrives from PocketBase as either a number or a string, and may be
+// missing entirely on older records.
+const value = Number(rating);
+const hasRating = Number.isFinite(value) && value > 0;
+const clamped = Math.max(0, Math.min(5, value));
+const filled = Math.round(clamped);
+
+const star = size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5';
+const text = size === 'md' ? 'text-base' : 'text-sm';
+---
+
+{
+  hasRating ? (
+    <span
+      class='inline-flex items-center gap-1.5'
+      aria-label={`Rated ${clamped.toFixed(1)} out of 5`}
+    >
+      <span class='flex items-center gap-0.5' aria-hidden='true'>
+        {[1, 2, 3, 4, 5].map((i) => (
+          <svg
+            class:list={[star, i <= filled ? 'text-flame' : 'text-rule-strong']}
+            viewBox='0 0 20 20'
+            fill='currentColor'
+          >
+            <path d='M10 1.5l2.47 5.28 5.53.72-4.07 3.9 1.05 5.6L10 14.3l-4.98 2.7 1.05-5.6L2 7.5l5.53-.72L10 1.5z' />
+          </svg>
+        ))}
+      </span>
+      <span class:list={['font-mono font-medium tabular-nums text-ink', text]}>
+        {clamped.toFixed(1)}
+      </span>
+    </span>
+  ) : (
+    <span class='font-mono text-xs uppercase tracking-label text-ink-faint'>
+      Not yet rated
+    </span>
+  )
+}

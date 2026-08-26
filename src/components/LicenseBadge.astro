@@ -1,0 +1,49 @@
+---
+interface Props {
+  licenseNumber?: string | null;
+  licenseClass?: string | null;
+  size?: 'sm' | 'md';
+}
+
+const { licenseNumber, licenseClass, size = 'sm' } = Astro.props;
+
+const number = String(licenseNumber ?? '').trim();
+const cls = String(licenseClass ?? '').trim().toUpperCase();
+const hasLicense = number.length > 0;
+
+// What each classification actually permits, per the AZ ROC register.
+const SCOPE: Record<string, string> = {
+  'R-11': 'Residential electrical',
+  'CR-11': 'Residential & commercial electrical',
+  'C-11': 'Commercial electrical',
+};
+const scope = SCOPE[cls];
+
+const label = [number && `AZ ROC #${number}`, cls].filter(Boolean).join(' · ');
+---
+
+{
+  hasLicense && (
+    <span
+      class:list={[
+        'inline-flex items-center gap-1.5 rounded-full border border-navy/20 bg-navy-soft font-mono uppercase tracking-label text-navy',
+        size === 'md' ? 'px-3 py-1 text-[0.6875rem]' : 'px-2.5 py-0.5 text-[0.625rem]',
+      ]}
+      title={scope ? `${scope} — verified against the Arizona Registrar of Contractors` : undefined}
+    >
+      <svg
+        class={size === 'md' ? 'h-3.5 w-3.5' : 'h-3 w-3'}
+        viewBox='0 0 20 20'
+        fill='currentColor'
+        aria-hidden='true'
+      >
+        <path
+          fill-rule='evenodd'
+          d='M10 1.5l1.9 1.36 2.33-.24 1 2.12 2.12 1-.24 2.33L18.5 10l-1.36 1.9.24 2.33-2.12 1-1 2.12-2.33-.24L10 18.5l-1.9-1.36-2.33.24-1-2.12-2.12-1 .24-2.33L1.5 10l1.36-1.9-.24-2.33 2.12-1 1-2.12 2.33.24L10 1.5zm3.7 6.2a1 1 0 00-1.4-1.4L9 9.6 7.7 8.3a1 1 0 10-1.4 1.4l2 2a1 1 0 001.4 0l4-4z'
+          clip-rule='evenodd'
+        />
+      </svg>
+      {label}
+    </span>
+  )
+}

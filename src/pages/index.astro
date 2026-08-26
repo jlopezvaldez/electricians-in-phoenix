@@ -1,97 +1,128 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import { getElectricians } from '../lib/pocketbase';
-import CompanyCard from '@components/CompanyCard.astro';
+import Layout from '@layouts/Layout.astro';
+import Hero from '@components/Hero.astro';
+import DirectoryResults from '@components/DirectoryResults.astro';
+import ListingRows from '@components/ListingRows.astro';
+import Section from '@components/Section.astro';
+import { getElectricians, getFeatured } from '@lib/pocketbase';
+
+const LIMIT = 24;
 
 const q = Astro.url.searchParams.get('q') ?? '';
 
 const pageStr = Astro.url.searchParams.get('page');
-let page = pageStr ? parseInt(pageStr, 10) : 1;
-if (isNaN(page)) {
-  page = 1; // Ensure page is a number
-}
+const parsed = pageStr ? parseInt(pageStr, 10) : 1;
+const page = Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
 
-const is_search = Astro.request.headers.get('HX-Trigger') === 'search';
+// Three render modes share this route:
+//   ?rows=1        → just the next batch of <li> rows (infinite scroll)
+//   HX-Trigger:search → the whole results panel (live search)
+//   otherwise      → the full page
+const isRowsFragment = Astro.url.searchParams.get('rows') === '1';
+const isSearch = Astro.request.headers.get('HX-Trigger') === 'search';
 
-const electricians1 = await getElectricians({ q, page });
+const { items, totalItems, totalPages } = await getElectricians({
+  q,
+  page,
+  limit: LIMIT,
+});
+
+const featured = isRowsFragment || q || page > 1 ? [] : await getFeatured();
+
+const results = {
+  items,
+  featured,
+  q,
+  page,
+  totalItems,
+  totalPages,
+  limit: LIMIT,
+};
 ---
 
 {
-  is_search && (
-    <>
-      <ul class='grid gap-6 sm:grid-cols-2'>
-        {electricians1?.map((n) => (
-          <CompanyCard company={n} />
-        ))}
-      </ul>
-      {electricians1?.length == 50 && (
-        <div
-          hx-get={`/?page=${page + 1}`}
-          hx-trigger='revealed'
-          hx-target='#electrician-results'
-          hx-select='#electrician-results'
-          hx-swap='beforeend'
-          hx-swap-oob='true'
-        />
-      )}
-    </>
+  isRowsFragment && (
+    <ListingRows
+      items={items}
+      q={q}
+      page={page}
+      totalPages={totalPages}
+      offset={(page - 1) * LIMIT}
+    />
   )
 }
 
-{
-  !is_search && (
-    <Layout title='Electricians in Phoenix'>
-      <main>
-        <Hero />
-        <input
-          class='mt-4 w-full bg-blue-600 border-blue-300 outline-1 rounded-md p-2.5 placeholder-slate-300'
-          name='q'
-          id='search'
-          value={q}
-          hx-get='/'
-          hx-trigger='keyup delay:200ms, search'
-          hx-target='#electrician-results'
-          type='search'
-          placeholder='Search by zip, city, rating...'
-        />
+{isSearch && !isRowsFragment && <DirectoryResults {...results} />}
 
-        <div
-          id='electrician-results'
-          class='py-10 mx-auto text-white max-w-7xl space-y-6'
-        >
-          <ul class='grid gap-6 sm:grid-cols-2'>
-            {electricians1?.map((n) => (
-              // <a
-              //   href={n.href}
-              //   class='block max-w p-6 my-8 border border-blue-300 rounded-lg shadow hover:bg-blue-600'
-              // >
-              //   <h2 class='text-xl'>
-              //     {n.companyName}
-              //     <span>&rarr;</span>
-              //   </h2>
-              //   <p>{n.body}</p>
-              //   <p>
-              //     Average Rating: {n.rating}
-              //     <span> &#x2B50;s</span>
-              //   </p>
-              //   <p>{electricians1.length}</p>
-              // </a>
-              <CompanyCard company={n} />
-            ))}
-          </ul>
-          {electricians1?.length == 50 && (
-            <div
-              hx-get={`/?page=${page + 1}`}
-              hx-trigger='revealed'
-              hx-target='#electrician-results'
-              hx-select='#electrician-results'
-              hx-swap='beforeend'
-              hx-swap-oob='true'
-            />
-          )}
+{
+  !isSearch && !isRowsFragment && (
+    <Layout
+      title='Electricians in Phoenix — Find a Licensed Local Electrician'
+      description='Browse and search local electricians across Phoenix and Maricopa County. Ratings, phone numbers, and service areas — free to browse, free to be listed.'
+    >
+      <Hero q={q} />
+
+      <div id='electrician-results' class='pb-8'>
+        <DirectoryResults {...results} />
+      </div>
+
+      <section class='mt-20'>
+        <Section label='How this list works' />
+        <div class='mt-8 grid gap-8 sm:grid-cols-3'>
+          <div>
+            <p class='font-mono text-sm text-flame'>01</p>
+            <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>
+              Anyone can be listed
+            </h3>
+            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+              Listings are free. Send us your company and we publish it once
+              we've checked it's a real Valley electrician.
+            </p>
+          </div>
+          <div>
+            <p class='font-mono text-sm text-flame'>02</p>
+            <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>
+              You call them directly
+            </h3>
+            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+              Every phone number goes straight to the company. We don't route
+              your call or resell it to three other contractors.
+            </p>
+          </div>
+          <div>
+            <p class='font-mono text-sm text-flame'>03</p>
+            <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>
+              Paid spots are labeled
+            </h3>
+            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+              One company can pay for the featured slot at the top. It's marked
+              as paid, and it never changes anyone's rating or order below it.
+            </p>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section class='mt-20'>
+        <div class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12 sm:py-12'>
+          <p class='label'>For electricians</p>
+          <h2 class='mx-auto mt-4 max-w-xl font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl'>
+            Run an electrical company in the Valley?
+          </h2>
+          <p class='mx-auto mt-4 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+            Get in front of homeowners who are already looking for an
+            electrician — not browsing, looking. Listing is free and takes about
+            a minute.
+          </p>
+          <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
+            <a href='/submit' class='btn-flame'>
+              Add your company — free
+            </a>
+            <a href='/advertise' class='btn-ghost'>
+              See featured placement
+            </a>
+          </div>
+        </div>
+      </section>
     </Layout>
   )
 }

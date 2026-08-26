@@ -1,67 +1,66 @@
 ---
 interface Props {
   title: string;
+  description?: string;
+  wide?: boolean;
 }
 
 import Footer from '@components/Footer.astro';
 import TopBar from '@components/TopBar.astro';
 import '@src/site.css';
 
-const { title = 'Electricians in Phoenix' } = Astro.props;
+const {
+  title = 'Electricians in Phoenix',
+  description = 'A free directory of licensed electricians across Phoenix and Maricopa County. Search by city, ZIP, or company name.',
+  wide = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>
 <html lang='en'>
   <head>
     <meta charset='UTF-8' />
-    <meta name='description' content='Astro description' />
-    <meta name='viewport' content='width=device-width' />
-    <link rel='icon' type='image/png' href='/high-voltage.svg' sizes='32x32' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='description' content={description} />
+    <link rel='canonical' href={canonical.href} />
+    <link rel='icon' type='image/svg+xml' href='/high-voltage.svg' />
     <link rel='sitemap' href='/sitemap-index.xml' />
+
+    <meta property='og:type' content='website' />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:url' content={canonical.href} />
+    <meta name='twitter:card' content='summary_large_image' />
+
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      rel='stylesheet'
+      href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap'
+    />
 
     <script
       defer
-      src='https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js'
-    ></script>
+      src='https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js'></script>
     <script src='https://unpkg.com/htmx.org@1.9.9'></script>
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class=''>
-    <div class='max-w-5xl px-4 py-4 mx-auto text-white'>
-      <TopBar />
+  <body class='min-h-screen bg-canvas font-sans text-ink antialiased'>
+    <a
+      href='#main'
+      class='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-white'
+      >Skip to content</a
+    >
+
+    <TopBar />
+
+    <main id='main' class={wide ? '' : 'mx-auto w-full max-w-5xl px-5 sm:px-8'}>
       <slot />
-      <Footer />
-    </div>
+    </main>
+
+    <Footer />
   </body>
 </html>
-
-<style is:global>
-  :root {
-    --accent: 92, 87, 255;
-    --accent-light: 204, 233, 250;
-    --accent-dark: 2, 8, 115;
-    --accent-gradient: linear-gradient(
-      45deg,
-      rgb(var(--accent)),
-      rgb(var(--accent-light)) 30%,
-      white 60%
-    );
-  }
-
-  main {
-    margin: auto;
-    padding: 1rem;
-    width: 900px;
-    max-width: calc(100% - 2rem);
-    color: white;
-    font-size: 20px;
-    line-height: 1.6;
-  }
-
-  html {
-    font-family: system-ui, sans-serif;
-    background: #1548ca;
-    background-size: 224px;
-  }
-</style>
