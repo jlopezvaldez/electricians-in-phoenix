@@ -1,5 +1,6 @@
 ---
-title: How to Find the Best Electricians in Phoenix for Your Google Nest Install and More!
+title: Who Installs Google Nest and Smart Thermostats in Phoenix
+description: 'What a smart-thermostat install involves in a Phoenix home, when you need a C-wire, and how to find a Valley electrician who handles Nest and smart-home wiring.'
 date: 2024-04-10
 image:
   src: '/dan-lefebvre-RFAHj4tI37Y-unsplash.jpg'

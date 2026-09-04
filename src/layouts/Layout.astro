@@ -16,6 +16,38 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const origin = (Astro.site ?? Astro.url.origin).toString();
+const ogImage = new URL('/og.png', origin).href;
+
+// Site-wide entity + search box. Rendered on every page so Google can attach
+// a sitelinks search box to the "electricians in phoenix" brand result.
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}#website`,
+      url: origin,
+      name: 'Electricians in Phoenix',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${origin}?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${origin}#org`,
+      name: 'Electricians in Phoenix',
+      url: origin,
+      description:
+        'A free directory of licensed electricians across Phoenix and Maricopa County, AZ.',
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -32,7 +64,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta property='og:title' content={title} />
     <meta property='og:description' content={description} />
     <meta property='og:url' content={canonical.href} />
+    <meta property='og:image' content={ogImage} />
     <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:image' content={ogImage} />
+
+    <script
+      type='application/ld+json'
+      is:inline
+      set:html={JSON.stringify(siteJsonLd)}
+    />
 
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />

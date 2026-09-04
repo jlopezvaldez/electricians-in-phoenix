@@ -1,5 +1,6 @@
 ---
 title: The Ultimate Guide to Finding the Best Electricians in Phoenix
+description: 'How to vet an electrician in Phoenix: checking the AZ ROC license, comparing quotes, spotting red flags, and what common Valley electrical jobs should cost.'
 date: 2024-04-04
 image:
   src: '/chris-tingom-BaDrWEr794Q-unsplash.jpg'

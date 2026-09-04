@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Don't index the search-results permutations of the homepage
+Disallow: /?q=
+Disallow: /*&rows=1
+Disallow: /*?rows=1
+
+Sitemap: https://electriciansinphoenix.com/sitemap-index.xml

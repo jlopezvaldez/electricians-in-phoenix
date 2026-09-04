@@ -57,14 +57,33 @@ const results = {
 {
   !isSearch && !isRowsFragment && (
     <Layout
-      title='Electricians in Phoenix — Find a Licensed Local Electrician'
-      description='Browse and search local electricians across Phoenix and Maricopa County. Ratings, phone numbers, and service areas — free to browse, free to be listed.'
+      title='Electricians in Phoenix, AZ — Licensed Local Directory'
+      description='Find licensed electricians in Phoenix, AZ. Search by city, ZIP, or company name for ratings, real phone numbers, and service areas. Free to browse, free to be listed.'
     >
       <Hero q={q} />
 
       <div id='electrician-results' class='pb-8'>
         <DirectoryResults {...results} />
       </div>
+
+      <section class='mt-20'>
+        <Section label='Electricians in Phoenix, AZ' />
+        <div class='mt-6 max-w-reading space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          <p>
+            This is a straight directory of electricians in Phoenix and the
+            surrounding Maricopa County cities — Scottsdale, Mesa, Tempe,
+            Chandler, Gilbert, Glendale, Peoria, and the rest of the Valley.
+            Every listing shows a real phone number that rings the company
+            directly, with no form and no call routing in between.
+          </p>
+          <p>
+            Search by city, ZIP code, or company name to narrow the list. Where
+            a company's Arizona Registrar of Contractors (AZ ROC) license is on
+            file, it's shown on the listing so you can check the license class
+            before you call.
+          </p>
+        </div>
+      </section>
 
       <section class='mt-20'>
         <Section label='How this list works' />

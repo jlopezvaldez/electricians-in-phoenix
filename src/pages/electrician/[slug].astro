@@ -93,7 +93,7 @@ const jsonLd = {
       bestRating: '5',
     },
   }),
-  areaServed: { '@type': 'City', name: 'Phoenix' },
+  areaServed: { '@type': 'City', name: company.city || 'Phoenix' },
   ...(company.licenseNumber && {
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',

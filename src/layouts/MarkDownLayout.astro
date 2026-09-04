@@ -1,7 +1,7 @@
 ---
 import Layout from './Layout.astro';
 
-const { title, date, image } = Astro.props;
+const { title, description, date, image } = Astro.props;
 
 const formattedDate = (date: string) =>
   new Date(date).toLocaleDateString('en-us', {
@@ -9,9 +9,34 @@ const formattedDate = (date: string) =>
     month: 'short',
     day: 'numeric',
   });
+
+const origin = (Astro.site ?? Astro.url.origin).toString();
+const canonical = new URL(Astro.url.pathname, origin).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  ...(description && { description }),
+  datePublished: new Date(date).toISOString(),
+  dateModified: new Date(date).toISOString(),
+  image: new URL(image.src, origin).href,
+  author: { '@type': 'Person', name: 'Jonathan' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Electricians in Phoenix',
+    url: origin,
+  },
+  mainEntityOfPage: canonical,
+};
 ---
 
-<Layout title={`${title} — Electricians in Phoenix`}>
+<Layout title={`${title} — Electricians in Phoenix`} description={description}>
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
   <article class='pb-8 pt-10'>
     <nav aria-label='Breadcrumb'>
       <a
