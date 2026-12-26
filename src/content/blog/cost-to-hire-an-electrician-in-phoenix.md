@@ -1,0 +1,49 @@
+---
+title: What Does It Cost to Hire an Electrician in Phoenix?
+description: 'Ballpark 2026 prices for common electrical jobs in Phoenix — service calls, outlets, ceiling fans, panel upgrades, EV chargers, and rewires — plus how Valley electricians price the work.'
+date: 2026-08-20
+image:
+  src: '/micheile-henderson-SoT4-mZhyhE-unsplash.jpg'
+  alt: 'Stacked coins, standing in for the cost of electrical work.'
+---
+
+The honest answer is "it depends," but that's not helpful when you're trying to figure out if a quote is fair. Here's a plain-English guide to what electrical work tends to cost in the Phoenix area as of 2026, and why the numbers land where they do.
+
+Treat every figure below as a starting point. Prices move with copper, permit fees, and how busy the Valley is, and a hard-to-reach panel or aluminum wiring can change a job completely. The reliable move is still to get two or three quotes — which is the whole reason this directory lists real phone numbers.
+
+## How electricians price a job
+
+Most Valley shops work one of two ways:
+
+- **Service call plus hourly.** You pay a trip or diagnostic fee to get someone to the door — commonly **$75 to $150** in Phoenix — then an hourly rate on top, often **$90 to $150 an hour** for a licensed electrician, more for a master electrician or after-hours work.
+- **Flat-rate pricing.** The electrician quotes the whole task from a price book before starting. You know the number up front; it already has the trip fee and some contingency baked in.
+
+Neither is a scam. Flat-rate feels safer for homeowners; hourly can be cheaper on a quick job. Ask which one you're getting.
+
+## Rough prices for common jobs
+
+| Job | Typical Phoenix range (2026) |
+|---|---|
+| Replace a switch, outlet, or dimmer | $120 – $250 |
+| Add a new outlet or dedicated circuit | $250 – $900 |
+| Install or replace a ceiling fan | $150 – $450 |
+| Whole-home surge protector | $250 – $600 |
+| Install a 240V EV charger circuit | $500 – $2,200 |
+| Replace / upgrade the main panel to 200A | $1,800 – $4,500 |
+| Upgrade the service (utility mast, meter, panel) | $2,500 – $6,500 |
+| Whole-home rewire | $8,000 – $25,000+ |
+
+The spread is wide for a reason. A panel swap in a garage with clear access is a different job from one buried behind a water heater in a hallway closet, and a rewire on a 1,100 sq ft block house is not a rewire on a 3,000 sq ft two-story.
+
+## What drives the Phoenix number up
+
+- **Older west-side and central homes.** Aluminum branch wiring, cloth-insulated conductors, and Federal Pacific or Zinsco panels all add labor and parts.
+- **Attic work in summer.** Running new circuits through a Phoenix attic in July is slow, miserable work, and it's priced that way. If the job can wait for winter, it may cost less.
+- **Permits and inspection.** Panel and service work in Phoenix needs a permit and a city inspection. Expect that on the quote as a line item.
+- **HOA and utility coordination.** Service upgrades often need an APS or SRP disconnect and reconnect, which adds scheduling time.
+
+## Getting a quote you can trust
+
+Ask for the quote in writing, with the scope spelled out: what's being installed, what brand of panel or breaker, whether the permit is included, and whether drywall patching is your problem or theirs. If one bid is far below the others, that's usually a sign it's missing something — ask what.
+
+When you're ready, [browse the directory](/) for licensed electricians across Phoenix and the rest of the Valley, or start with your city: [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), or [Peoria](/electricians/peoria).

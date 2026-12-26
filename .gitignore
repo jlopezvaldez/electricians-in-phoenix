@@ -21,8 +21,8 @@ pnpm-debug.log*
 .DS_Store
 
 .netlify/
-# import working files
-data/
+# import working files and private contact emails (root only: src/data/ must be committed)
+/data/
 
 # AZ ROC source export (12MB, re-downloadable)
 ROC_Posting-List_*.csv

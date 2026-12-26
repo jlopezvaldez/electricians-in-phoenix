@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import { CITIES } from '@lib/cities';
 
 const { title, description, date, image } = Astro.props;
 
@@ -11,27 +12,48 @@ const formattedDate = (date: string) =>
   });
 
 const origin = (Astro.site ?? Astro.url.origin).toString();
-const canonical = new URL(Astro.url.pathname, origin).href;
+// Posts are prerendered as /blog/<slug>/index.html, which Netlify serves at
+// the trailing-slash URL — keep the canonical on that exact form.
+const path = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(path, origin).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: title,
-  ...(description && { description }),
-  datePublished: new Date(date).toISOString(),
-  dateModified: new Date(date).toISOString(),
-  image: new URL(image.src, origin).href,
-  author: { '@type': 'Person', name: 'Jonathan' },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Electricians in Phoenix',
-    url: origin,
-  },
-  mainEntityOfPage: canonical,
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: title,
+      ...(description && { description }),
+      datePublished: new Date(date).toISOString(),
+      dateModified: new Date(date).toISOString(),
+      image: new URL(image.src, origin).href,
+      author: { '@type': 'Person', name: 'Jonathan', url: new URL('/about', origin).href },
+      publisher: { '@id': `${origin}#org` },
+      mainEntityOfPage: canonical,
+      inLanguage: 'en-US',
+      about: { '@type': 'Place', name: 'Phoenix, Arizona' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Electricians in Phoenix', item: origin },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: new URL('/blog/', origin).href },
+        { '@type': 'ListItem', position: 3, name: title, item: canonical },
+      ],
+    },
+  ],
 };
 ---
 
-<Layout title={`${title} — Electricians in Phoenix`} description={description}>
+<Layout
+  title={`${title} — Electricians in Phoenix`}
+  description={description}
+  canonical={canonical}
+  ogType='article'
+  image={image.src}
+>
   <script
     type='application/ld+json'
     is:inline
@@ -40,7 +62,7 @@ const jsonLd = {
   <article class='pb-8 pt-10'>
     <nav aria-label='Breadcrumb'>
       <a
-        href='/blog'
+        href='/blog/'
         class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
       >
         <span aria-hidden='true'>←</span> All guides
@@ -48,7 +70,10 @@ const jsonLd = {
     </nav>
 
     <header class='mt-8'>
-      <p class='label'>{formattedDate(date)}</p>
+      <p class='label'>
+        <time datetime={new Date(date).toISOString()}>{formattedDate(date)}</time>
+        {' · '}By <a href='/about' class='hover:text-flame'>Jonathan</a>
+      </p>
       <h1
         class='mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
       >
@@ -71,12 +96,34 @@ const jsonLd = {
     >
       <p class='label'>Next step</p>
       <h2 class='mt-4 font-display text-2xl font-extrabold tracking-tight'>
-        Find an electrician near you.
+        Find a licensed electrician near you.
       </h2>
       <p class='mx-auto mt-3 max-w-reading text-[0.9375rem] text-ink-soft'>
-        Real phone numbers for local companies. No forms, no lead brokers.
+        Real phone numbers for local companies, with the AZ ROC license shown
+        where we have it. No forms, no lead brokers.
       </p>
-      <a href='/' class='btn-flame mt-7'>Browse the directory</a>
+      <div class='mt-7 flex flex-wrap items-center justify-center gap-3'>
+        <a href='/' class='btn-flame'>Browse Phoenix electricians</a>
+        <a href='/emergency-electrician-phoenix' class='btn-ghost'
+          >Need help right now?</a
+        >
+      </div>
     </div>
+
+    <nav class='mt-12' aria-label='Electricians by city'>
+      <h2 class='label'>Electricians by city</h2>
+      <ul class='mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm'>
+        <li><a href='/' class='text-ink-soft hover:text-flame'>Phoenix</a></li>
+        {
+          CITIES.map((c) => (
+            <li>
+              <a href={`/electricians/${c.slug}`} class='text-ink-soft hover:text-flame'>
+                {c.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </article>
 </Layout>

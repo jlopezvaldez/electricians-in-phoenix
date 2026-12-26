@@ -6,7 +6,7 @@ interface Props {
 
 const { rating, size = 'sm' } = Astro.props;
 
-// `rating` arrives from PocketBase as either a number or a string, and may be
+// `rating` is stored as either a number or a string, and may be
 // missing entirely on older records.
 const value = Number(rating);
 const hasRating = Number.isFinite(value) && value > 0;

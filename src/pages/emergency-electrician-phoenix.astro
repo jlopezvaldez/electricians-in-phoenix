@@ -1,0 +1,227 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
+import ListingRow from '@components/ListingRow.astro';
+import { getElectricians } from '@lib/pocketbase';
+import { CITIES } from '@lib/cities';
+
+const PREVIEW = 12;
+const { items, totalItems } = await getElectricians({ page: 1, limit: PREVIEW });
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+
+const signs = [
+  'A burning smell, smoke, or scorch marks around an outlet, switch, or the panel',
+  'Buzzing, crackling, or sparks from an outlet or the breaker box',
+  'An outlet, switch plate, or panel that is hot to the touch',
+  'Sudden loss of power to part of the house with no storm and no utility outage',
+  'A breaker that trips again the instant you reset it, or won’t reset at all',
+  'Exposed or damaged wiring you can see, especially after work on the house',
+  'Water leaking near the panel, an outlet, or a light fixture',
+  'A visible spark or flash from an appliance or the meter',
+];
+
+const notEmergency = [
+  'One dead outlet with everything else working',
+  'A single breaker that tripped once and holds after a reset',
+  'A light fixture or ceiling fan that flickers on its own circuit',
+  'A GFCI outlet that won’t reset (try the "test/reset" buttons first)',
+];
+
+const faqs = [
+  {
+    q: 'Do the electricians in this directory offer 24/7 service?',
+    a: 'Some do, some don’t. This is a directory, not a dispatch service, so call and ask about after-hours and weekend availability. Many Valley shops run an on-call line for exactly this.',
+  },
+  {
+    q: 'What counts as an electrical emergency?',
+    a: 'Anything with a burning smell, smoke, sparks, heat at an outlet or panel, exposed live wiring, or water meeting electricity. If you see flames or a downed power line arcing, call 911 first.',
+  },
+  {
+    q: 'The power is out on my whole street. Who do I call?',
+    a: 'That’s a utility problem, not an electrician. Report it to APS or SRP through their outage line or website. Call an electrician when the outage stops at your property line.',
+  },
+  {
+    q: 'Is an after-hours call more expensive?',
+    a: 'Usually yes. Expect a higher trip fee and hourly rate for nights, weekends, and holidays. Ask for the after-hours rate before the truck rolls.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const pageLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Emergency Electrician in Phoenix',
+  url: new URL('/emergency-electrician-phoenix', origin).href,
+  about: { '@type': 'Organization', name: 'Electricians in Phoenix', url: origin },
+  description:
+    'How to tell an electrical emergency from a nuisance, what to do first, and Phoenix-area electricians to call for urgent and after-hours work.',
+};
+---
+
+<Layout
+  title='Emergency Electrician in Phoenix — 24/7 Urgent Electrical Help'
+  description='Sparks, a burning smell, or sudden power loss? How to tell an electrical emergency from a nuisance, what to do first, and Phoenix electricians to call for after-hours work.'
+  canonical='/emergency-electrician-phoenix'
+>
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(pageLd)}
+  />
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(faqLd)}
+  />
+
+  <section class='relative isolate pb-12 pt-14 sm:pt-20'>
+    <div
+      class='pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center'
+      aria-hidden='true'
+    >
+      <div class='h-72 w-[46rem] max-w-full rounded-full bg-flame/[0.16] blur-[90px]'></div>
+    </div>
+
+    <p class='label'>Phoenix &middot; Maricopa County &middot; Urgent electrical</p>
+    <h1
+      class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      Emergency electrician <span class='text-flame'>in Phoenix</span>
+    </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      If you smell burning, see sparks, or a part of the house just went dark,
+      this page is the fast path: how to tell a real emergency from a nuisance,
+      what to do in the next five minutes, and Valley electricians to call.
+    </p>
+
+    <div
+      class='mt-8 rounded-2xl border-2 border-flame bg-flame-soft px-5 py-5 sm:px-7'
+    >
+      <p class='font-display text-lg font-bold tracking-tight'>
+        Fire, smoke, or a downed power line? Call 911 first.
+      </p>
+      <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+        For a neighborhood outage or a downed line that isn't on fire, report it
+        to your utility — <strong>APS</strong> or <strong>SRP</strong> — through
+        their outage line or website. An electrician is for problems that stop at
+        your property.
+      </p>
+    </div>
+  </section>
+
+  <section class='pb-12'>
+    <Section label='Is this an emergency?' />
+    <div class='mt-6 grid gap-8 sm:grid-cols-2'>
+      <div>
+        <h2 class='font-display text-lg font-bold tracking-tight text-flame-deep'>
+          Call now — and cut the power if you can do it safely
+        </h2>
+        <ul class='mt-4 space-y-2.5 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          {signs.map((s) => (
+            <li class='flex gap-2.5'>
+              <span class='mt-0.5 shrink-0 text-flame' aria-hidden='true'>&#9888;</span>
+              {s}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class='font-display text-lg font-bold tracking-tight'>
+          Not an emergency — book a normal visit
+        </h2>
+        <ul class='mt-4 space-y-2.5 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          {notEmergency.map((s) => (
+            <li class='flex gap-2.5'>
+              <span class='mt-0.5 shrink-0 text-ink-faint' aria-hidden='true'>&#8226;</span>
+              {s}
+            </li>
+          ))}
+        </ul>
+        <p class='mt-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          These still need fixing — they're just not worth an after-hours rate.
+          <a href='/' class='text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'>Browse the directory</a> and call during business hours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class='pb-12'>
+    <Section label='What to do first' />
+    <ol class='mt-6 max-w-reading space-y-3 text-[0.9375rem] leading-relaxed text-ink-soft'>
+      <li>
+        <strong class='text-ink'>Stop using the circuit.</strong> Unplug what you
+        can reach safely. Don't touch anything that's hot, wet, or sparking.
+      </li>
+      <li>
+        <strong class='text-ink'>Kill power if it's safe.</strong> If the panel
+        itself isn't hot, smoking, or wet, switch off the affected breaker — or
+        the main breaker for the whole house. If the panel is the problem, stay
+        away from it and get everyone out.
+      </li>
+      <li>
+        <strong class='text-ink'>Keep clear of water.</strong> Never stand in
+        standing water to reach a panel or outlet.
+      </li>
+      <li>
+        <strong class='text-ink'>Call an electrician</strong> and say it's urgent.
+        Describe what you saw and smelled, and ask for the after-hours rate.
+      </li>
+    </ol>
+  </section>
+
+  <section class='pb-12'>
+    <Section
+      label='Phoenix electricians to call'
+      meta={totalItems > 0 ? `${totalItems} listed` : undefined}
+    />
+    <p class='mt-4 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+      A sample from the directory. Not every company runs a 24-hour line, so
+      call and ask about after-hours availability.
+    </p>
+    {items.length > 0 && (
+      <ol class='mt-2'>
+        {items.map((company, i) => (
+          <ListingRow company={company} index={i + 1} />
+        ))}
+      </ol>
+    )}
+    <a href='/' class='btn-flame mt-8'>
+      {totalItems > 0 ? `See all ${totalItems} electricians` : 'Browse the directory'}
+    </a>
+    <p class='mt-6 text-sm text-ink-soft'>
+      Outside Phoenix?{' '}
+      {CITIES.map((c, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={`/electricians/${c.slug}`} class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'>
+            {c.name}
+          </a>
+        </>
+      ))}
+    </p>
+  </section>
+
+  <section class='pb-8'>
+    <Section label='Common questions' />
+    <dl class='mt-6 divide-y divide-rule border-y border-rule'>
+      {faqs.map((faq) => (
+        <div class='py-6'>
+          <dt class='font-display text-lg font-bold tracking-tight'>{faq.q}</dt>
+          <dd class='mt-2 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+            {faq.a}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</Layout>

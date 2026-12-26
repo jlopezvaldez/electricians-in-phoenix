@@ -2,6 +2,7 @@
 import RatingStars from '@components/RatingStars.astro';
 import LicenseBadge from '@components/LicenseBadge.astro';
 import { profileUrl } from '@lib/slug';
+import { isPaid } from '@lib/plans';
 
 interface Props {
   company: Record<string, any>;
@@ -12,6 +13,7 @@ interface Props {
 const { company, index } = Astro.props;
 
 const href = profileUrl(company);
+const paid = isPaid(company);
 const telHref = company.phone
   ? `tel:${String(company.phone).replace(/[^\d+]/g, '')}`
   : null;
@@ -25,7 +27,10 @@ const delay = `${Math.min((index ?? 0) * 35, 420)}ms`;
 ---
 
 <li
-  class='rise group relative border-b border-rule transition-colors last:border-b-0 hover:bg-surface'
+  class:list={[
+    'rise group relative border-b border-rule transition-colors last:border-b-0 hover:bg-surface',
+    paid && 'border-l-2 border-l-flame bg-flame-soft/40 pl-3 sm:pl-4',
+  ]}
   style={`animation-delay: ${delay}`}
 >
   <div class='flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:gap-6'>
@@ -48,6 +53,17 @@ const delay = `${Math.min((index ?? 0) * 35, 420)}ms`;
           </a>
         </h3>
         <RatingStars rating={company.rating} />
+        {
+          paid && (
+            <a
+              href='/advertise'
+              class='relative z-10 inline-flex items-center gap-1 rounded-full bg-flame px-2.5 py-0.5 font-mono text-[0.625rem] font-semibold uppercase tracking-label text-white'
+              title='Paid placement — see how it works'
+            >
+              <span aria-hidden='true'>★</span> Featured
+            </a>
+          )
+        }
       </div>
 
       <div class='mt-2 flex flex-wrap items-center gap-x-3 gap-y-2'>
@@ -78,7 +94,10 @@ const delay = `${Math.min((index ?? 0) * 35, 420)}ms`;
     >
       {
         telHref ? (
-          <a href={telHref} class='btn-navy whitespace-nowrap'>
+          <a
+            href={telHref}
+            class:list={['whitespace-nowrap', paid ? 'btn-flame' : 'btn-navy']}
+          >
             <svg
               class='h-4 w-4'
               fill='none'

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Submission received — Electricians in Phoenix</title>
+  </head>
+  <body style="max-width: 36rem; margin: 4rem auto; padding: 0 1.25rem; font-family: sans-serif; line-height: 1.6">
+    <!-- Visitors without JavaScript land here after submitting /submit. -->
+    <h1>Thanks for your submission</h1>
+    <p>We check every company by hand before it goes live.</p>
+    <p><a href="/">Back to the directory</a></p>
+
+    <!--
+      Netlify scans this file at deploy time to register the form used on
+      /submit. Field names must match src/pages/submit.astro.
+    -->
+    <form name="submit-listing" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="submit-listing" />
+      <input type="text" name="bot-field" />
+      <input type="email" name="userEmail" />
+      <input type="text" name="companyName" />
+      <input type="tel" name="phone" />
+      <input type="url" name="website" />
+      <input type="text" name="address" />
+      <input type="text" name="city" />
+      <input type="text" name="zip" />
+    </form>
+  </body>
+</html>

@@ -1,233 +1,308 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Section from '@components/Section.astro';
+import { getElectricians } from '@lib/pocketbase';
+import { CITIES } from '@lib/cities';
+import {
+  PLANS,
+  PHOENIX_SPONSOR_PRICE,
+  CONTACT_EMAIL,
+  checkoutHref,
+  isStripe,
+} from '@lib/plans';
 
-const EMAIL = 'holidaysmith524@gmail.com';
-const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
-  'Featured spot — Electricians in Phoenix'
-)}&body=${encodeURIComponent(
-  'Company name:\nPhone:\nWebsite:\nCity you serve:\n\nI want the featured spot.'
-)}`;
+// Real count of live listings for the proof line; 0 hides it.
+const { totalItems } = await getElectricians({ limit: 1 });
 
-// TODO: set the real price before launch. Leave as-is and the card shows a
-// "request pricing" state rather than inventing a number.
-const PRICE: string | null = null;
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+const featuredPlan = PLANS.find((p) => p.id === 'featured')!;
+const sponsorPlan = PLANS.find((p) => p.id === 'sponsor')!;
+const yearOfFeatured = featuredPlan.price * 12;
 
-const included = [
-  {
-    title: 'Top of the directory',
-    body: 'Your listing sits above every alphabetical result on the homepage — the first company anyone sees.',
-  },
-  {
-    title: 'A card people cannot scroll past',
-    body: "Orange border, warm wash, and the only glowing element on an otherwise quiet page. It's built to interrupt.",
-  },
-  {
-    title: 'One tap to call',
-    body: 'A click-to-call button with your number on it, plus a direct link to your own site. No forms in between.',
-  },
-  {
-    title: 'Your full profile page',
-    body: 'Address, service area, rating, description, and directions — on a page search engines can index.',
-  },
-  {
-    title: 'One spot, one company',
-    body: "No rotation, no sharing it with three competitors. While you hold it, it's yours alone.",
-  },
-];
+const planHref = (id: string, fallback?: string) =>
+  id === 'basic' ? fallback ?? '/submit' : checkoutHref(id);
 
-const steps = [
-  {
-    n: '01',
-    title: 'Email us',
-    body: 'Tell us your company name and the number you want calls to land on.',
-  },
-  {
-    n: '02',
-    title: 'We verify the listing',
-    body: "We check you're a real, licensed Valley electrician and get your details right.",
-  },
-  {
-    n: '03',
-    title: "You're at the top",
-    body: 'Usually live within 24 hours. Cancel any time — no contract.',
-  },
+// Phoenix job prices, from /blog/cost-to-hire-an-electrician-in-phoenix.
+const jobs = [
+  { job: '200A panel upgrade', range: '$1,800 – $4,500' },
+  { job: '240V EV charger circuit', range: '$500 – $2,200' },
+  { job: 'Service upgrade (mast, meter, panel)', range: '$2,500 – $6,500' },
+  { job: 'Whole-home surge protector', range: '$250 – $600' },
 ];
 
 const faqs = [
   {
-    q: 'Is the spot rotated between advertisers?',
-    a: "No. One company holds it at a time. If it's taken when you email, we'll tell you straight away and let you know when it frees up.",
+    q: 'What exactly does Featured change?',
+    a: `Your listing gets a “Featured” badge and is sorted above every free listing on your city page, the Phoenix directory, and in search results. Your profile page also drops the “other electricians nearby” list that free profiles show. It costs $${featuredPlan.price} a month.`,
   },
   {
-    q: 'Does paying change my rating or move me up the list?',
-    a: 'No. Ratings are never affected by payment, and the alphabetical list below the featured card is untouched. The paid card is labeled as paid, every time.',
+    q: 'How is City Sponsor different?',
+    a: `A City Sponsor gets the large card at the very top of one city page — Mesa, Scottsdale, Tempe, Chandler, Gilbert, Glendale, or Peoria — for $${sponsorPlan.price} a month, and includes everything in Featured. There is one sponsor per city. The Phoenix sponsor holds the homepage card for $${PHOENIX_SPONSOR_PRICE} a month.`,
   },
   {
-    q: 'What if I already have a free listing?',
-    a: "We use it. Nothing gets duplicated — your existing listing is promoted into the featured card and keeps its profile page.",
+    q: 'Does paying change my rating?',
+    a: 'No. Ratings come from public review data and are never edited for anyone. Paid listings are labeled “Featured” every time they appear, so homeowners always know which placement is paid.',
   },
   {
-    q: 'Can I cancel?',
-    a: 'Any time. Email us and the spot comes down. Your free listing stays exactly where it was.',
+    q: 'Do you sell or route my calls?',
+    a: 'Never. The phone number on your listing is your number. Calls go straight to you; there is no tracking line, no per-lead fee, and nothing gets resold to other contractors.',
   },
   {
-    q: 'Do you sell my calls to other contractors?',
-    a: "Never. That's the whole reason this site exists. Calls go to your phone and stop there.",
+    q: 'Is there a contract? Can I cancel?',
+    a: 'Month to month, no contract. Email to cancel and the paid placement comes down at the end of the month you paid for. Your free listing stays where it was.',
+  },
+  {
+    q: 'Do I need an Arizona ROC license?',
+    a: 'Paid placement is for licensed electrical contractors. We check your AZ ROC license (R-11, C-11, or CR-11) before a paid listing goes live, and the license number is shown on it.',
   },
 ];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+// Prices here are exactly the ones printed on the cards below.
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Featured listings for Phoenix electricians',
+  serviceType: 'Directory advertising',
+  provider: { '@id': `${origin}#org` },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Maricopa County, AZ' },
+  url: new URL('/advertise', origin).href,
+  offers: [
+    ...PLANS.map((p) => ({
+      '@type': 'Offer',
+      name: p.name,
+      price: String(p.price),
+      priceCurrency: 'USD',
+      description: p.tagline,
+      ...(p.price > 0 && {
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: String(p.price),
+          priceCurrency: 'USD',
+          unitCode: 'MON',
+        },
+      }),
+    })),
+    {
+      '@type': 'Offer',
+      name: 'Phoenix Sponsor (homepage)',
+      price: String(PHOENIX_SPONSOR_PRICE),
+      priceCurrency: 'USD',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: String(PHOENIX_SPONSOR_PRICE),
+        priceCurrency: 'USD',
+        unitCode: 'MON',
+      },
+    },
+  ],
+};
 ---
 
 <Layout
-  title='Advertise — Be the Featured Electrician in Phoenix'
-  description='One company holds the featured spot at the top of the Phoenix electrician directory. Click-to-call placement above every other listing. No lead resale, no contract.'
+  title={`Get Featured — Advertising for Phoenix Electricians, from $${featuredPlan.price}/mo`}
+  description={`List your electrical company free, or get Featured above every free listing for $${featuredPlan.price}/mo. One City Sponsor per city. Calls go straight to you — no lead fees, no contract.`}
+  canonical='/advertise'
 >
+  <script type='application/ld+json' is:inline set:html={JSON.stringify(serviceLd)} />
+  <script type='application/ld+json' is:inline set:html={JSON.stringify(faqLd)} />
+
   <section class='relative isolate pb-14 pt-16 sm:pt-20'>
     <div
       class='pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center'
       aria-hidden='true'
     >
-      <div
-        class='h-72 w-[46rem] max-w-full rounded-full bg-flame/[0.16] blur-[90px]'
-      >
-      </div>
+      <div class='h-72 w-[46rem] max-w-full rounded-full bg-flame/[0.16] blur-[90px]'></div>
     </div>
 
-    <p class='label'>Featured placement · One spot</p>
+    <p class='label'>For electrical contractors · Phoenix metro</p>
 
     <h1
       class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]'
     >
-      Be the first electrician <span class='text-flame'>they call.</span>
+      One panel upgrade pays for <span class='text-flame'>a year of Featured.</span>
     </h1>
 
     <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
-      One company holds the featured spot at the top of the Phoenix directory.
-      Every visitor sees it before they see anyone else — including the people
-      searching at 11pm because the breaker won't reset.
+      Homeowners land here searching “electrician in Phoenix” and call straight
+      from the list. Featured puts your number above every free listing for
+      ${featuredPlan.price} a month — ${yearOfFeatured} a year, less than the
+      low end of a single 200A panel job in the Valley.
     </p>
 
     <div class='mt-9 flex flex-wrap items-center gap-3'>
-      <a href={mailto} class='btn-flame py-3 text-base'
-        >Claim the featured spot</a
-      >
-      <a href='/' class='btn-ghost py-3'>See where it appears</a>
+      <a href={checkoutHref('featured')} class='btn-flame py-3 text-base'>
+        Get Featured — ${featuredPlan.price}/mo
+      </a>
+      <a href='#plans' class='btn-ghost py-3'>Compare plans</a>
     </div>
+
+    <p class='mt-5 font-mono text-xs uppercase tracking-label text-ink-faint'>
+      No lead fees · No call tracking · Month to month
+      {totalItems > 0 && <> · {totalItems} Valley companies listed</>}
+    </p>
   </section>
 
-  {/* What the placement actually looks like */}
-  <section class='pb-16'>
-    <Section label='What you get' />
+  <section id='plans' class='scroll-mt-24 pb-16'>
+    <Section label='Plans' />
 
-    <div class='mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2'>
+    <div class='mt-8 grid gap-6 lg:grid-cols-3'>
       {
-        included.map((item) => (
-          <div class='border-t border-rule pt-5'>
-            <h3 class='flex items-start gap-2.5 font-display text-lg font-bold tracking-tight'>
-              <span class='mt-0.5 text-flame' aria-hidden='true'>
-                ★
+        PLANS.map((plan) => (
+          <div
+            class:list={[
+              'flex flex-col rounded-2xl p-6 sm:p-7',
+              plan.recommended
+                ? 'border-2 border-flame bg-flame-soft shadow-flame'
+                : 'border border-rule bg-surface',
+            ]}
+          >
+            <div class='flex items-center justify-between gap-3'>
+              <h2 class='font-display text-xl font-extrabold tracking-tight'>
+                {plan.name}
+              </h2>
+              {plan.recommended && (
+                <span class='rounded-full bg-flame px-2.5 py-0.5 font-mono text-[0.625rem] font-semibold uppercase tracking-label text-white'>
+                  Recommended
+                </span>
+              )}
+            </div>
+            <p class='mt-2 text-sm text-ink-soft'>{plan.tagline}</p>
+
+            <p class='mt-5 font-display text-4xl font-extrabold tracking-tight'>
+              ${plan.price}
+              <span class='font-sans text-base font-medium text-ink-soft'>
+                {plan.price > 0 ? '/month' : ' forever'}
               </span>
-              {item.title}
-            </h3>
-            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
-              {item.body}
             </p>
+
+            <ul class='mt-6 flex-1 space-y-2.5 text-[0.9375rem] leading-relaxed text-ink-soft'>
+              {plan.features.map((f) => (
+                <li class='flex gap-2.5'>
+                  <span class='mt-0.5 shrink-0 text-flame' aria-hidden='true'>✓</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={planHref(plan.id)}
+              class:list={['mt-7 w-full py-3', plan.recommended ? 'btn-flame' : 'btn-ghost']}
+            >
+              {plan.cta}
+            </a>
+            {plan.id !== 'basic' && (
+              <p class='mt-3 text-center font-mono text-[0.6875rem] text-ink-faint'>
+                {isStripe(plan.id)
+                  ? 'Secure checkout by Stripe · cancel any time'
+                  : 'Opens a pre-filled email · replies usually same day'}
+              </p>
+            )}
           </div>
         ))
       }
     </div>
+
+    <p class='mt-6 text-sm text-ink-soft'>
+      City Sponsor pages: Phoenix (homepage, ${PHOENIX_SPONSOR_PRICE}/mo),{' '}
+      {CITIES.map((c, i) => (
+        <>
+          {i > 0 && ', '}
+          <a href={`/electricians/${c.slug}`} class='underline decoration-rule-strong underline-offset-4 hover:text-ink'>
+            {c.name}
+          </a>
+        </>
+      ))}
+      {' '}(${sponsorPlan.price}/mo each). One sponsor per city — if yours is
+      taken, we'll tell you and put you on the list for when it opens.
+    </p>
   </section>
 
-  {/* Pricing */}
   <section class='pb-16'>
-    <Section label='The spot' />
-
-    <div
-      class='mt-8 overflow-hidden rounded-2xl border-2 border-flame bg-flame-soft shadow-flame'
-    >
-      <div class='border-b border-flame/30 bg-flame px-6 py-2.5 sm:px-8'>
-        <span
-          class='font-mono text-[0.6875rem] font-semibold uppercase tracking-label text-white'
-          >★ Featured partner — 1 of 1</span
-        >
+    <Section label='The math' />
+    <div class='mt-8 grid gap-10 lg:grid-cols-[1fr_20rem]'>
+      <div class='max-w-reading space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+        <p>
+          Lead services charge per lead — often for a lead they've also sold to
+          three of your competitors. Here you pay a flat monthly price, the
+          homeowner calls your number, and the job is yours to win.
+        </p>
+        <p>
+          Featured is <strong class='text-ink'>${yearOfFeatured} a year</strong>.
+          City Sponsor is <strong class='text-ink'>${sponsorPlan.price * 12} a year</strong>.
+          One job from the table covers either. We don't promise a call count —
+          nobody honest can — but you only need one booked job a year to come
+          out ahead.
+        </p>
+        <p>
+          Prices from our{' '}
+          <a
+            href='/blog/cost-to-hire-an-electrician-in-phoenix/'
+            class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+            >Phoenix electrician cost guide</a
+          >.
+        </p>
       </div>
-
-      <div
-        class='flex flex-col gap-8 px-6 py-10 sm:px-8 lg:flex-row lg:items-center lg:justify-between'
-      >
-        <div class='max-w-lg'>
-          <h2 class='font-display text-2xl font-extrabold tracking-tight'>
-            Top of the Phoenix directory
-          </h2>
-          <p class='mt-3 text-[0.9375rem] leading-relaxed text-ink-soft'>
-            Exclusive placement above every listing, a click-to-call button, and
-            your own profile page. Month to month — cancel whenever you like.
-          </p>
-          <p
-            class='mt-5 font-mono text-xs uppercase tracking-label text-ink-faint'
-          >
-            No contract · No lead resale · Live in ~24 hours
-          </p>
-        </div>
-
-        <div class='shrink-0 lg:text-right'>
-          {
-            PRICE ? (
-              <p class='font-display text-4xl font-extrabold tracking-tight'>
-                {PRICE}
-                <span class='font-sans text-base font-medium text-ink-soft'>
-                  /month
-                </span>
-              </p>
-            ) : (
-              <p class='font-display text-2xl font-bold tracking-tight'>
-                Ask for current pricing
-              </p>
-            )
-          }
-          <a href={mailto} class='btn-flame mt-5 w-full py-3 text-base lg:w-auto'
-            >Claim the featured spot</a
-          >
-          <p class='mt-3 font-mono text-xs text-ink-faint'>
-            Replies usually same day
-          </p>
-        </div>
-      </div>
+      <table class='w-full self-start text-sm'>
+        <caption class='label mb-3 text-left'>Typical Phoenix job value</caption>
+        <tbody class='divide-y divide-rule border-y border-rule'>
+          {jobs.map((j) => (
+            <tr>
+              <th scope='row' class='py-3 pr-4 text-left font-normal text-ink-soft'>{j.job}</th>
+              <td class='whitespace-nowrap py-3 text-right font-mono tabular-nums text-ink'>{j.range}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   </section>
 
-  {/* How it works */}
   <section class='pb-16'>
     <Section label='How it works' />
-
     <div class='mt-8 grid gap-8 sm:grid-cols-3'>
-      {
-        steps.map((step) => (
-          <div>
-            <p class='font-mono text-sm text-flame'>{step.n}</p>
-            <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>
-              {step.title}
-            </h3>
-            <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
-              {step.body}
-            </p>
-          </div>
-        ))
-      }
+      <div>
+        <p class='font-mono text-sm text-flame'>01</p>
+        <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>Pick a plan</h3>
+        <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          {isStripe('featured')
+            ? 'Pay by card through Stripe. Tell us your company name at checkout.'
+            : 'Send the pre-filled email with your company name, phone, and AZ ROC number.'}
+        </p>
+      </div>
+      <div>
+        <p class='font-mono text-sm text-flame'>02</p>
+        <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>We verify you</h3>
+        <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          We check your license on the AZ ROC register and get your listing
+          details right. Already listed free? We upgrade that listing.
+        </p>
+      </div>
+      <div>
+        <p class='font-mono text-sm text-flame'>03</p>
+        <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>You're on top</h3>
+        <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          Usually live within 24 hours. Cancel any time by email.
+        </p>
+      </div>
     </div>
   </section>
 
-  {/* FAQ */}
   <section class='pb-16'>
     <Section label='Questions' />
-
     <dl class='mt-8 divide-y divide-rule border-y border-rule'>
       {
         faqs.map((faq) => (
           <div class='py-6'>
-            <dt class='font-display text-lg font-bold tracking-tight'>
-              {faq.q}
-            </dt>
+            <dt class='font-display text-lg font-bold tracking-tight'>{faq.q}</dt>
             <dd class='mt-2 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
               {faq.a}
             </dd>
@@ -238,20 +313,18 @@ const faqs = [
   </section>
 
   <section class='pb-8'>
-    <div
-      class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'
-    >
-      <h2
-        class='mx-auto max-w-xl font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl'
-      >
-        The spot is either yours or a competitor's.
+    <div class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'>
+      <h2 class='mx-auto max-w-xl font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl'>
+        Homeowners call the first licensed number they trust.
       </h2>
       <p class='mx-auto mt-4 max-w-reading text-[0.9375rem] text-ink-soft'>
-        Send one email. We'll tell you straight away whether it's open.
+        Make it yours for ${featuredPlan.price} a month. Questions first? Email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} class='text-navy underline underline-offset-4'>{CONTACT_EMAIL}</a>.
       </p>
       <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
-        <a href={mailto} class='btn-flame'>Claim the featured spot</a>
-        <a href='/submit' class='btn-ghost'>Just list me for free</a>
+        <a href={checkoutHref('featured')} class='btn-flame'>Get Featured</a>
+        <a href={checkoutHref('sponsor')} class='btn-ghost'>Ask about City Sponsor</a>
+        <a href='/submit' class='btn-ghost'>Just list me free</a>
       </div>
     </div>
   </section>

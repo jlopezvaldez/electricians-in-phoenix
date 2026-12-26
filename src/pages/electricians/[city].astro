@@ -1,0 +1,239 @@
+---
+import Layout from '@layouts/Layout.astro';
+import DirectoryResults from '@components/DirectoryResults.astro';
+import ListingRows from '@components/ListingRows.astro';
+import Section from '@components/Section.astro';
+import { getElectricians, getSponsor } from '@lib/pocketbase';
+import { CITIES, getCity } from '@lib/cities';
+import { FEATURED_PRICE, SPONSOR_PRICE } from '@lib/plans';
+import { pageUrl, seriesLinks, itemListJsonLd } from '@lib/directory';
+
+const { city: citySlug } = Astro.params;
+const city = getCity(citySlug);
+
+if (!city) {
+  return new Response(null, { status: 404, statusText: 'Unknown city' });
+}
+
+const LIMIT = 24;
+const basePath = `/electricians/${city.slug}`;
+
+const pageStr = Astro.url.searchParams.get('page');
+const parsed = pageStr ? parseInt(pageStr, 10) : 1;
+const page = Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
+const isRowsFragment = Astro.url.searchParams.get('rows') === '1';
+
+const { items, totalItems, totalPages } = await getElectricians({
+  city: city.name,
+  page,
+  limit: LIMIT,
+});
+
+// A page number past the end is a soft 404 — send it back to page 1.
+if (!isRowsFragment && totalPages > 0 && page > totalPages) {
+  return Astro.redirect(basePath, 302);
+}
+
+// One paid City Sponsor per hub, shown above the list on page 1 only.
+const featured = isRowsFragment || page > 1 ? [] : await getSponsor({ city: city.name });
+
+const results = {
+  items,
+  featured,
+  area: city.name,
+  q: '',
+  page,
+  totalItems,
+  totalPages,
+  limit: LIMIT,
+  basePath,
+  label: `Electricians in ${city.name} · A–Z`,
+};
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+const canonical = pageUrl(basePath, { page });
+const { prev, next } = seriesLinks(basePath, { page, totalPages });
+
+const title = `Electricians in ${city.name}, AZ — Licensed Local Directory`;
+const description =
+  `Licensed electricians serving ${city.name}, AZ (${city.zips.slice(0, 3).join(', ')} and nearby). ` +
+  `Ratings, real phone numbers, and service areas — free to browse.`;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Electricians in Phoenix', item: origin },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: `Electricians in ${city.name}`,
+      item: new URL(basePath, origin).href,
+    },
+  ],
+};
+
+const itemList =
+  !isRowsFragment && items.length > 0
+    ? itemListJsonLd(items, {
+        origin,
+        name: `Electricians in ${city.name}, AZ`,
+        page,
+        limit: LIMIT,
+      })
+    : null;
+
+const nearby = city.nearby.flatMap((s) => {
+  const match = CITIES.find((c) => c.slug === s);
+  return match ? [match] : [];
+});
+---
+
+{
+  isRowsFragment ? (
+    <ListingRows
+      items={items}
+      page={page}
+      totalPages={totalPages}
+      offset={(page - 1) * LIMIT}
+      basePath={basePath}
+    />
+  ) : (
+    <Layout
+      title={title}
+      description={description}
+      canonical={canonical}
+      prev={prev}
+      next={next}
+    >
+      {itemList && (
+        <script
+          type='application/ld+json'
+          is:inline
+          set:html={JSON.stringify(itemList)}
+        />
+      )}
+      <script
+        type='application/ld+json'
+        is:inline
+        set:html={JSON.stringify(breadcrumbLd)}
+      />
+
+      <nav class='pt-8' aria-label='Breadcrumb'>
+        <a
+          href='/'
+          class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
+        >
+          <span aria-hidden='true'>←</span> All Phoenix electricians
+        </a>
+      </nav>
+
+      <section class='pb-10 pt-6'>
+        <p class='label'>Phoenix metro · Maricopa County</p>
+        <h1 class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'>
+          Electricians in {city.name}, AZ
+        </h1>
+        <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+          {city.intro}
+        </p>
+        <p class='mt-4 font-mono text-xs uppercase tracking-label text-ink-faint'>
+          {totalItems} {totalItems === 1 ? 'company' : 'companies'} listed ·{' '}
+          <a href='/' class='text-flame hover:underline'>search the full Valley directory →</a>
+        </p>
+      </section>
+
+      <div id='electrician-results' class='pb-8'>
+        <DirectoryResults {...results} />
+      </div>
+
+      <section class='mt-16'>
+        <Section label={`Getting electrical work done in ${city.name}`} />
+        <div class='mt-6 max-w-reading space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          <p>
+            {city.name} is in Maricopa County, so electrical contractors here are
+            licensed by the Arizona Registrar of Contractors (AZ ROC) and permits
+            are pulled through the {city.name} building department. Before you
+            hire, check the license is current and matches the work — R-11 for
+            residential, CR-11 for residential and commercial — on the{' '}
+            <a
+              href='https://roc.az.gov/'
+              rel='nofollow noopener'
+              target='_blank'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >AZ ROC register</a
+            >. Where we have a license number on file it's shown on the listing.
+          </p>
+          <p>
+            Companies on this page list a {city.name} address. Areas covered
+            include {city.districts.join(', ')}, and ZIP codes{' '}
+            {city.zips.join(', ')}. Many electricians based in Phoenix and the
+            surrounding suburbs also serve {city.name} — the{' '}
+            <a
+              href='/'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >full directory</a
+            >{' '}
+            is the widest net.
+          </p>
+          <p>
+            Before you book:{' '}
+            <a
+              href='/blog/cost-to-hire-an-electrician-in-phoenix/'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >what electrical work costs in the Valley</a
+            >,{' '}
+            <a
+              href='/blog/how-to-check-an-az-roc-license/'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >how to check an AZ ROC license</a
+            >, and{' '}
+            <a
+              href='/emergency-electrician-phoenix'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >what counts as an electrical emergency</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      {nearby.length > 0 && (
+        <section class='mt-14'>
+          <Section label='Nearby cities' />
+          <ul class='mt-5 flex flex-wrap gap-3'>
+            {nearby.map((c) => (
+              <li>
+                <a href={`/electricians/${c.slug}`} class='btn-ghost'>
+                  Electricians in {c.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href='/' class='btn-ghost'>All of Phoenix</a>
+            </li>
+          </ul>
+        </section>
+      )}
+
+      <section class='mt-16 pb-8'>
+        <div class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'>
+          <p class='label'>For electricians</p>
+          <h2 class='mx-auto mt-3 max-w-xl font-display text-xl font-bold tracking-tight sm:text-2xl'>
+            Work in {city.name}? Be the first number people see here.
+          </h2>
+          <p class='mx-auto mt-3 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+            {featured.length > 0
+              ? `The ${city.name} sponsor spot is taken. Featured listings ($${FEATURED_PRICE}/mo) still sort above every free listing on this page.`
+              : `One company can sponsor the ${city.name} page for $${SPONSOR_PRICE}/mo — the card at the very top. Featured listings ($${FEATURED_PRICE}/mo) sort above everyone else.`}{' '}
+            Listing is always free, and we never resell your calls.
+          </p>
+          <div class='mt-6 flex flex-wrap items-center justify-center gap-3'>
+            <a href='/advertise' class='btn-flame'>
+              {featured.length > 0 ? 'Get Featured' : `Sponsor ${city.name}`}
+            </a>
+            <a href='/submit' class='btn-ghost'>Add your company — free</a>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  )
+}

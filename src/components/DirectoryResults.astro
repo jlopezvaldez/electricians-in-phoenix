@@ -2,6 +2,8 @@
 import FeaturedListing from '@components/FeaturedListing.astro';
 import ListingRows from '@components/ListingRows.astro';
 import Section from '@components/Section.astro';
+import { pageUrl } from '@lib/directory';
+import { FEATURED_PRICE } from '@lib/plans';
 
 interface Props {
   items: Record<string, any>[];
@@ -11,6 +13,12 @@ interface Props {
   totalItems: number;
   totalPages: number;
   limit: number;
+  /** Route these results belong to, e.g. `/` or `/electricians/mesa`. */
+  basePath?: string;
+  /** Heading shown above the list when there's no active search. */
+  label?: string;
+  /** City name used in the "get featured" prompt for business owners. */
+  area?: string;
 }
 
 const {
@@ -21,7 +29,12 @@ const {
   totalItems,
   totalPages,
   limit,
+  basePath = '/',
+  label = 'All electricians in Phoenix · A–Z',
+  area = 'Phoenix',
 } = Astro.props;
+
+const prevHref = page > 1 ? pageUrl(basePath, { q, page: page - 1 }) : null;
 
 const showFeatured = featured.length > 0 && !q && page === 1;
 const featuredIds = new Set(featured.map((f) => f.id));
@@ -46,10 +59,18 @@ const meta =
 {
   items.length > 0 ? (
     <>
-      <Section
-        label={q ? `Results for “${q}”` : 'All electricians in Phoenix · A–Z'}
-        meta={meta}
-      />
+      <Section label={q ? `Results for “${q}”` : label} meta={meta} />
+
+      {prevHref && (
+        <a
+          href={prevHref}
+          rel='prev'
+          class='mt-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
+        >
+          <span aria-hidden='true'>←</span> Page {page - 1}
+        </a>
+      )}
+
       <ol class='mt-2'>
         <ListingRows
           items={rows}
@@ -57,8 +78,29 @@ const meta =
           page={page}
           totalPages={totalPages}
           offset={(page - 1) * limit}
+          basePath={basePath}
         />
       </ol>
+
+      {page === 1 && !q && (
+        <p class='mt-6 border-t border-rule pt-5 text-sm text-ink-soft'>
+          Own an electrical company in {area}?{' '}
+          <a
+            href='/advertise'
+            class='font-medium text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'
+          >
+            Get Featured at the top of this list
+          </a>{' '}
+          — from ${FEATURED_PRICE}/mo, or{' '}
+          <a
+            href='/submit'
+            class='underline decoration-rule-strong underline-offset-4 hover:text-ink'
+          >
+            list free
+          </a>
+          .
+        </p>
+      )}
     </>
   ) : (
     <div class='rounded-2xl border border-dashed border-rule-strong px-6 py-16 text-center'>

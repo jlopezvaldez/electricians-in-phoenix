@@ -3,8 +3,11 @@ import Layout from '@layouts/Layout.astro';
 import RatingStars from '@components/RatingStars.astro';
 import LicenseBadge from '@components/LicenseBadge.astro';
 import Section from '@components/Section.astro';
-import { getElectricianById } from '@lib/pocketbase';
+import ListingRow from '@components/ListingRow.astro';
+import { getElectricianById, getElectricians } from '@lib/pocketbase';
 import { idFromSlug, toSlug } from '@lib/slug';
+import { isPaid, FEATURED_PRICE } from '@lib/plans';
+import { CITIES } from '@lib/cities';
 
 const { slug } = Astro.params;
 
@@ -25,6 +28,21 @@ if (slug !== canonicalSlug) {
 const telHref = company.phone
   ? `tel:${String(company.phone).replace(/[^\d+]/g, '')}`
   : null;
+
+const paid = isPaid(company);
+const cityName = String(company.city || '').trim() || 'Phoenix';
+const cityHub = CITIES.find((c) => c.name.toLowerCase() === cityName.toLowerCase());
+const hubHref = cityHub ? `/electricians/${cityHub.slug}` : '/';
+const hubLabel = cityHub ? `Electricians in ${cityHub.name}` : 'Electricians in Phoenix';
+
+// Basic profiles link out to a few neighbours (useful for the homeowner,
+// and real internal links for crawlers). Paid profiles don't — that's part
+// of what Featured buys.
+const nearby = paid
+  ? []
+  : (await getElectricians({ city: cityName, limit: 6 })).items
+      .filter((c) => c.id !== company.id)
+      .slice(0, 5);
 
 const streetLine = [company.address, company.city, company.zip]
   .filter(Boolean)
@@ -66,9 +84,16 @@ const pageUrl = new URL(
   Astro.site ?? Astro.url.origin
 ).href;
 
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+
+// Ratings come from a third party (Google Places) with no review count, so
+// they're shown on the page but deliberately NOT emitted as aggregateRating —
+// Google requires ratingCount/reviewCount and disallows marking up ratings
+// the site didn't collect itself.
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Electrician',
+  '@id': `${pageUrl}#business`,
   name: company.companyName,
   url: pageUrl,
   ...(company.href && { sameAs: [company.href] }),
@@ -86,14 +111,7 @@ const jsonLd = {
         },
       }
     : {}),
-  ...(hasRating && {
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: rating.toFixed(1),
-      bestRating: '5',
-    },
-  }),
-  areaServed: { '@type': 'City', name: company.city || 'Phoenix' },
+  areaServed: { '@type': 'City', name: cityName },
   ...(company.licenseNumber && {
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -109,37 +127,81 @@ const jsonLd = {
   }),
 };
 
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Electricians in Phoenix', item: origin },
+    ...(cityHub
+      ? [{ '@type': 'ListItem', position: 2, name: hubLabel, item: new URL(hubHref, origin).href }]
+      : []),
+    {
+      '@type': 'ListItem',
+      position: cityHub ? 3 : 2,
+      name: company.companyName,
+      item: pageUrl,
+    },
+  ],
+};
+
+// Trim on a word boundary so descriptions don't end mid-word.
+const clip = (s: string, n: number) =>
+  s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}…`;
+const facts1 = [
+  company.licenseNumber && `AZ ROC #${company.licenseNumber}`,
+  company.phone && `Call ${company.phone}`,
+].filter(Boolean).join(' · ');
 const description = company.body
-  ? `${company.companyName} — ${String(company.body).slice(0, 140)}`
-  : `${company.companyName}, an electrician serving ${company.city || 'Phoenix'}, AZ. Phone number, address, and rating.`;
+  ? clip(`${company.companyName}, electrician in ${cityName}, AZ. ${String(company.body)}`, 158)
+  : clip(
+      `${company.companyName} is an electrician in ${cityName}, AZ.${facts1 ? ` ${facts1}.` : ''} Address, website, and license details.`,
+      158
+    );
 ---
 
 <Layout
-  title={`${company.companyName} — Electrician in ${company.city || 'Phoenix'}, AZ`}
+  title={`${company.companyName} — Electrician in ${cityName}, AZ`}
   description={description}
+  canonical={`/electrician/${canonicalSlug}`}
 >
   <script
     type='application/ld+json'
     is:inline
     set:html={JSON.stringify(jsonLd)}
   />
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(breadcrumbLd)}
+  />
 
   <nav class='pt-8' aria-label='Breadcrumb'>
-    <a
-      href='/'
-      class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
-    >
-      <span aria-hidden='true'>←</span> All electricians
-    </a>
+    <ol class='flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint'>
+      <li><a href='/' class='transition-colors hover:text-flame'>Phoenix electricians</a></li>
+      {cityHub && (
+        <>
+          <li aria-hidden='true'>/</li>
+          <li>
+            <a href={hubHref} class='transition-colors hover:text-flame'>{cityHub.name}</a>
+          </li>
+        </>
+      )}
+      <li aria-hidden='true'>/</li>
+      <li class='text-ink-soft' aria-current='page'>{company.companyName}</li>
+    </ol>
   </nav>
 
   <article class='pb-4 pt-8'>
     <header class='border-b border-rule pb-10'>
       {
-        company.featured && (
-          <span class='mb-4 inline-flex items-center gap-2 rounded-full bg-flame px-3 py-1 font-mono text-[0.6875rem] font-semibold uppercase tracking-label text-white'>
-            <span aria-hidden='true'>★</span> Featured partner
-          </span>
+        paid && (
+          <a
+            href='/advertise'
+            title='Paid placement — see how it works'
+            class='mb-4 inline-flex items-center gap-2 rounded-full bg-flame px-3 py-1 font-mono text-[0.6875rem] font-semibold uppercase tracking-label text-white'
+          >
+            <span aria-hidden='true'>★</span> Featured
+          </a>
         )
       }
 
@@ -266,41 +328,65 @@ const description = company.body
             >Claim or correct this listing</a
           >.
         </p>
+
+        {
+          nearby.length > 0 && (
+            <section class='mt-12'>
+              <Section label={`Other electricians in ${cityName}`} />
+              <ol class='mt-2'>
+                {nearby.map((c) => (
+                  <ListingRow company={c} />
+                ))}
+              </ol>
+              <a href={hubHref} class='btn-ghost mt-6'>
+                All {hubLabel.replace('Electricians in ', '')} electricians →
+              </a>
+            </section>
+          )
+        }
       </div>
 
       <aside class='lg:pt-2'>
+        <div class='rounded-2xl border border-rule bg-surface p-6'>
+          <p class='label'>Before you call</p>
+          <ul class='mt-4 space-y-3 text-sm leading-relaxed text-ink-soft'>
+            <li>
+              <strong class='text-ink'>Check the license.</strong>{' '}
+              {company.licenseNumber
+                ? `Look up AZ ROC #${company.licenseNumber} and confirm it's active.`
+                : 'Ask for their AZ ROC number and look it up.'}{' '}
+              <a href='/blog/how-to-check-an-az-roc-license/' class='text-navy underline underline-offset-4'>How</a>
+            </li>
+            <li>
+              <strong class='text-ink'>Ask about the permit</strong> for new
+              circuits, panels, or EV chargers.{' '}
+              <a href='/blog/phoenix-electrical-permit-rules/' class='text-navy underline underline-offset-4'>Rules</a>
+            </li>
+            <li>
+              <strong class='text-ink'>Know the going rate.</strong> Phoenix
+              service calls run about $75–$150.{' '}
+              <a href='/blog/cost-to-hire-an-electrician-in-phoenix/' class='text-navy underline underline-offset-4'>Prices</a>
+            </li>
+          </ul>
+        </div>
+
         {
-          !company.featured && (
-            <div class='rounded-2xl border-2 border-flame bg-flame-soft p-6'>
+          !paid && (
+            <div class='mt-6 rounded-2xl border border-flame/40 bg-flame-soft p-6'>
               <p class='font-mono text-[0.6875rem] uppercase tracking-label text-flame-deep'>
-                ★ Featured placement
+                Is this your company?
               </p>
-              <h2 class='mt-3 font-display text-lg font-bold leading-snug tracking-tight'>
-                Want to be the first electrician they call?
-              </h2>
               <p class='mt-3 text-sm leading-relaxed text-ink-soft'>
-                One company sits at the top of the Phoenix directory. Right now
-                that spot could be yours.
+                Featured listings sort above every free listing in {cityName}{' '}
+                and drop the competitor list from this page. ${FEATURED_PRICE}/mo, cancel
+                any time.
               </p>
               <a href='/advertise' class='btn-flame mt-5 w-full'>
-                See how it works
+                Get Featured
               </a>
             </div>
           )
         }
-
-        <div
-          class:list={[
-            'rounded-2xl border border-rule bg-surface p-6',
-            !company.featured && 'mt-6',
-          ]}
-        >
-          <p class='label'>Keep looking</p>
-          <p class='mt-3 text-sm leading-relaxed text-ink-soft'>
-            Comparing a few options is the right move on any electrical job.
-          </p>
-          <a href='/' class='btn-ghost mt-5 w-full'>Browse all electricians</a>
-        </div>
       </aside>
     </div>
   </article>

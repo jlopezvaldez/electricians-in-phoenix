@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Backfill licenseNumber / licenseClass onto records that were imported before
- * those fields existed on the collection.
+ * Backfill licenseNumber / licenseClass onto records in src/data/listings.json
+ * that don't have them yet.
  *
  *   node scripts/backfill-license.mjs data/roc-r-11-sites.csv --dry-run
  *   node scripts/backfill-license.mjs data/roc-r-11-sites.csv
@@ -12,11 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import PocketBase from 'pocketbase';
-import 'dotenv/config';
 import { parseCsv, mapHeaders, normalizeName } from './lib/normalize.mjs';
-
-const COLLECTION = 'electrical_companies';
+import { loadListings, saveListings, timestamp } from './lib/store.mjs';
 
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith('--'));
@@ -55,25 +52,11 @@ for (const row of rows.slice(1)) {
 }
 console.log(`\n${source.size} licence records in ${path.basename(file)}`);
 
-// ---- connect ------------------------------------------------------------
-const pb = new PocketBase(process.env.POCKETBASE_URL || 'http://127.0.0.1:8090');
-pb.autoCancellation(false);
-
-const { POCKETBASE_ADMIN_EMAIL: email, POCKETBASE_ADMIN_PASSWORD: password } = process.env;
-if (email && password) {
-    try { await pb.admins.authWithPassword(email, password); } catch { /* open rules are fine */ }
-}
-
-const records = await pb.collection(COLLECTION).getFullList({ batch: 500 });
-console.log(`${records.length} records in PocketBase`);
-
-if (records.length && !('licenseNumber' in records[0])) {
-    console.error('\nThe collection has no licenseNumber field yet — add it in the admin UI first.');
-    process.exit(1);
-}
+const records = loadListings();
+console.log(`${records.length} records in listings.json`);
 
 // ---- match and patch ----------------------------------------------------
-const stats = { matched: 0, updated: 0, alreadySet: 0, unmatched: 0, failed: 0 };
+const stats = { matched: 0, updated: 0, alreadySet: 0, unmatched: 0 };
 const unmatched = [];
 
 for (const record of records) {
@@ -86,19 +69,13 @@ for (const record of records) {
     if (hit.licenseClass && (force || !record.licenseClass)) patch.licenseClass = hit.licenseClass;
 
     if (Object.keys(patch).length === 0) { stats.alreadySet++; continue; }
-    if (dryRun) { stats.updated++; continue; }
-
-    try {
-        await pb.collection(COLLECTION).update(record.id, patch);
-        stats.updated++;
-        if (stats.updated % 50 === 0) console.log(`  …${stats.updated}`);
-    } catch (e) {
-        stats.failed++;
-        console.error(`  ✗ ${record.companyName}: ${e?.response?.message ?? e.message}`);
-    }
+    Object.assign(record, patch, { updated: timestamp() });
+    stats.updated++;
 }
 
-console.log(`\nMatched ${stats.matched} · ${dryRun ? 'would update' : 'updated'} ${stats.updated} · already set ${stats.alreadySet} · failed ${stats.failed}`);
+if (!dryRun && stats.updated > 0) saveListings(records);
+
+console.log(`\nMatched ${stats.matched} · ${dryRun ? 'would update' : 'updated'} ${stats.updated} · already set ${stats.alreadySet}`);
 console.log(`Unmatched records (not in this CSV): ${stats.unmatched}`);
 if (unmatched.length) console.log(`  e.g. ${unmatched.slice(0, 5).join(', ')}`);
 if (dryRun) console.log('\n--dry-run — nothing written.');

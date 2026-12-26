@@ -20,60 +20,52 @@ const links = [
 
 <Layout
   title='Contact — Electricians in Phoenix'
-  description="Who runs this directory and why. Get in touch about a listing, a correction, or featured placement."
+  description='Reach the person who runs the Phoenix electrician directory — about a listing, a correction, or featured placement.'
+  canonical='/contact'
 >
   <section class='pb-12 pt-16'>
-    <p class='label'>About · Contact</p>
+    <p class='label'>Contact</p>
     <h1
       class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
     >
-      Hi, I'm Jonathan.
+      Get in touch.
     </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      I'm Jonathan — I run this directory from Phoenix. Email me about a listing,
+      a correction, or the featured spot, and you'll usually hear back the same
+      day. New here?{' '}
+      <a
+        href='/about'
+        class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+        >Read what this site is and how it works</a
+      >.
+    </p>
   </section>
 
   <div class='grid gap-12 pb-12 lg:grid-cols-[1fr_16rem] lg:gap-16'>
     <div class='max-w-reading'>
-      <p class='text-lg leading-relaxed text-ink-soft'>
-        I built this site with one goal: help electricians in Phoenix — big
-        shops and one-truck operations alike — get found by the people already
-        searching for them.
-      </p>
-      <p class='mt-5 text-lg leading-relaxed text-ink-soft'>
-        Most "find a contractor" sites are lead brokers. You fill in a form,
-        your number gets sold to four companies, and your phone doesn't stop for
-        a week. This one just lists the companies and their real phone numbers.
-        You call whoever you want.
-      </p>
-      <p class='mt-5 text-lg leading-relaxed text-ink-soft'>
-        Listings are free. The only thing I sell is the featured spot at the top
-        of the directory, and it's labeled as paid every time it appears. If
-        you're a fellow builder, I'd love to connect.
-      </p>
-
-      <div class='mt-10'>
-        <Section label='Get in touch' />
-        <dl class='mt-5 divide-y divide-rule border-y border-rule'>
-          {
-            links.map((link) => (
-              <div class='flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6'>
-                <dt class='w-28 shrink-0 font-mono text-xs uppercase tracking-label text-ink-faint'>
-                  {link.label}
-                </dt>
-                <dd>
-                  <a
-                    href={link.href}
-                    target={link.external ? '_blank' : undefined}
-                    rel={link.external ? 'noopener' : undefined}
-                    class='text-[0.9375rem] text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
-                  >
-                    {link.value}
-                  </a>
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
+      <Section label='Ways to reach me' />
+      <dl class='mt-5 divide-y divide-rule border-y border-rule'>
+        {
+          links.map((link) => (
+            <div class='flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6'>
+              <dt class='w-28 shrink-0 font-mono text-xs uppercase tracking-label text-ink-faint'>
+                {link.label}
+              </dt>
+              <dd>
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener' : undefined}
+                  class='text-[0.9375rem] text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+                >
+                  {link.value}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
 
       <div class='mt-8 flex flex-wrap gap-3'>
         <a

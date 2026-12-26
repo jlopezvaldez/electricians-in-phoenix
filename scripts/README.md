@@ -1,6 +1,48 @@
-# Listing pipeline
+# Managing listings
 
-Four scripts that get electricians into the `electrical_companies` collection.
+Every listing lives in `src/data/listings.json`. There is no database: edit the
+file with one of the tools below, then commit and push to publish.
+
+**In the browser** (add, approve, edit, set plans):
+
+```bash
+npm run dev        # then open http://localhost:4321/admin
+```
+
+`/admin` has no login. It only exists while `npm run dev` is running on your
+computer and isn't part of the production build.
+
+**In the terminal:**
+
+```bash
+npm run listings:add                                   # asks for each field
+npm run listings:update -- gideon                      # show a listing
+npm run listings:update -- gideon --live true          # approve / publish
+npm run listings:update -- gideon --plan featured      # basic | featured | sponsor
+```
+
+New submissions from `/submit` arrive in Netlify under **Forms → submit-listing**.
+Copy the ones you approve into `/admin` or `npm run listings:add`.
+
+Contact emails are stored separately in `data/listing-contacts.json`, which is
+gitignored because the submit page promises they are never published. Back that
+file up yourself; it isn't in git.
+
+## Exporting from PocketBase
+
+```bash
+npm run listings:export -- https://YOUR-APP.pockethost.io --dry-run
+npm run listings:export -- https://YOUR-APP.pockethost.io
+```
+
+This merges into the existing file: missing listings are added, and the most
+recently updated copy wins when both sides have the same id. `--overwrite` starts
+from scratch instead. If the API hides unpublished records, set
+`POCKETBASE_ADMIN_EMAIL` and `POCKETBASE_ADMIN_PASSWORD` in `.env` first.
+
+# Bulk import pipeline
+
+Four scripts that get electricians into `src/data/listings.json` in bulk.
 Nothing publishes automatically — everything lands with `live=false`.
 
 ```
@@ -9,9 +51,7 @@ ROC posting list ──► extract-roc ──► find-websites ──► import-
                      places.mjs --discover ┘  (optional, needs an API key)
 ```
 
-## Collection schema
-
-The scripts write only these fields, matching the collection exactly:
+## Listing fields
 
 | Field | Type | Notes |
 |---|---|---|
@@ -21,11 +61,9 @@ The scripts write only these fields, matching the collection exactly:
 | `rating` | text | written as a string, e.g. `"4.8"` — the field is text, not number |
 | `body` | text | generated: license class, ROC number, city, year active |
 | `city` / `zip` / `address` | text | |
+| `licenseNumber` / `licenseClass` | text | from the ROC list |
 | `live` | bool | `false` unless you pass `--publish` |
-
-There is no `licenseNumber` field, so the ROC number is folded into `body`.
-`featured` is written only if the collection has it — add it to enable the paid
-slot on the homepage.
+| `plan` | text | `basic`, `featured` or `sponsor`; the tools keep `featured` in sync |
 
 ## 1. Extract from the ROC posting list
 
@@ -68,9 +106,8 @@ node scripts/import-listings.mjs data/roc-r-11-sites.csv --allow-no-phone --dry-
 node scripts/import-listings.mjs data/roc-r-11-sites.csv --allow-no-phone
 ```
 
-Dedupes within the file and against the database (by phone, and by name+city).
-`--dry-run` works with no credentials at all, so you can validate a CSV before
-setting anything up. `--publish` sets `live=true` — don't use it on a bulk
+Dedupes within the file and against `listings.json` (by phone, and by name+city).
+`--dry-run` shows what would be added without writing anything. `--publish` sets `live=true` — don't use it on a bulk
 import you haven't reviewed.
 
 ## 4. Phone numbers and ratings (optional, paid)
@@ -89,11 +126,11 @@ a schedule if you display Places-sourced data.
 
 ## Environment
 
-Copy `.env.example` to `.env`:
+The site itself needs none. Copy `.env.example` to `.env` for the scripts:
 
 ```
-POCKETBASE_URL=http://127.0.0.1:8090
+GOOGLE_MAPS_API_KEY=          # places.mjs
+POCKETBASE_URL=               # export-pocketbase.mjs only
 POCKETBASE_ADMIN_EMAIL=
 POCKETBASE_ADMIN_PASSWORD=
-GOOGLE_MAPS_API_KEY=
 ```

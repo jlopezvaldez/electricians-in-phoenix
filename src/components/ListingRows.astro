@@ -1,5 +1,6 @@
 ---
 import ListingRow from '@components/ListingRow.astro';
+import { pageUrl } from '@lib/directory';
 
 interface Props {
   items: Record<string, any>[];
@@ -8,12 +9,24 @@ interface Props {
   totalPages: number;
   /** How many rows precede this batch, so rank numbers keep counting up. */
   offset?: number;
+  /** Route these rows belong to, e.g. `/` or `/electricians/mesa`. */
+  basePath?: string;
 }
 
-const { items, q = '', page, totalPages, offset = 0 } = Astro.props;
+const {
+  items,
+  q = '',
+  page,
+  totalPages,
+  offset = 0,
+  basePath = '/',
+} = Astro.props;
 
 const hasMore = page < totalPages;
-const nextUrl = `/?rows=1&page=${page + 1}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
+// HTMX fetches just the next batch of <li>s; the crawlable href is a real,
+// full-page URL so Googlebot (which never fires `revealed`) can walk the series.
+const nextPage = pageUrl(basePath, { q, page: page + 1 });
+const nextFragment = `${nextPage}${nextPage.includes('?') ? '&' : '?'}rows=1`;
 ---
 
 {
@@ -24,21 +37,33 @@ const nextUrl = `/?rows=1&page=${page + 1}${q ? `&q=${encodeURIComponent(q)}` : 
 
 {
   hasMore ? (
-    /* Canonical HTMX infinite scroll: the sentinel swaps *itself* out for the
-       next batch, so nothing nests and no id is ever duplicated. */
+    /* The sentinel swaps *itself* out for the next batch, so nothing nests and
+       no id is ever duplicated. Without JS, the inner <a> is a normal link to
+       the next page — that's the crawl path and the no-JS fallback. */
     <li
       id='load-more'
-      hx-get={nextUrl}
+      hx-get={nextFragment}
       hx-trigger='revealed'
       hx-target='this'
       hx-swap='outerHTML'
-      class='flex items-center justify-center gap-3 py-8 font-mono text-xs uppercase tracking-label text-ink-faint'
+      class='flex items-center justify-center py-8'
     >
       <span
-        class='h-3.5 w-3.5 animate-spin rounded-full border-2 border-rule border-t-flame'
-        aria-hidden='true'
-      />
-      Loading more
+        class='htmx-indicator flex items-center gap-3 font-mono text-xs uppercase tracking-label text-ink-faint'
+      >
+        <span
+          class='h-3.5 w-3.5 animate-spin rounded-full border-2 border-rule border-t-flame'
+          aria-hidden='true'
+        />
+        Loading more
+      </span>
+      <a
+        href={nextPage}
+        rel='next'
+        class='btn-ghost htmx-fallback'
+      >
+        Next page →
+      </a>
     </li>
   ) : (
     items.length > 0 && (
@@ -59,3 +84,19 @@ const nextUrl = `/?rows=1&page=${page + 1}${q ? `&q=${encodeURIComponent(q)}` : 
     )
   )
 }
+
+<style is:global>
+  /* Default (JS on): the spinner is hidden until htmx is mid-request. */
+  #load-more .htmx-indicator {
+    display: none;
+  }
+  #load-more.htmx-request .htmx-indicator {
+    display: flex;
+  }
+  /* JS on: infinite scroll handles it, so hide the manual "Next page" link. */
+  html:not(.no-js) #load-more .htmx-fallback {
+    display: none;
+  }
+  /* JS off: <html class="no-js"> is never cleared, so the link stays as the
+     real crawl path and no-JS fallback. */
+</style>

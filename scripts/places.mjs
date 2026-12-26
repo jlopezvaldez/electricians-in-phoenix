@@ -4,8 +4,8 @@
  *
  *   --discover   Sweep the Phoenix metro for electricians, write a CSV you can
  *                feed straight into import-listings.mjs.
- *   --refresh    Re-pull phone / website / rating for listings already in
- *                PocketBase, matched by stored placeId.
+ *   --refresh    Re-pull phone / website / rating for the listings in
+ *                src/data/listings.json, matched by name and city.
  *
  * IMPORTANT — Places ToS: you may store `placeId` indefinitely, but names,
  * phone numbers, ratings and addresses must not be cached beyond 30 days.
@@ -15,16 +15,15 @@
  *   node scripts/places.mjs --discover --out data/places-electricians.csv
  *   node scripts/places.mjs --refresh
  *
- * Env: GOOGLE_MAPS_API_KEY (+ POCKETBASE_* for --refresh)
+ * Env: GOOGLE_MAPS_API_KEY
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import PocketBase from 'pocketbase';
 import 'dotenv/config';
 import { normalizePhone, normalizeZip } from './lib/normalize.mjs';
+import { loadListings, updateListing } from './lib/store.mjs';
 
-const COLLECTION = 'electrical_companies';
 const API = 'https://places.googleapis.com/v1/places:searchText';
 
 const FIELDS = [
@@ -152,15 +151,7 @@ if (has('--discover')) {
 
 // -------------------------------------------------------------------------
 if (has('--refresh')) {
-    const pb = new PocketBase(process.env.POCKETBASE_URL || 'http://127.0.0.1:8090');
-    pb.autoCancellation(false);
-
-    const { POCKETBASE_ADMIN_EMAIL: email, POCKETBASE_ADMIN_PASSWORD: password } = process.env;
-    await pb.admins.authWithPassword(email, password);
-
-    const records = await pb.collection(COLLECTION).getFullList({ batch: 500 });
-    const collection = await pb.collections.getOne(COLLECTION);
-    const fields = new Set(collection.schema.map((f) => f.name));
+    const records = loadListings();
 
     let updated = 0, missed = 0;
 
@@ -176,17 +167,17 @@ if (has('--refresh')) {
             if (!place) { missed++; continue; }
 
             const fresh = toRow(place);
-            const patch = {};
-            // electrical_companies stores everything as text, so rating is a
-            // string here, not a number.
+            const patch = {
+                placeId: fresh.placeId,
+                placesRefreshedAt: new Date().toISOString(),
+            };
+            // Listings store everything as text, so rating is a string here.
             if (fresh.phone) patch.phone = fresh.phone;
-            if (fresh.website && fields.has('href')) patch.href = fresh.website;
-            if (fresh.rating && fields.has('rating')) patch.rating = Number(fresh.rating).toFixed(1);
-            if (fields.has('placeId')) patch.placeId = fresh.placeId;
-            if (fields.has('placesRefreshedAt')) patch.placesRefreshedAt = new Date().toISOString();
-            if (Object.keys(patch).length === 0) { missed++; continue; }
+            if (fresh.website) patch.href = fresh.website;
+            if (fresh.rating) patch.rating = Number(fresh.rating).toFixed(1);
 
-            await pb.collection(COLLECTION).update(record.id, patch);
+            // Saved one at a time, so an interrupted run keeps its progress.
+            updateListing(record.id, patch);
             updated++;
             process.stdout.write(`\r  refreshed ${updated}/${records.length}`);
             await sleep(120);

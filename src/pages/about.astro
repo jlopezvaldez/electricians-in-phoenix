@@ -1,0 +1,154 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
+import takumi from '../images/takumi.jpg';
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Electricians in Phoenix',
+  url: new URL('/about', origin).href,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'Electricians in Phoenix',
+    url: origin,
+    founder: { '@type': 'Person', name: 'Jonathan' },
+    areaServed: { '@type': 'City', name: 'Phoenix' },
+    description:
+      'A free directory of licensed electricians across Phoenix and Maricopa County, AZ. No lead resale, no call routing.',
+  },
+};
+---
+
+<Layout
+  title='About — Electricians in Phoenix'
+  description='Who runs this directory, how listings get on it, how it stays free, and what paid placement means. A Phoenix directory with no lead brokers.'
+  canonical='/about'
+>
+  <script
+    type='application/ld+json'
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+
+  <section class='pb-12 pt-16'>
+    <p class='label'>About</p>
+    <h1
+      class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      About Electricians in Phoenix
+    </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      A straight list of electrical companies working across Phoenix and
+      Maricopa County — with their real phone numbers, not a form that sells
+      your details to four contractors.
+    </p>
+  </section>
+
+  <div class='grid gap-12 pb-12 lg:grid-cols-[1fr_16rem] lg:gap-16'>
+    <div class='max-w-reading'>
+      <p class='text-lg leading-relaxed text-ink-soft'>
+        Hi — I'm Jonathan, and I build small web projects from Phoenix. I made
+        this one because every "find a contractor near me" site I tried was a
+        lead broker underneath. You fill in a form, your number gets sold to
+        several companies at once, and your phone rings for a week. That's not
+        finding an electrician. That's becoming a sales lead.
+      </p>
+      <p class='mt-5 text-lg leading-relaxed text-ink-soft'>
+        This site does the boring, useful thing instead: it lists the companies
+        and their actual phone numbers, and you call whoever you want. No form
+        in the middle, no call routing, no reselling.
+      </p>
+
+      <div class='mt-10'>
+        <Section label='How a company gets listed' />
+        <div class='mt-5 space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          <p>
+            Listings are free and always will be. Anyone can submit a company
+            through the <a
+              href='/submit'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >add-your-company form</a
+            >. Before it goes live I check it by hand: that it's a real Valley
+            electrical business, that the phone number connects to that company,
+            and — where there's an Arizona Registrar of Contractors (AZ ROC)
+            license — that the number and class match the{' '}
+            <a
+              href='https://roc.az.gov/'
+              rel='nofollow noopener'
+              target='_blank'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >public register</a
+            >. That's usually a day's turnaround.
+          </p>
+          <p>
+            If something on a listing is wrong, every profile page has a "claim
+            or correct this listing" link that comes straight to me.
+          </p>
+        </div>
+      </div>
+
+      <div class='mt-10'>
+        <Section label='How it stays free' />
+        <div class='mt-5 space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          <p>
+            One thing is paid: <a
+              href='/advertise'
+              class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+              >placement</a
+            >. A company can pay to be marked “Featured” and listed above the
+            free listings, or to sponsor the card at the top of one city page.
+            Paid listings are labeled every time they appear. Everyone else
+            stays in plain A–Z order, and no amount of money changes a rating.
+          </p>
+          <p>
+            Everything else — every free listing, every profile page, the search,
+            the city pages — is just the directory doing its job.
+          </p>
+        </div>
+      </div>
+
+      <div class='mt-10'>
+        <Section label='Get in touch' />
+        <p class='mt-5 text-[0.9375rem] leading-relaxed text-ink-soft'>
+          Questions about a listing, a correction, or the featured spot? The{' '}
+          <a
+            href='/contact'
+            class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+            >contact page</a
+          >{' '}
+          has every way to reach me.
+        </p>
+        <div class='mt-6 flex flex-wrap gap-3'>
+          <a href='/submit' class='btn-flame'>Add your company — free</a>
+          <a href='/contact' class='btn-ghost'>Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class='lg:pt-2'>
+      <img
+        src={takumi.src}
+        alt='Jonathan, who maintains the Electricians in Phoenix directory'
+        width='112'
+        height='112'
+        class='h-28 w-28 rounded-full border border-rule object-cover'
+      />
+      <p class='mt-5 font-mono text-xs uppercase tracking-label text-ink-faint'>
+        Maintained by hand<br />from Phoenix, AZ
+      </p>
+
+      <div class='mt-8 rounded-2xl border border-rule bg-surface p-6'>
+        <p class='label'>The short version</p>
+        <ul class='mt-4 space-y-2.5 text-sm leading-relaxed text-ink-soft'>
+          <li>Free to be listed, forever.</li>
+          <li>Every submission checked by hand.</li>
+          <li>Your call goes straight to the company.</li>
+          <li>Paid placement, always labeled.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Layout>

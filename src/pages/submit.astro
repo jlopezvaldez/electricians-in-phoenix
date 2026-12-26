@@ -1,51 +1,8 @@
 ---
 import Layout from '@layouts/Layout.astro';
 import Section from '@components/Section.astro';
-import { createElectricians } from '@lib/pocketbase';
-
-if (Astro.request.method === 'POST') {
-  const formData = await Astro.request.formData();
-
-  const company = await createElectricians({
-    companyName: formData.get('companyName')?.toString() || '',
-    href: formData.get('website')?.toString() || '',
-    phone: formData.get('phone')?.toString() || '',
-    address: formData.get('address')?.toString() || '',
-    city: formData.get('city')?.toString() || '',
-    zip: formData.get('zip')?.toString() || '',
-    userEmail: formData.get('userEmail')?.toString() || '',
-  });
-
-  const ok = Boolean(company);
-
-  const htmlResponse = ok
-    ? `<div class="rounded-2xl border-2 border-flame bg-flame-soft px-6 py-14 text-center">
-         <p class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-flame-deep">Submission received</p>
-         <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight">You're on the list.</h2>
-         <p class="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
-           We check every submission by hand before it goes live — usually within a day.
-           We'll email you at the address you gave us once it's published.
-         </p>
-         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-           <a href="/" class="btn-ghost">Back to the directory</a>
-           <a href="/advertise" class="btn-flame">Get the featured spot</a>
-         </div>
-       </div>`
-    : `<div class="rounded-2xl border border-rule bg-surface px-6 py-14 text-center">
-         <p class="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink-faint">Something went wrong</p>
-         <h2 class="mt-4 font-display text-2xl font-extrabold tracking-tight">We couldn't save that submission.</h2>
-         <p class="mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft">
-           Please try again in a moment, or email
-           <a href="mailto:holidaysmith524@gmail.com" class="text-flame underline underline-offset-4">holidaysmith524@gmail.com</a>
-           and we'll add you manually.
-         </p>
-       </div>`;
-
-  return new Response(htmlResponse, {
-    status: ok ? 200 : 500,
-    headers: { 'Content-Type': 'text/html' },
-  });
-}
+import { CONTACT_EMAIL, FEATURED_PRICE } from '@lib/plans';
+import { FORM_ENDPOINT, FORM_NAME } from '@lib/submissions';
 ---
 
 <Layout
@@ -69,12 +26,22 @@ if (Astro.request.method === 'POST') {
   <div class='pb-12' id='form-submission'>
     <Section label='Your details' />
 
+    {/* Handled by Netlify Forms; see src/lib/submissions.js. Without JavaScript
+        this is a plain POST and Netlify shows public/__forms.html. */}
     <form
+      id='submit-form'
       class='mt-8'
-      hx-post='/submit'
-      hx-target='#form-submission'
-      hx-swap='outerHTML swap:300ms'
+      name={FORM_NAME}
+      method='POST'
+      action={FORM_ENDPOINT}
     >
+      <input type='hidden' name='form-name' value={FORM_NAME} />
+      <p class='hidden' aria-hidden='true'>
+        <label>
+          Leave this empty
+          <input name='bot-field' tabindex='-1' autocomplete='off' />
+        </label>
+      </p>
       <div class='space-y-6'>
         <div>
           <label for='userEmail' class='field-label'>
@@ -189,27 +156,94 @@ if (Astro.request.method === 'POST') {
           Reviewed by hand · Live within ~24 hours
         </p>
       </div>
+      <p
+        id='submit-error'
+        role='alert'
+        hidden
+        class='mt-6 rounded-lg border border-flame/40 bg-flame-soft px-4 py-3 text-sm leading-relaxed text-ink'
+      >
+        We couldn't send that submission. Please try again in a moment, or email{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} class='text-flame-deep underline underline-offset-4'>{CONTACT_EMAIL}</a>{' '}
+        and we'll add you manually.
+      </p>
     </form>
+  </div>
+
+  <div
+    id='submit-success'
+    hidden
+    class='mb-12 rounded-2xl border-2 border-flame bg-flame-soft px-6 py-14 text-center'
+  >
+    <p class='font-mono text-[0.6875rem] uppercase tracking-label text-flame-deep'>
+      Submission received
+    </p>
+    <h2
+      tabindex='-1'
+      class='mt-4 font-display text-3xl font-extrabold tracking-tight focus:outline-none'
+    >
+      You're on the list.
+    </h2>
+    <p class='mx-auto mt-4 max-w-md text-[0.9375rem] leading-relaxed text-ink-soft'>
+      We check every submission by hand before it goes live — usually within a
+      day. We'll email you at the address you gave us once it's published.
+    </p>
+    <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
+      <a href='/' class='btn-ghost'>Back to the directory</a>
+      <a href='/advertise' class='btn-flame'>Get Featured — ${FEATURED_PRICE}/mo</a>
+    </div>
   </div>
 
   <section class='pb-8'>
     <div class='rounded-2xl border border-rule bg-surface px-6 py-8 sm:px-8'>
       <p class='label'>Want more than a listing?</p>
       <h2 class='mt-3 font-display text-xl font-bold tracking-tight'>
-        One company sits at the very top.
+        Get listed above every free listing.
       </h2>
       <p class='mt-3 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
-        The featured spot puts your number above every other electrician on the
-        homepage. One company at a time, always labeled as paid.
+        Featured puts a badge on your listing and sorts you to the top of your
+        city page for ${FEATURED_PRICE}/mo — less than one service call. Always labeled as
+        paid, cancel any time.
       </p>
-      <a href='/advertise' class='btn-ghost mt-5'>See featured placement</a>
+      <a href='/advertise' class='btn-ghost mt-5'>See Featured pricing</a>
     </div>
   </section>
 </Layout>
 
-<style>
-  #form-submission.htmx-swapping {
-    opacity: 0;
-    transition: opacity 300ms ease-out;
-  }
-</style>
+<script>
+  import { createElectricians } from '@lib/submissions';
+
+  const form = document.querySelector<HTMLFormElement>('#submit-form')!;
+  const section = document.querySelector<HTMLElement>('#form-submission')!;
+  const success = document.querySelector<HTMLElement>('#submit-success')!;
+  const error = document.querySelector<HTMLElement>('#submit-error')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? '').trim();
+
+    error.hidden = true;
+    button.disabled = true;
+
+    const sent = await createElectricians({
+      companyName: value('companyName'),
+      href: value('website'),
+      phone: value('phone'),
+      address: value('address'),
+      city: value('city'),
+      zip: value('zip'),
+      userEmail: value('userEmail'),
+      botField: value('bot-field'),
+    });
+
+    button.disabled = false;
+    if (!sent) {
+      error.hidden = false;
+      return;
+    }
+    section.hidden = true;
+    success.hidden = false;
+    success.querySelector('h2')?.focus();
+  });
+</script>

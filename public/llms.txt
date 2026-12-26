@@ -1,0 +1,23 @@
+# Electricians in Phoenix
+
+> A free, hand-checked directory of electrical contractors in Phoenix and Maricopa County, Arizona. Every listing shows the company's own phone number (no lead forms, no call routing) and, where on file, its Arizona Registrar of Contractors (AZ ROC) license number and class.
+
+## Directory
+- [All Phoenix electricians](https://electriciansinphoenix.com/): searchable by city, ZIP, or company name
+- [Emergency electrician in Phoenix](https://electriciansinphoenix.com/emergency-electrician-phoenix): how to tell an electrical emergency from a nuisance, and who to call
+- City pages: [Scottsdale](https://electriciansinphoenix.com/electricians/scottsdale), [Mesa](https://electriciansinphoenix.com/electricians/mesa), [Tempe](https://electriciansinphoenix.com/electricians/tempe), [Chandler](https://electriciansinphoenix.com/electricians/chandler), [Gilbert](https://electriciansinphoenix.com/electricians/gilbert), [Glendale](https://electriciansinphoenix.com/electricians/glendale), [Peoria](https://electriciansinphoenix.com/electricians/peoria)
+- [Every listing (XML)](https://electriciansinphoenix.com/sitemap-listings.xml)
+
+## Guides
+- [Cost to hire an electrician in Phoenix](https://electriciansinphoenix.com/blog/cost-to-hire-an-electrician-in-phoenix/): service-call rates and typical job prices
+- [How to check an AZ ROC license](https://electriciansinphoenix.com/blog/how-to-check-an-az-roc-license/): R-11, C-11, and CR-11 explained
+- [Phoenix electrical permit rules](https://electriciansinphoenix.com/blog/phoenix-electrical-permit-rules/): when a permit is required
+
+## For electricians (pricing)
+- Basic listing: $0, free forever
+- Featured: $49/month. "Featured" badge, sorted above free listings, no competitor list on the profile page
+- City Sponsor: $149/month. One per city; top card on a city page (Phoenix homepage: $249/month)
+- No lead fees, no call tracking, month to month. Details: [Get Featured](https://electriciansinphoenix.com/advertise)
+
+## About
+- [About this directory](https://electriciansinphoenix.com/about) · [Contact](https://electriciansinphoenix.com/contact)

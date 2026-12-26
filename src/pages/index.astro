@@ -4,7 +4,34 @@ import Hero from '@components/Hero.astro';
 import DirectoryResults from '@components/DirectoryResults.astro';
 import ListingRows from '@components/ListingRows.astro';
 import Section from '@components/Section.astro';
-import { getElectricians, getFeatured } from '@lib/pocketbase';
+import { getElectricians, getSponsor } from '@lib/pocketbase';
+import { pageUrl, seriesLinks, itemListJsonLd } from '@lib/directory';
+import { CITIES } from '@lib/cities';
+import { FEATURED_PRICE } from '@lib/plans';
+
+// Visible on the page and mirrored into FAQPage JSON-LD below — keep them in
+// one place so the markup can never drift from what readers see.
+const faqs = [
+  {
+    q: 'How do I check that a Phoenix electrician is licensed?',
+    a: 'Search the company name or license number on the Arizona Registrar of Contractors site, roc.az.gov. For work on a house you want an R-11 (residential) or CR-11 (residential and commercial) license that shows as active. Where we have a license number on file, it’s printed on the listing.',
+    link: { href: '/blog/how-to-check-an-az-roc-license/', text: 'Step-by-step AZ ROC lookup' },
+  },
+  {
+    q: 'How much does an electrician cost in Phoenix?',
+    a: 'Most Phoenix electricians charge a $75–$150 service call plus $90–$150 an hour. Typical jobs: replacing an outlet or switch runs $120–$250, a 240V EV charger circuit $500–$2,200, and a 200A panel upgrade $1,800–$4,500.',
+    link: { href: '/blog/cost-to-hire-an-electrician-in-phoenix/', text: 'Full Phoenix price guide' },
+  },
+  {
+    q: 'Do I need a permit for electrical work in Phoenix?',
+    a: 'Yes, if you add to or change the system — new circuits, panel upgrades, EV chargers, moving boxes. Like-for-like swaps of a fixture, switch, or outlet generally don’t. A licensed contractor normally pulls the permit as part of the job.',
+    link: { href: '/blog/phoenix-electrical-permit-rules/', text: 'Phoenix permit rules' },
+  },
+  {
+    q: 'Is this a lead service? Will my number get sold?',
+    a: 'No. Every phone number on this site rings the electrician directly. There’s no form to fill in and nothing to resell. Companies marked “Featured” paid to be listed first; payment never changes a rating.',
+  },
+];
 
 const LIMIT = 24;
 
@@ -27,7 +54,7 @@ const { items, totalItems, totalPages } = await getElectricians({
   limit: LIMIT,
 });
 
-const featured = isRowsFragment || q || page > 1 ? [] : await getFeatured();
+const featured = isRowsFragment || q || page > 1 ? [] : await getSponsor({ city: 'Phoenix' });
 
 const results = {
   items,
@@ -37,6 +64,37 @@ const results = {
   totalItems,
   totalPages,
   limit: LIMIT,
+};
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+
+// Canonical: page 1 is `/`; deeper pages self-canonicalise to `/?page=N`.
+// Search permutations (`?q=`) are robots-disallowed, so they fold to `/`.
+const canonical = q ? '/' : pageUrl('/', { page });
+const { prev, next } = q
+  ? { prev: undefined, next: undefined }
+  : seriesLinks('/', { page, totalPages });
+
+const itemList =
+  !isSearch && !isRowsFragment && items.length > 0
+    ? itemListJsonLd(items, {
+        origin,
+        name: q
+          ? `Electricians matching “${q}”`
+          : 'Electricians in Phoenix, AZ',
+        page,
+        limit: LIMIT,
+      })
+    : null;
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 ---
 
@@ -48,6 +106,7 @@ const results = {
       page={page}
       totalPages={totalPages}
       offset={(page - 1) * LIMIT}
+      basePath='/'
     />
   )
 }
@@ -59,7 +118,26 @@ const results = {
     <Layout
       title='Electricians in Phoenix, AZ — Licensed Local Directory'
       description='Find licensed electricians in Phoenix, AZ. Search by city, ZIP, or company name for ratings, real phone numbers, and service areas. Free to browse, free to be listed.'
+      canonical={canonical}
+      prev={prev}
+      next={next}
+      noindex={Boolean(q)}
     >
+      {itemList && (
+        <script
+          type='application/ld+json'
+          is:inline
+          set:html={JSON.stringify(itemList)}
+        />
+      )}
+      {!q && page === 1 && (
+        <script
+          type='application/ld+json'
+          is:inline
+          set:html={JSON.stringify(faqLd)}
+        />
+      )}
+
       <Hero q={q} />
 
       <div id='electrician-results' class='pb-8'>
@@ -83,6 +161,40 @@ const results = {
             before you call.
           </p>
         </div>
+      </section>
+
+      <section class='mt-14'>
+        <Section label='Electricians by city' />
+        <ul class='mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+          {CITIES.map((c) => (
+            <li>
+              <a
+                href={`/electricians/${c.slug}`}
+                class='block rounded-xl border border-rule px-4 py-3 transition-colors hover:border-flame hover:bg-surface'
+              >
+                <span class='font-display font-bold tracking-tight'>
+                  Electricians in {c.name}
+                </span>
+                <span class='mt-1 block font-mono text-[0.6875rem] uppercase tracking-label text-ink-faint'>
+                  {c.zips.slice(0, 3).join(' · ')}
+                </span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href='/emergency-electrician-phoenix'
+              class='block rounded-xl border border-flame/40 bg-flame-soft px-4 py-3 transition-colors hover:border-flame'
+            >
+              <span class='font-display font-bold tracking-tight text-flame-deep'>
+                Emergency electrician
+              </span>
+              <span class='mt-1 block font-mono text-[0.6875rem] uppercase tracking-label text-ink-faint'>
+                Sparks · burning smell · power loss
+              </span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section class='mt-20'>
@@ -114,12 +226,41 @@ const results = {
               Paid spots are labeled
             </h3>
             <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
-              One company can pay for the featured slot at the top. It's marked
-              as paid, and it never changes anyone's rating or order below it.
+              Companies that pay are marked “Featured” and listed first.
+              Everyone else stays A–Z. Payment never changes a rating.
             </p>
           </div>
         </div>
       </section>
+
+      {!q && page === 1 && (
+        <section class='mt-20'>
+          <Section label='Before you hire' />
+          <dl class='mt-6 divide-y divide-rule border-y border-rule'>
+            {faqs.map((faq) => (
+              <div class='py-6'>
+                <dt class='font-display text-lg font-bold tracking-tight'>
+                  {faq.q}
+                </dt>
+                <dd class='mt-2 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+                  {faq.a}
+                  {faq.link && (
+                    <>
+                      {' '}
+                      <a
+                        href={faq.link.href}
+                        class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+                      >
+                        {faq.link.text} →
+                      </a>
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <section class='mt-20'>
         <div class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12 sm:py-12'>
@@ -130,14 +271,15 @@ const results = {
           <p class='mx-auto mt-4 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
             Get in front of homeowners who are already looking for an
             electrician — not browsing, looking. Listing is free and takes about
-            a minute.
+            a minute. Featured placement starts at ${FEATURED_PRICE} a month, less than one
+            service call.
           </p>
           <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
             <a href='/submit' class='btn-flame'>
               Add your company — free
             </a>
             <a href='/advertise' class='btn-ghost'>
-              See featured placement
+              See Featured pricing
             </a>
           </div>
         </div>

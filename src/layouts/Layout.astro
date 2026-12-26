@@ -3,6 +3,17 @@ interface Props {
   title: string;
   description?: string;
   wide?: boolean;
+  /** Override the canonical URL (path or absolute). Defaults to the bare pathname. */
+  canonical?: string;
+  /** rel="prev" / rel="next" for paginated series. */
+  prev?: string;
+  next?: string;
+  /** Keep the page out of the index but let crawlers follow its links. */
+  noindex?: boolean;
+  /** OpenGraph type. */
+  ogType?: 'website' | 'article';
+  /** Social share image (path or absolute). */
+  image?: string;
 }
 
 import Footer from '@components/Footer.astro';
@@ -13,11 +24,27 @@ const {
   title = 'Electricians in Phoenix',
   description = 'A free directory of licensed electricians across Phoenix and Maricopa County. Search by city, ZIP, or company name.',
   wide = false,
+  canonical: canonicalProp,
+  prev,
+  next,
+  noindex = false,
+  ogType = 'website',
+  // There is no /og.png in public/, so default to a real photo that ships.
+  image = '/chris-tingom-BaDrWEr794Q-unsplash.jpg',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
-const origin = (Astro.site ?? Astro.url.origin).toString();
-const ogImage = new URL('/og.png', origin).href;
+const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
+// SSR routes answer on both `/about` and `/about/`; without an explicit
+// canonical, fold to the slash-less form so both variants agree.
+const defaultPath =
+  Astro.url.pathname.length > 1
+    ? Astro.url.pathname.replace(/\/+$/, '')
+    : Astro.url.pathname;
+const canonical = new URL(canonicalProp ?? defaultPath, siteOrigin);
+const prevHref = prev ? new URL(prev, siteOrigin).href : undefined;
+const nextHref = next ? new URL(next, siteOrigin).href : undefined;
+const origin = siteOrigin.toString();
+const ogImage = new URL(image, origin).href;
 
 // Site-wide entity + search box. Rendered on every page so Google can attach
 // a sitelinks search box to the "electricians in phoenix" brand result.
@@ -45,27 +72,39 @@ const siteJsonLd = {
       url: origin,
       description:
         'A free directory of licensed electricians across Phoenix and Maricopa County, AZ.',
+      areaServed: { '@type': 'AdministrativeArea', name: 'Maricopa County, AZ' },
+      email: 'holidaysmith524@gmail.com',
     },
   ],
 };
 ---
 
 <!doctype html>
-<html lang='en'>
+<html lang='en' class='no-js'>
   <head>
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
     <meta charset='UTF-8' />
     <meta name='viewport' content='width=device-width, initial-scale=1' />
     <meta name='description' content={description} />
+    {noindex && <meta name='robots' content='noindex, follow' />}
     <link rel='canonical' href={canonical.href} />
+    {prevHref && <link rel='prev' href={prevHref} />}
+    {nextHref && <link rel='next' href={nextHref} />}
     <link rel='icon' type='image/svg+xml' href='/high-voltage.svg' />
     <link rel='sitemap' href='/sitemap-index.xml' />
 
-    <meta property='og:type' content='website' />
+    <meta property='og:type' content={ogType} />
+    <meta property='og:site_name' content='Electricians in Phoenix' />
+    <meta property='og:locale' content='en_US' />
     <meta property='og:title' content={title} />
     <meta property='og:description' content={description} />
     <meta property='og:url' content={canonical.href} />
     <meta property='og:image' content={ogImage} />
     <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:title' content={title} />
+    <meta name='twitter:description' content={description} />
     <meta name='twitter:image' content={ogImage} />
 
     <script
@@ -81,10 +120,13 @@ const siteJsonLd = {
       href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap'
     />
 
+    {/* Pinned versions (a `3.x.x` range costs a redirect) and both deferred so
+        neither blocks first paint; htmx initialises on DOMContentLoaded. */}
     <script
+      is:inline
       defer
-      src='https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js'></script>
-    <script src='https://unpkg.com/htmx.org@1.9.9'></script>
+      src='https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js'></script>
+    <script is:inline defer src='https://unpkg.com/htmx.org@1.9.9'></script>
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
   </head>

@@ -5,46 +5,50 @@ const columns = [
     rows: [
       { title: 'Browse electricians', url: '/' },
       { title: 'Add your company', url: '/submit' },
-      { title: 'Advertise', url: '/advertise' },
+      { title: 'Get Featured — pricing', url: '/advertise' },
     ],
   },
   {
-    title: 'Learn',
+    title: 'Guides',
+    // Trailing slashes: posts are prerendered and served at `/blog/<slug>/`.
     rows: [
-      { title: 'Blog', url: '/blog' },
+      { title: 'All guides', url: '/blog/' },
       {
-        title: 'Best electricians near me',
-        url: '/blog/the-best-electricians-near-me',
+        title: 'Cost to hire an electrician in Phoenix',
+        url: '/blog/cost-to-hire-an-electrician-in-phoenix/',
       },
       {
-        title: 'Lower your power bill',
-        url: '/blog/how-to-lower-electricity-bill-in-phoenix',
+        title: 'How to check an AZ ROC license',
+        url: '/blog/how-to-check-an-az-roc-license/',
+      },
+      {
+        title: 'Electrical permit rules in Phoenix',
+        url: '/blog/phoenix-electrical-permit-rules/',
       },
     ],
   },
   {
     title: 'Company',
     rows: [
+      { title: 'About', url: '/about' },
       { title: 'Contact', url: '/contact' },
-      { title: 'About this list', url: '/contact' },
+      { title: 'Emergency electrician', url: '/emergency-electrician-phoenix' },
     ],
   },
 ];
 
-const areas = [
-  'Phoenix',
-  'Scottsdale',
-  'Mesa',
-  'Tempe',
-  'Chandler',
-  'Glendale',
-  'Gilbert',
-  'Peoria',
-  'Surprise',
-  'Avondale',
-  'Goodyear',
-  'Buckeye',
+// Cities with their own hub page; the rest render as plain text.
+const cityAreas = [
+  { name: 'Phoenix', url: '/' },
+  { name: 'Scottsdale', url: '/electricians/scottsdale' },
+  { name: 'Mesa', url: '/electricians/mesa' },
+  { name: 'Tempe', url: '/electricians/tempe' },
+  { name: 'Chandler', url: '/electricians/chandler' },
+  { name: 'Gilbert', url: '/electricians/gilbert' },
+  { name: 'Glendale', url: '/electricians/glendale' },
+  { name: 'Peoria', url: '/electricians/peoria' },
 ];
+const moreAreas = ['Surprise', 'Avondale', 'Goodyear', 'Buckeye'];
 
 const year = new Date().getFullYear();
 ---
@@ -92,7 +96,20 @@ const year = new Date().getFullYear();
     <div class='mt-12 border-t border-rule pt-8'>
       <h3 class='label'>Service areas</h3>
       <p class='mt-3 text-sm leading-relaxed text-ink-faint'>
-        {areas.join(' · ')} — and the rest of Maricopa County.
+        {
+          cityAreas.map((area, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a
+                href={area.url}
+                class='text-ink-soft transition-colors hover:text-flame'
+              >
+                {area.name}
+              </a>
+            </>
+          ))
+        }
+        {' · '}{moreAreas.join(' · ')} — and the rest of Maricopa County.
       </p>
     </div>
 

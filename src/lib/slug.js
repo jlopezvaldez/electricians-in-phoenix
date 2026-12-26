@@ -1,4 +1,4 @@
-// PocketBase record ids are always 15 characters of [a-z0-9].
+// Listing ids are always 15 characters of [a-z0-9].
 const ID_PATTERN = /-([a-z0-9]{15})$/;
 
 function slugify(value) {

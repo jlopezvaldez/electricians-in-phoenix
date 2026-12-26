@@ -1,8 +1,10 @@
 ---
 const links = [
   { title: 'Directory', url: '/' },
-  { title: 'Advertise', url: '/advertise' },
-  { title: 'Blog', url: '/blog' },
+  { title: 'Emergency', url: '/emergency-electrician-phoenix' },
+  { title: 'Guides', url: '/blog/' },
+  { title: 'Get Featured', url: '/advertise' },
+  { title: 'About', url: '/about' },
   { title: 'Contact', url: '/contact' },
 ];
 
@@ -19,24 +21,24 @@ const isCurrent = (url: string) =>
     class='mx-auto flex w-full max-w-5xl items-center gap-6 px-5 py-4 sm:px-8'
     aria-label='Primary'
   >
-    <a href='/' class='group flex items-center gap-2.5'>
+    <a href='/' class='group flex shrink-0 items-center gap-2.5'>
       <span
         class='flex h-8 w-8 items-center justify-center rounded-md bg-navy text-base leading-none text-flame transition-colors group-hover:bg-navy-deep'
         aria-hidden='true'>⚡</span
       >
-      <span class='font-display text-lg font-bold leading-none tracking-tight'>
+      <span class='whitespace-nowrap font-display text-lg font-bold leading-none tracking-tight'>
         Electricians <span class='text-ink-faint'>in</span> Phoenix
       </span>
     </a>
 
-    <div class='ml-auto hidden items-center gap-8 lg:flex'>
+    <div class='ml-auto hidden shrink-0 items-center gap-5 lg:flex'>
       {
         links.map((link) => (
           <a
             href={link.url}
             aria-current={isCurrent(link.url) ? 'page' : undefined}
             class:list={[
-              'font-sans text-sm font-medium transition-colors hover:text-ink',
+              'shrink-0 whitespace-nowrap font-sans text-sm font-medium transition-colors hover:text-ink',
               isCurrent(link.url) ? 'text-ink' : 'text-ink-soft',
             ]}
           >
@@ -44,7 +46,7 @@ const isCurrent = (url: string) =>
           </a>
         ))
       }
-      <a href='/submit' class='btn-flame'>Add your company</a>
+      <a href='/submit' class='btn-flame ml-1 shrink-0 whitespace-nowrap'>Add your company</a>
     </div>
 
     <button
@@ -52,7 +54,7 @@ const isCurrent = (url: string) =>
       @click='open = !open'
       :aria-expanded='open ? "true" : "false"'
       aria-label='Toggle navigation'
-      class='ml-auto flex h-9 w-9 items-center justify-center rounded-md border border-rule text-ink transition-colors hover:bg-surface lg:hidden'
+      class='ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-rule text-ink transition-colors hover:bg-surface lg:hidden'
     >
       <svg
         x-show='!open'
@@ -97,7 +99,7 @@ const isCurrent = (url: string) =>
           </a>
         ))
       }
-      <a href='/submit' class='btn-flame mt-4 w-full'>Add your company</a>
+      <a href='/submit' class='btn-flame mt-4 w-full whitespace-nowrap'>Add your company</a>
     </div>
   </div>
 </header>

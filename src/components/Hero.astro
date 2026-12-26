@@ -8,8 +8,8 @@ interface Props {
 const { q = '' } = Astro.props;
 
 const trust = [
-  'Free to be listed',
-  'Checked by hand',
+  'AZ ROC license shown where on file',
+  'Calls ring the company directly',
   "We don't sell your call",
 ];
 ---
@@ -65,5 +65,13 @@ const trust = [
         </li>
       ))
     }
+    <li>
+      <a
+        href='/emergency-electrician-phoenix'
+        class='font-mono text-xs uppercase tracking-label text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'
+      >
+        Sparks or burning smell? Emergency help →
+      </a>
+    </li>
   </ul>
 </section>

@@ -1,0 +1,255 @@
+---
+/**
+ * Local listings admin: `npm run dev`, then http://localhost:4321/admin.
+ *
+ * It has no login, so it must never be reachable in production:
+ *   1. astro.config.mjs only registers this route for `astro dev`.
+ *   2. The guard below answers 404 to every method outside dev.
+ *   3. In dev, only this machine's own pages can use it (see isLocal).
+ */
+import Layout from '@layouts/Layout.astro';
+import { PLANS, tierOf } from '@lib/plans';
+import { profileUrl } from '@lib/slug';
+import {
+  addListings,
+  cleanFields,
+  findDuplicates,
+  loadListings,
+  updateListing,
+} from '../../scripts/lib/store.mjs';
+
+if (!import.meta.env.DEV) return new Response(null, { status: 404 });
+
+// Rejects other devices when dev runs with --host, and other websites open in
+// the same browser that try to post a form to localhost.
+const isLocal = (url: string) => {
+  try {
+    return ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+};
+const requestOrigin = Astro.request.headers.get('origin');
+if (
+  !isLocal(Astro.url.href) ||
+  (Astro.request.method !== 'GET' &&
+    (!requestOrigin || new URL(Astro.url.href).host !== requestOrigin.replace(/^https?:\/\//, '')))
+) {
+  return new Response(null, { status: 404 });
+}
+
+type Listing = Record<string, any>;
+
+const TEXT_FIELDS = [
+  { name: 'companyName', label: 'Company name', required: true },
+  { name: 'phone', label: 'Phone', placeholder: '(602) 555-0142' },
+  { name: 'href', label: 'Website', placeholder: 'https://…' },
+  { name: 'address', label: 'Street address' },
+  { name: 'city', label: 'City', placeholder: 'Phoenix' },
+  { name: 'zip', label: 'ZIP code' },
+  { name: 'licenseNumber', label: 'AZ ROC license #' },
+  { name: 'licenseClass', label: 'License class', placeholder: 'R-11, C-11 or CR-11' },
+  { name: 'rating', label: 'Rating (up to 5)' },
+  { name: 'userEmail', label: 'Contact email (private)' },
+];
+
+const params = Astro.url.searchParams;
+const q = (params.get('q') ?? '').trim();
+const show = params.get('show') ?? 'all';
+const editId = params.get('id');
+
+/** Back to the list with the same filters, plus or minus a few params. */
+const link = (changes: Record<string, string | null>) => {
+  const next = new URLSearchParams(params);
+  next.delete('saved');
+  for (const [key, value] of Object.entries(changes)) {
+    if (value === null) next.delete(key);
+    else next.set(key, value);
+  }
+  const query = next.toString();
+  return query ? `/admin?${query}` : '/admin';
+};
+
+let error = '';
+let duplicates: Listing[] = [];
+let draft: Listing | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const text = (name: string) => String(form.get(name) ?? '').trim();
+  const id = text('id');
+
+  try {
+    let result: Listing;
+    if (text('action') === 'live') {
+      result =updateListing(id, { live: text('live') === 'true' });
+    } else {
+      draft = {
+        ...Object.fromEntries(TEXT_FIELDS.map((f) => [f.name, text(f.name)])),
+        body: text('body'),
+        plan: text('plan'),
+        live: form.get('live') === 'on',
+      };
+      if (id) {
+        result = updateListing(id, draft);
+      } else {
+        duplicates = form.get('force') === 'on' ? [] : findDuplicates(cleanFields(draft));
+        if (duplicates.length) throw new Error('This looks like a listing you already have.');
+        [result] = addListings([draft]);
+      }
+    }
+    return Astro.redirect(link({ id: null, new: null, saved: result.id }), 303);
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
+  }
+}
+
+const all: Listing[] = loadListings();
+const editing = editId ? all.find((r) => r.id === editId) : undefined;
+const formOpen = Boolean(editing) || params.has('new');
+const values: Listing = draft ?? editing ?? { plan: 'basic', live: false };
+const saved = all.find((r) => r.id === params.get('saved'));
+
+const FILTERS: { id: string; label: string; test: (r: Listing) => boolean }[] = [
+  { id: 'all', label: 'All', test: () => true },
+  { id: 'pending', label: 'Unpublished', test: (r) => !r.live },
+  { id: 'live', label: 'Live', test: (r) => r.live },
+  { id: 'paid', label: 'Paid', test: (r) => tierOf(r) !== 'basic' },
+];
+const filter = FILTERS.find((f) => f.id === show) ?? FILTERS[0];
+const needle = q.toLowerCase();
+const LIMIT = 100;
+const found = all
+  .filter(filter.test)
+  .filter((r) => [r.companyName, r.city, r.zip, r.phone, r.id].join(' ').toLowerCase().includes(needle))
+  .sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
+---
+
+<Layout title='Listings admin (local only)' noindex>
+  <section class='py-10'>
+    <div class='flex flex-wrap items-center justify-between gap-4'>
+      <h1 class='font-display text-3xl font-extrabold tracking-tight'>Listings</h1>
+      {!formOpen && <a href={link({ new: '1', id: null })} class='btn-flame'>Add a listing</a>}
+    </div>
+    <p class='mt-2 text-sm text-ink-soft'>
+      Saves to <code>src/data/listings.json</code> on this computer. Commit and push that file to
+      publish your changes.
+    </p>
+
+    {saved && (
+      <p role='status' class='mt-6 rounded-lg border border-rule bg-surface px-4 py-3 text-sm'>
+        Saved <strong>{saved.companyName}</strong>: {saved.live ? 'live' : 'unpublished'}, {tierOf(saved)} plan.
+      </p>
+    )}
+
+    {error && (
+      <div role='alert' class='mt-6 rounded-lg border border-flame bg-flame-soft px-4 py-3 text-sm'>
+        <p>{error}</p>
+        {duplicates.map((d) => (
+          <p class='mt-1'>
+            <a href={link({ id: d.id, new: null })} class='underline'>{d.companyName}</a>, {d.city}, {d.phone || 'no phone'}, {d.live ? 'live' : 'unpublished'}
+          </p>
+        ))}
+      </div>
+    )}
+
+    {formOpen && (
+      <form method='POST' class='mt-8 rounded-2xl border border-rule bg-surface p-6'>
+        <h2 class='font-display text-xl font-bold'>
+          {editing ? `Edit ${editing.companyName}` : 'New listing'}
+        </h2>
+        <input type='hidden' name='action' value='save' />
+        <input type='hidden' name='id' value={editing?.id ?? ''} />
+
+        <div class='mt-6 grid gap-5 sm:grid-cols-2'>
+          {TEXT_FIELDS.map((f) => (
+            <div>
+              <label for={f.name} class='field-label'>{f.label}</label>
+              <input
+                id={f.name}
+                name={f.name}
+                value={values[f.name] ?? ''}
+                required={f.required}
+                placeholder={f.placeholder}
+                class='field'
+              />
+            </div>
+          ))}
+          <div class='sm:col-span-2'>
+            <label for='body' class='field-label'>Description</label>
+            <textarea id='body' name='body' rows='4' class='field' set:text={values.body ?? ''} />
+          </div>
+          <div>
+            <label for='plan' class='field-label'>Plan</label>
+            <select id='plan' name='plan' class='field'>
+              {PLANS.map((p) => (
+                <option value={p.id} selected={p.id === (draft?.plan ?? tierOf(values))}>{p.name}</option>
+              ))}
+            </select>
+          </div>
+          <label class='flex items-center gap-3 self-end py-3 text-sm font-medium'>
+            <input type='checkbox' name='live' checked={values.live} class='h-5 w-5' />
+            Live on the site
+          </label>
+        </div>
+
+        {duplicates.length > 0 && (
+          <label class='mt-5 flex items-center gap-3 text-sm font-medium'>
+            <input type='checkbox' name='force' class='h-5 w-5' />
+            It's a different company, add it anyway
+          </label>
+        )}
+
+        <div class='mt-6 flex gap-3'>
+          <button type='submit' class='btn-flame'>Save</button>
+          <a href={link({ id: null, new: null })} class='btn-ghost'>Cancel</a>
+        </div>
+      </form>
+    )}
+
+    <div class='mt-10 flex flex-wrap items-center gap-3'>
+      {FILTERS.map((f) => (
+        <a
+          href={link({ show: f.id, id: null, new: null })}
+          aria-current={f.id === filter.id ? 'true' : undefined}
+          class:list={['whitespace-nowrap', f.id === filter.id ? 'btn-navy' : 'btn-ghost']}
+        >
+          {f.label} ({all.filter(f.test).length})
+        </a>
+      ))}
+      <form method='GET' action='/admin' class='min-w-48 flex-1'>
+        <input type='hidden' name='show' value={filter.id} />
+        <input type='search' name='q' value={q} aria-label='Search listings' placeholder='Name, city, ZIP, phone or id' class='field' />
+      </form>
+    </div>
+
+    <ul class='mt-6 divide-y divide-rule border-y border-rule'>
+      {found.slice(0, LIMIT).map((r) => (
+        <li class='flex flex-wrap items-center gap-x-4 gap-y-2 py-3'>
+          <div class='min-w-0 flex-1'>
+            <p class='font-semibold'>
+              {r.live ? <a href={profileUrl(r)} class='hover:underline'>{r.companyName}</a> : r.companyName}
+            </p>
+            <p class='text-sm text-ink-soft'>
+              {[r.city, r.phone || 'no phone', r.live ? 'live' : 'unpublished', tierOf(r)].filter(Boolean).join(' · ')}
+            </p>
+          </div>
+          <form method='POST'>
+            <input type='hidden' name='action' value='live' />
+            <input type='hidden' name='id' value={r.id} />
+            <input type='hidden' name='live' value={String(!r.live)} />
+            <button type='submit' class='btn-ghost' aria-label={`${r.live ? 'Unpublish' : 'Publish'} ${r.companyName}`}>
+              {r.live ? 'Unpublish' : 'Publish'}
+            </button>
+          </form>
+          <a href={link({ id: r.id, new: null })} class='btn-ghost' aria-label={`Edit ${r.companyName}`}>Edit</a>
+        </li>
+      ))}
+    </ul>
+    <p class='mt-4 text-sm text-ink-soft'>
+      {found.length > LIMIT
+        ? `Showing the ${LIMIT} most recently updated of ${found.length}. Search to narrow it down.`
+        : `${found.length} listing${found.length === 1 ? '' : 's'}`}
+    </p>
+  </section>
+</Layout>
