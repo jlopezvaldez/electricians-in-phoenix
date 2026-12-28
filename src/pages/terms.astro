@@ -1,0 +1,84 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { CONTACT_EMAIL } from '@lib/plans';
+---
+
+<Layout
+  title='Terms of Use — Electricians in Phoenix'
+  description='Plain-English terms for using this directory: what listings are, what to verify before you hire, and how paid placement works.'
+  canonical='/terms'
+>
+  <section class='pb-8 pt-16'>
+    <p class='label'>Last updated December 27, 2026</p>
+    <h1
+      class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      Terms of use
+    </h1>
+
+    <div id='markdown' class='max-w-reading'>
+      <p>
+        By using this site you agree to these terms. They're short on purpose.
+      </p>
+
+      <h2>This is a directory, not a contractor</h2>
+      <p>
+        We list electrical companies in Phoenix and Maricopa County. We don't do
+        electrical work, dispatch electricians, sell leads, or route calls. Any
+        agreement for work is between you and the company you hire, and we
+        aren't responsible for that company's work, prices, or conduct. A
+        listing isn't an endorsement.
+      </p>
+
+      <h2>Verify before you hire</h2>
+      <p>
+        License and pricing information on this site may be incomplete, out of
+        date, or wrong. Some listings have no license number on file. Before you
+        hire anyone, check the license yourself with the Arizona Registrar of
+        Contractors at{' '}
+        <a href='https://roc.az.gov/' rel='nofollow noopener' target='_blank'>roc.az.gov</a>{' '}
+        and get a written quote. Prices in our guides are rough ranges, not
+        offers.
+      </p>
+
+      <h2>Guides are general information</h2>
+      <p>
+        Our guides aren't legal, safety, or engineering advice. Permit rules and
+        fees change, so confirm them with your city. If there's fire, smoke, or a
+        downed power line, call 911.
+      </p>
+
+      <h2>Listings</h2>
+      <p>
+        If you submit a company, you confirm the details are accurate and that
+        you're allowed to submit them. We may edit, decline, or remove any
+        listing.
+      </p>
+
+      <h2>Paid placement</h2>
+      <p>
+        Companies can pay to be placed higher. Those listings are labeled
+        “Featured” wherever they appear, and payment never changes a rating.
+        Current prices are on the <a href='/advertise'>advertising page</a>.
+        Placements run month to month. Email us to cancel, and the placement
+        comes down at the end of the month you paid for. We don't promise any
+        number of views, calls, or jobs.
+      </p>
+
+      <h2>The site itself</h2>
+      <p>
+        The site is provided as is, without warranties. We try to keep it
+        accurate and online but can't guarantee either. To the extent the law
+        allows, we aren't liable for losses that come from using it. We may
+        update these terms and will change the date at the top when we do.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions or corrections:{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the{' '}
+        <a href='/privacy'>privacy page</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

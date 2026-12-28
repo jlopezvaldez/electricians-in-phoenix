@@ -1,0 +1,74 @@
+---
+// Both optional, set in Netlify → Site settings → Environment and picked up at
+// the next build. With neither set, no third-party script is loaded and the
+// click listener below finds nothing to report to.
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '';
+const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+---
+
+{
+  gaId && (
+    <>
+      <script
+        is:inline
+        async
+        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+      />
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', gaId);
+      </script>
+    </>
+  )
+}
+
+{
+  plausibleDomain && (
+    <script
+      is:inline
+      defer
+      data-domain={plausibleDomain}
+      src='https://plausible.io/js/script.js'
+    />
+  )
+}
+
+{/* One delegated listener, so rows added later by htmx are covered too.
+    Contractor links opt in with data-track; /advertise links match by path. */}
+<script is:inline>
+  (function () {
+    function report(event) {
+      // `auxclick` also fires for right-clicks; only count middle-clicks.
+      if (event.type === 'auxclick' && event.button !== 1) return;
+      var target = event.target;
+      var link = target && target.closest ? target.closest('a[href]') : null;
+      if (!link) return;
+
+      var name = link.getAttribute('data-track');
+      if (!name) {
+        var path = link.origin === location.origin ? link.pathname.replace(/\/+$/, '') : '';
+        if (path !== '/advertise') return;
+        name = 'advertise_click';
+      }
+
+      var props = { page_path: location.pathname };
+      var company = link.getAttribute('data-company');
+      var plan = link.getAttribute('data-plan');
+      if (company) props.company = company;
+      if (plan) props.plan = plan;
+
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', name, props);
+        if (typeof window.plausible === 'function') window.plausible(name, { props: props });
+      } catch (e) {
+        // Tracking must never get in the way of the click.
+      }
+    }
+    document.addEventListener('click', report);
+    document.addEventListener('auxclick', report);
+  })();
+</script>

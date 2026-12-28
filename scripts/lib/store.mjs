@@ -26,7 +26,8 @@ export const PLAN_IDS = ['basic', 'featured', 'sponsor'];
 /** Key order in the file. Anything unknown follows, alphabetically. */
 const FIELD_ORDER = [
     'id', 'companyName', 'live', 'plan', 'featured', 'phone', 'href', 'address',
-    'city', 'zip', 'rating', 'licenseNumber', 'licenseClass', 'body', 'placeId',
+    'city', 'zip', 'rating', 'ratingSource', 'reviewCount', 'licenseNumber', 'licenseClass',
+    'body', 'placeId',
     'placesRefreshedAt', 'created', 'updated',
 ];
 
@@ -104,7 +105,8 @@ export function cleanFields(input) {
     const out = { ...input };
 
     for (const key of ['companyName', 'phone', 'href', 'address', 'city', 'zip',
-        'rating', 'licenseNumber', 'licenseClass', 'body', 'userEmail']) {
+        'rating', 'ratingSource', 'reviewCount', 'licenseNumber', 'licenseClass', 'body',
+        'userEmail']) {
         if (out[key] !== undefined) out[key] = String(out[key] ?? '').trim();
     }
 
@@ -126,6 +128,7 @@ export function cleanFields(input) {
         const n = Number(v);
         return n >= 0 && n <= 5 ? v : ''; // 0 means unrated and isn't shown
     }, 'rating, use a number from 0 to 5');
+    normalized('reviewCount', (v) => (/^\d+$/.test(v) ? v : ''), 'review count, use a whole number');
     normalized('userEmail', (v) => (/^\S+@\S+\.\S+$/.test(v) ? v : ''), 'email address');
 
     // City pages match on the exact name, so "mesa" has to be stored as "Mesa".

@@ -1,28 +1,24 @@
 ---
+import { ratingAttribution, sourcedRating } from '@lib/ratings';
+
 interface Props {
-  rating?: number | string | null;
+  company: Record<string, any>;
   size?: 'sm' | 'md';
 }
 
-const { rating, size = 'sm' } = Astro.props;
+const { company, size = 'sm' } = Astro.props;
 
-// `rating` is stored as either a number or a string, and may be
-// missing entirely on older records.
-const value = Number(rating);
-const hasRating = Number.isFinite(value) && value > 0;
-const clamped = Math.max(0, Math.min(5, value));
-const filled = Math.round(clamped);
+// Null unless the listing has a rating, its source, and a review count.
+const rating = sourcedRating(company);
+const filled = rating ? Math.round(rating.value) : 0;
 
 const star = size === 'md' ? 'h-4 w-4' : 'h-3.5 w-3.5';
 const text = size === 'md' ? 'text-base' : 'text-sm';
 ---
 
 {
-  hasRating ? (
-    <span
-      class='inline-flex items-center gap-1.5'
-      aria-label={`Rated ${clamped.toFixed(1)} out of 5`}
-    >
+  rating && (
+    <span class='inline-flex flex-wrap items-center gap-1.5'>
       <span class='flex items-center gap-0.5' aria-hidden='true'>
         {[1, 2, 3, 4, 5].map((i) => (
           <svg
@@ -35,12 +31,10 @@ const text = size === 'md' ? 'text-base' : 'text-sm';
         ))}
       </span>
       <span class:list={['font-mono font-medium tabular-nums text-ink', text]}>
-        {clamped.toFixed(1)}
+        {rating.value.toFixed(1)}
+        <span class='sr-only'> out of 5</span>
       </span>
-    </span>
-  ) : (
-    <span class='font-mono text-xs uppercase tracking-label text-ink-faint'>
-      Not yet rated
+      <span class='font-mono text-xs text-ink-faint'>{ratingAttribution(rating)}</span>
     </span>
   )
 }

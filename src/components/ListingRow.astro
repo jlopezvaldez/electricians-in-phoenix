@@ -52,7 +52,7 @@ const delay = `${Math.min((index ?? 0) * 35, 420)}ms`;
             {company.companyName}
           </a>
         </h3>
-        <RatingStars rating={company.rating} />
+        <RatingStars company={company} />
         {
           paid && (
             <a
@@ -96,6 +96,8 @@ const delay = `${Math.min((index ?? 0) * 35, 420)}ms`;
         telHref ? (
           <a
             href={telHref}
+            data-track='contractor_call'
+            data-company={company.companyName}
             class:list={['whitespace-nowrap', paid ? 'btn-flame' : 'btn-navy']}
           >
             <svg

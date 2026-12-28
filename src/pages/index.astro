@@ -3,6 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import Hero from '@components/Hero.astro';
 import DirectoryResults from '@components/DirectoryResults.astro';
 import ListingRows from '@components/ListingRows.astro';
+import NotFound from '@components/NotFound.astro';
 import Section from '@components/Section.astro';
 import { getElectricians, getSponsor } from '@lib/pocketbase';
 import { pageUrl, seriesLinks, itemListJsonLd } from '@lib/directory';
@@ -38,8 +39,9 @@ const LIMIT = 24;
 const q = Astro.url.searchParams.get('q') ?? '';
 
 const pageStr = Astro.url.searchParams.get('page');
-const parsed = pageStr ? parseInt(pageStr, 10) : 1;
-const page = Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
+// "0", "-1", "abc", "2.5" and an empty value aren't pages.
+const validPage = pageStr === null || /^[1-9]\d*$/.test(pageStr);
+const page = validPage && pageStr !== null ? Number(pageStr) : 1;
 
 // Three render modes share this route:
 //   ?rows=1        → just the next batch of <li> rows (infinite scroll)
@@ -53,6 +55,14 @@ const { items, totalItems, totalPages } = await getElectricians({
   page,
   limit: LIMIT,
 });
+
+// Page 1 always exists: an empty search is a page, not a 404.
+const notFound = !validPage || page > Math.max(1, totalPages);
+if (notFound) {
+  // htmx ignores a 404, so fragments don't need the styled page.
+  if (isRowsFragment || isSearch) return new Response(null, { status: 404 });
+  Astro.response.status = 404;
+}
 
 const featured = isRowsFragment || q || page > 1 ? [] : await getSponsor({ city: 'Phoenix' });
 
@@ -98,8 +108,10 @@ const faqLd = {
 };
 ---
 
+{notFound && <NotFound />}
+
 {
-  isRowsFragment && (
+  !notFound && isRowsFragment && (
     <ListingRows
       items={items}
       q={q}
@@ -111,13 +123,21 @@ const faqLd = {
   )
 }
 
-{isSearch && !isRowsFragment && <DirectoryResults {...results} />}
+{!notFound && isSearch && !isRowsFragment && <DirectoryResults {...results} />}
 
 {
-  !isSearch && !isRowsFragment && (
+  !notFound && !isSearch && !isRowsFragment && (
     <Layout
-      title='Electricians in Phoenix, AZ — Licensed Local Directory'
-      description='Find licensed electricians in Phoenix, AZ. Search by city, ZIP, or company name for ratings, real phone numbers, and service areas. Free to browse, free to be listed.'
+      title={
+        page > 1
+          ? `Electricians in Phoenix, AZ - Page ${page}`
+          : 'Electricians in Phoenix, AZ — Licensed Local Directory'
+      }
+      description={
+        page > 1
+          ? `Page ${page} of ${totalPages} in the Phoenix electrician directory, with direct phone numbers and AZ ROC licenses where on file.`
+          : 'Find electricians in Phoenix, AZ. Search by city, ZIP, or company name for direct phone numbers and AZ ROC licenses where on file. Free to browse, free to be listed.'
+      }
       canonical={canonical}
       prev={prev}
       next={next}
@@ -138,7 +158,7 @@ const faqLd = {
         />
       )}
 
-      <Hero q={q} />
+      <Hero q={q} page={page} />
 
       <div id='electrician-results' class='pb-8'>
         <DirectoryResults {...results} />

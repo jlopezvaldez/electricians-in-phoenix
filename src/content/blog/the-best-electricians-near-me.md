@@ -1,9 +1,9 @@
 ---
-title: The Ultimate Guide to Finding the Best Electricians in Phoenix
-description: 'How to vet an electrician in Phoenix: checking the AZ ROC license, comparing quotes, spotting red flags, and what common Valley electrical jobs should cost.'
+title: 'Best Electricians in Phoenix: How to Choose'
+description: 'How to choose an electrician in Phoenix: license and insurance, experience, reviews, quotes, warranties, and the questions to ask before you hire.'
 date: 2024-04-04
 image:
-  src: '/chris-tingom-BaDrWEr794Q-unsplash.jpg'
+  src: '/og-share.jpg'
   alt: 'Image of Camelback Mountain in Phoenix, Arizona.'
 ---
 

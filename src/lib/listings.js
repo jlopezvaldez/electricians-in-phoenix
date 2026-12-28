@@ -24,7 +24,7 @@ const RANKED = sortByTier(LIVE);
 
 const BY_ID = new Map(LIVE.map((r) => [r.id, r]));
 
-const SEARCH_FIELDS = ['companyName', 'city', 'zip', 'address', 'rating'];
+const SEARCH_FIELDS = ['companyName', 'city', 'zip', 'address'];
 
 function matches(record, needle) {
     return SEARCH_FIELDS.some((f) => String(record[f] ?? '').toLowerCase().includes(needle));

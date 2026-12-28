@@ -477,7 +477,7 @@
   },
   {
     "id": "ib5hgwavc7b5ypp",
-    "companyName": "Adam Electric az",
+    "companyName": "Adam Electric AZ",
     "live": true,
     "featured": false,
     "phone": "(480) 799-2244",
@@ -490,7 +490,7 @@
     "licenseClass": "",
     "body": "We strive to save you both time and money by combining experience, high quality parts and equipment, and exceptional service. We will stick with the job until it is finished. ",
     "created": "2024-04-05 18:37:15.069Z",
-    "updated": "2026-12-26 05:59:38.314Z"
+    "updated": "2026-12-28 04:47:42.135Z"
   },
   {
     "id": "4df6ibp3c46vhiq",
@@ -1071,23 +1071,6 @@
     "updated": "2026-08-26 03:30:15.828Z"
   },
   {
-    "id": "pudn8jxnqr3ug5c",
-    "companyName": "BOSTIC ELECTRICAL SERVICE",
-    "live": true,
-    "featured": false,
-    "phone": "(714) 293-5881",
-    "href": "http://www.bosticelectric.com",
-    "address": "625 S Smith Rd Suite 26",
-    "city": "Tempe",
-    "zip": "85288",
-    "rating": "0",
-    "licenseNumber": "",
-    "licenseClass": "",
-    "body": "Bostic Electric is a full service electrical contractor, dedicated to providing superior quality service that exceed expectations.",
-    "created": "2024-04-05 18:37:15.102Z",
-    "updated": "2026-12-26 05:59:38.314Z"
-  },
-  {
     "id": "bqwve1quj3saug6",
     "companyName": "Barbagallo Electric",
     "live": true,
@@ -1392,6 +1375,23 @@
     "body": "",
     "created": "2026-09-03 09:16:19.295Z",
     "updated": "2026-12-26 05:59:38.314Z"
+  },
+  {
+    "id": "pudn8jxnqr3ug5c",
+    "companyName": "Bostic Electrical Service",
+    "live": false,
+    "featured": false,
+    "phone": "(714) 293-5881",
+    "href": "http://www.bosticelectric.com",
+    "address": "625 S Smith Rd Suite 26",
+    "city": "Tempe",
+    "zip": "85288",
+    "rating": "0",
+    "licenseNumber": "",
+    "licenseClass": "",
+    "body": "Bostic Electric is a full service electrical contractor, dedicated to providing superior quality service that exceed expectations.",
+    "created": "2024-04-05 18:37:15.102Z",
+    "updated": "2026-12-28 04:47:42.090Z"
   },
   {
     "id": "ztxwglewsh7am6a",
@@ -7566,7 +7566,7 @@
   },
   {
     "id": "unk85j8yxlsnk7u",
-    "companyName": "Walton Electric electrician",
+    "companyName": "Walton Electric",
     "live": true,
     "featured": false,
     "phone": "(480) 514-0022",
@@ -7579,7 +7579,7 @@
     "licenseClass": "",
     "body": "Walton Electric is a small commercial, Industrial electrical contractor. ",
     "created": "2024-04-05 18:37:15.012Z",
-    "updated": "2026-12-26 05:59:38.314Z"
+    "updated": "2026-12-28 04:47:42.182Z"
   },
   {
     "id": "d05s3am6wukhj22",

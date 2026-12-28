@@ -1,6 +1,7 @@
 ---
-title: What Does It Cost to Hire an Electrician in Phoenix?
+title: 'Electrician Cost in Phoenix, AZ (2026 Prices)'
 description: 'Ballpark 2026 prices for common electrical jobs in Phoenix — service calls, outlets, ceiling fans, panel upgrades, EV chargers, and rewires — plus how Valley electricians price the work.'
+summary: 'Most Phoenix electricians charge a $75 to $150 service call plus $90 to $150 an hour, or a flat rate for the whole job. Replacing an outlet or switch typically runs $120 to $250, a 240V EV charger circuit $500 to $2,200, and a 200A panel upgrade $1,800 to $4,500. Treat these as starting points and get two or three written quotes.'
 date: 2026-08-20
 image:
   src: '/micheile-henderson-SoT4-mZhyhE-unsplash.jpg'
@@ -47,3 +48,10 @@ The spread is wide for a reason. A panel swap in a garage with clear access is a
 Ask for the quote in writing, with the scope spelled out: what's being installed, what brand of panel or breaker, whether the permit is included, and whether drywall patching is your problem or theirs. If one bid is far below the others, that's usually a sign it's missing something — ask what.
 
 When you're ready, [browse the directory](/) for licensed electricians across Phoenix and the rest of the Valley, or start with your city: [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), or [Peoria](/electricians/peoria).
+
+## Sources
+
+The price ranges on this page are our own ballpark estimates, not official figures. The permit and inspection points come from the City of Phoenix:
+
+- [How to Obtain a Residential Building Permit (PDF)](https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/trt/external/dsd_trt_pdf_00823.pdf), City of Phoenix Planning & Development: lists adding or relocating electrical circuits among the projects that may require a permit.
+- [Residential Inspections](https://www.phoenix.gov/administration/departments/pdd/residential-building/residential-inspections.html), City of Phoenix Planning & Development: all permitted residential jobs require inspections.

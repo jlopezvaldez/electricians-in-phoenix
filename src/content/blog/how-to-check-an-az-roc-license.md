@@ -1,9 +1,10 @@
 ---
-title: How to Check an Electrician's AZ ROC License Before You Hire
+title: How to Check an AZ ROC License Before You Hire
 description: 'A step-by-step guide to looking up an Arizona electrical contractor on the AZ ROC register — license status, classification, bond, and complaint history — and what the R-11, C-11, and CR-11 classes mean.'
+summary: 'Search the company name or license number at roc.az.gov and confirm the status is Active. For work on a house, the classification should be R-11 (residential) or CR-11 (residential and commercial). Then check the bond and the complaint history. The whole lookup takes about two minutes.'
 date: 2026-08-27
 image:
-  src: '/chris-tingom-BaDrWEr794Q-unsplash.jpg'
+  src: '/og-share.jpg'
   alt: 'Camelback Mountain above Phoenix, Arizona.'
 ---
 
@@ -11,9 +12,9 @@ In Arizona, almost any electrical job worth hiring out needs a licensed contract
 
 ## When a license is required
 
-Arizona requires a contractor's license for construction work — electrical included — where the total price of labor and materials is **more than $1,000**, or where a building permit is required. That second part matters: a panel swap or a new circuit needs a permit in most Valley cities, so it needs a licensed contractor even if the price is low.
+Arizona requires a contractor's license for construction work — electrical included — where the total price of labor and materials is **$1,000 or more**, or where a building permit is required. That second part matters: a panel swap or a new circuit needs a permit in most Valley cities, so it needs a licensed contractor even if the price is low.
 
-Work under $1,000 that doesn't need a permit can fall under the "handyman" exemption, but the person still can't advertise as a contractor, and they're on the hook with no bond behind them.
+Work under $1,000 that doesn't need a permit can fall under the "handyman" exemption, but anyone who advertises that work has to say they're "not a licensed contractor," and there's no contractor's bond behind them.
 
 ## Look them up on the AZ ROC register
 
@@ -46,3 +47,11 @@ For work on your house, you want **R-11** or **CR-11**. Where we have a license 
 ## Then pick from the directory
 
 Every company in the [directory](/) is a real Valley electrical business. Filter down to your city — [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), [Peoria](/electricians/peoria) — run the license check above, then call two or three.
+
+## Sources
+
+- [A.R.S. § 32-1121](https://www.azleg.gov/ars/32/01121.htm), Arizona Legislature: the exemption for jobs under $1,000, and why it doesn't apply when a permit is required.
+- [A.R.S. § 32-1151](https://www.azleg.gov/ars/32/01151.htm), Arizona Legislature: contracting without a license is prohibited.
+- [A.R.S. § 32-1152](https://www.azleg.gov/ars/32/01152.htm), Arizona Legislature: contractor bonds.
+- [A.R.S. § 32-1132](https://www.azleg.gov/ars/32/01132.htm), Arizona Legislature: the Residential Contractors' Recovery Fund.
+- [How to Obtain a Residential Building Permit (PDF)](https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/trt/external/dsd_trt_pdf_00823.pdf), City of Phoenix Planning & Development: which home projects may need a permit.

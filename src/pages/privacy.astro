@@ -1,0 +1,88 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { CONTACT_EMAIL } from '@lib/plans';
+---
+
+<Layout
+  title='Privacy — Electricians in Phoenix'
+  description='What this directory collects, what it does not, and how to have something removed. No lead selling and no call routing.'
+  canonical='/privacy'
+>
+  <section class='pb-8 pt-16'>
+    <p class='label'>Last updated December 27, 2026</p>
+    <h1
+      class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      Privacy
+    </h1>
+
+    <div id='markdown' class='max-w-reading'>
+      <p>
+        You can browse this directory without an account and without giving us
+        your name, phone number, or email. This page explains the few places
+        where information is collected.
+      </p>
+
+      <h2>We don't sell leads or route calls</h2>
+      <p>
+        Phone numbers on listings are the companies' own numbers. When you tap
+        one, your phone calls that company directly. We don't sit in the middle,
+        record the call, or sell your details to contractors.
+      </p>
+
+      <h2>Analytics and link clicks</h2>
+      <p>
+        We may use Google Analytics, Plausible, or both to see how the site is
+        used: which pages are viewed, roughly where visitors come from, and what
+        kind of device they use. Google Analytics sets cookies. Plausible does
+        not.
+      </p>
+      <p>
+        When analytics is on, we also count clicks on contractor phone links,
+        contractor website links, and links to our advertising page. Each count
+        records which company or plan was clicked and which page it was on. It
+        doesn't include your phone number or anything you say on a call.
+      </p>
+
+      <h2>The add-your-company form</h2>
+      <p>
+        If you <a href='/submit'>submit a company</a>, the form is handled by
+        Netlify Forms, a service of our web host. We receive the company name,
+        phone, website, address, and your email. The company details may be
+        published in the listing. Your email is used only to reach you about
+        that listing. It isn't published or sold.
+      </p>
+
+      <h2>Email and payments</h2>
+      <p>
+        If you email us, we have your message and address so we can reply. If
+        you pay for a placement, the payment goes through the service you choose,
+        such as Zelle, Venmo, or a payment link, under that service's own privacy
+        policy. We never ask for card or bank details by email.
+      </p>
+
+      <h2>Other services that load with the site</h2>
+      <p>
+        Netlify hosts the site, fonts come from Google Fonts, and two small
+        scripts come from jsDelivr and unpkg. Like any web server, these services
+        see your IP address and browser type when a page loads. Contractor
+        websites and map links have their own privacy policies.
+      </p>
+
+      <h2>Where listing information comes from</h2>
+      <p>
+        Listings are business information from company submissions, company
+        websites, and public records such as the Arizona Registrar of Contractors
+        (AZ ROC).
+      </p>
+
+      <h2>Corrections and removal</h2>
+      <p>
+        To correct or remove a listing, or to ask us to delete something you
+        sent, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. If
+        this policy changes, we'll update the date at the top. See also the{' '}
+        <a href='/terms'>terms of use</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

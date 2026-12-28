@@ -1,6 +1,6 @@
 ---
-title: Smart Tips to Lower Your Electricity Bill in Phoenix, AZ
-description: 'Practical ways to cut a Phoenix power bill — APS and SRP rate plans, AC settings for desert summers, and the electrical upgrades that actually pay off.'
+title: How to Lower Your Electricity Bill in Phoenix
+description: 'Ten ways to use less power in a Phoenix home or business, including programmable thermostats, LED lighting, insulation, solar, and HVAC maintenance.'
 date: 2024-04-01
 image:
   src: '/micheile-henderson-SoT4-mZhyhE-unsplash.jpg'

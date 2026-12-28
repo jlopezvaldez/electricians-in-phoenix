@@ -58,7 +58,9 @@ ROC posting list ──► extract-roc ──► find-websites ──► import-
 | `companyName` | text | DBA preferred over the registered entity name |
 | `phone` | text | normalized to `(602) 555-0142`; **not in the ROC data** |
 | `href` | text | filled by `find-websites` or `places` |
-| `rating` | text | written as a string, e.g. `"4.8"` — the field is text, not number |
+| `rating` | text | written as a string, e.g. `"4.8"` — the field is text, not number. Only shown on the site when the next two are filled in |
+| `ratingSource` | text | where the rating came from, e.g. `Google` |
+| `reviewCount` | text | how many reviews are behind the rating, e.g. `"128"` |
 | `body` | text | generated: license class, ROC number, city, year active |
 | `city` / `zip` / `address` | text | |
 | `licenseNumber` / `licenseClass` | text | from the ROC list |

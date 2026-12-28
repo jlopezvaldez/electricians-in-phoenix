@@ -9,6 +9,8 @@ import {
   CONTACT_EMAIL,
   checkoutHref,
   isStripe,
+  VENMO_HANDLE,
+  ZELLE_HANDLE,
 } from '@lib/plans';
 
 // Real count of live listings for the proof line; 0 hides it.
@@ -21,6 +23,33 @@ const yearOfFeatured = featuredPlan.price * 12;
 
 const planHref = (id: string, fallback?: string) =>
   id === 'basic' ? fallback ?? '/submit' : checkoutHref(id);
+
+// Only what's configured is printed; the rest falls back to email.
+const payOptions = [
+  { name: 'Zelle', detail: ZELLE_HANDLE },
+  { name: 'Venmo', detail: VENMO_HANDLE },
+];
+const payLinks = [featuredPlan, sponsorPlan].filter((p) => isStripe(p.id));
+const allConfigured = payOptions.every((o) => o.detail) && payLinks.length === 2;
+
+const included = [
+  {
+    title: 'A higher spot in the list',
+    text: 'Featured listings sort above every free listing on the Phoenix directory, on your city page, and in search results here.',
+  },
+  {
+    title: 'A visible label',
+    text: 'A “Featured” badge on your row and on your profile. It tells homeowners the placement is paid.',
+  },
+  {
+    title: 'A profile without competitors',
+    text: 'Free profiles show other electricians in the same city. Paid profiles leave that list out.',
+  },
+  {
+    title: 'Your own phone number',
+    text: 'Homeowners call you directly from the listing, and your AZ ROC license number is shown with it.',
+  },
+];
 
 // Phoenix job prices, from /blog/cost-to-hire-an-electrician-in-phoenix.
 const jobs = [
@@ -41,11 +70,15 @@ const faqs = [
   },
   {
     q: 'Does paying change my rating?',
-    a: 'No. Ratings come from public review data and are never edited for anyone. Paid listings are labeled “Featured” every time they appear, so homeowners always know which placement is paid.',
+    a: 'No. We only show a rating when we can print its source and review count beside it, and we never edit one for anyone. Paid listings are labeled “Featured” every time they appear, so homeowners always know which placement is paid.',
   },
   {
     q: 'Do you sell or route my calls?',
     a: 'Never. The phone number on your listing is your number. Calls go straight to you; there is no tracking line, no per-lead fee, and nothing gets resold to other contractors.',
+  },
+  {
+    q: 'How do I pay?',
+    a: `Zelle, Venmo, or a payment link, one month at a time. Email ${CONTACT_EMAIL} and we'll confirm the spot and send the details.`,
   },
   {
     q: 'Is there a contract? Can I cancel?',
@@ -140,7 +173,7 @@ const serviceLd = {
     </p>
 
     <div class='mt-9 flex flex-wrap items-center gap-3'>
-      <a href={checkoutHref('featured')} class='btn-flame py-3 text-base'>
+      <a href={checkoutHref('featured')} data-track='advertise_plan_click' data-plan='featured' class='btn-flame py-3 text-base'>
         Get Featured — ${featuredPlan.price}/mo
       </a>
       <a href='#plans' class='btn-ghost py-3'>Compare plans</a>
@@ -196,6 +229,8 @@ const serviceLd = {
 
             <a
               href={planHref(plan.id)}
+              data-track={plan.id === 'basic' ? undefined : 'advertise_plan_click'}
+              data-plan={plan.id === 'basic' ? undefined : plan.id}
               class:list={['mt-7 w-full py-3', plan.recommended ? 'btn-flame' : 'btn-ghost']}
             >
               {plan.cta}
@@ -203,8 +238,8 @@ const serviceLd = {
             {plan.id !== 'basic' && (
               <p class='mt-3 text-center font-mono text-[0.6875rem] text-ink-faint'>
                 {isStripe(plan.id)
-                  ? 'Secure checkout by Stripe · cancel any time'
-                  : 'Opens a pre-filled email · replies usually same day'}
+                  ? 'Stripe payment link · cancel any time'
+                  : 'Opens a pre-filled email · pay by Zelle, Venmo, or link'}
               </p>
             )}
           </div>
@@ -225,6 +260,73 @@ const serviceLd = {
       {' '}(${sponsorPlan.price}/mo each). One sponsor per city — if yours is
       taken, we'll tell you and put you on the list for when it opens.
     </p>
+  </section>
+
+  <section class='pb-16'>
+    <Section label='What you get' />
+    <dl class='mt-8 grid gap-8 sm:grid-cols-2'>
+      {
+        included.map((item) => (
+          <div>
+            <dt class='font-display text-lg font-bold tracking-tight'>{item.title}</dt>
+            <dd class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class='mt-8 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+      City Sponsor adds the large card at the top of one city page. What you
+      don't get is a promised number of views, calls, or jobs. We can't guarantee
+      those, so we won't quote them.
+    </p>
+  </section>
+
+  <section id='pay' class='scroll-mt-24 pb-16'>
+    <Section label='How to pay' />
+    <div class='mt-6 max-w-reading space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+      <p>
+        Pay monthly by Zelle, Venmo, or payment link. Email us first so we can
+        check your license and confirm the spot is open, and put your company
+        name in the payment note.
+      </p>
+      <ul class='divide-y divide-rule border-y border-rule empty:hidden'>
+        {
+          payOptions.filter((o) => o.detail).map((o) => (
+            <li class='flex gap-6 py-3'>
+              <span class='w-28 shrink-0 text-ink'>{o.name}</span>
+              <span class='break-all font-mono text-ink'>{o.detail}</span>
+            </li>
+          ))
+        }
+        {
+          payLinks.map((p) => (
+            <li class='flex gap-6 py-3'>
+              <span class='w-28 shrink-0 text-ink'>Payment link</span>
+              <a
+                href={checkoutHref(p.id)}
+                data-track='advertise_plan_click'
+                data-plan={p.id}
+                class='text-navy underline underline-offset-4'
+              >
+                {`${p.name}, $${p.price}/mo`}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        !allConfigured && (
+          <p>
+            Email{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`} class='text-navy underline underline-offset-4'>{CONTACT_EMAIL}</a>{' '}
+            for Zelle, Venmo, or payment link details.
+          </p>
+        )
+      }
+      <p>
+        {`For the Phoenix Homepage Sponsor spot ($${PHOENIX_SPONSOR_PRICE}/mo), email us and we'll send the payment details.`}
+      </p>
+    </div>
   </section>
 
   <section class='pb-16'>
@@ -273,9 +375,8 @@ const serviceLd = {
         <p class='font-mono text-sm text-flame'>01</p>
         <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>Pick a plan</h3>
         <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
-          {isStripe('featured')
-            ? 'Pay by card through Stripe. Tell us your company name at checkout.'
-            : 'Send the pre-filled email with your company name, phone, and AZ ROC number.'}
+          Email us your company name, phone, and AZ ROC number, and which plan
+          you want.
         </p>
       </div>
       <div>
@@ -283,7 +384,8 @@ const serviceLd = {
         <h3 class='mt-3 font-display text-lg font-bold tracking-tight'>We verify you</h3>
         <p class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>
           We check your license on the AZ ROC register and get your listing
-          details right. Already listed free? We upgrade that listing.
+          details right. Then you pay by Zelle, Venmo, or payment link. Already
+          listed free? We upgrade that listing.
         </p>
       </div>
       <div>
@@ -322,8 +424,8 @@ const serviceLd = {
         <a href={`mailto:${CONTACT_EMAIL}`} class='text-navy underline underline-offset-4'>{CONTACT_EMAIL}</a>.
       </p>
       <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
-        <a href={checkoutHref('featured')} class='btn-flame'>Get Featured</a>
-        <a href={checkoutHref('sponsor')} class='btn-ghost'>Ask about City Sponsor</a>
+        <a href={checkoutHref('featured')} data-track='advertise_plan_click' data-plan='featured' class='btn-flame'>Get Featured</a>
+        <a href={checkoutHref('sponsor')} data-track='advertise_plan_click' data-plan='sponsor' class='btn-ghost'>Ask about City Sponsor</a>
         <a href='/submit' class='btn-ghost'>Just list me free</a>
       </div>
     </div>

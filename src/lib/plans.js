@@ -22,6 +22,10 @@ const STRIPE = {
   sponsor: env.PUBLIC_STRIPE_SPONSOR_URL || '',
 };
 
+// Optional, same place. Printed on /advertise exactly as set.
+export const ZELLE_HANDLE = env.PUBLIC_ZELLE_HANDLE || '';
+export const VENMO_HANDLE = env.PUBLIC_VENMO_HANDLE || '';
+
 export const PLANS = [
   {
     id: 'basic',

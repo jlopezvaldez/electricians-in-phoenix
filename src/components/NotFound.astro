@@ -1,0 +1,42 @@
+---
+/**
+ * The whole 404 page, header and footer included. Used by 404.astro and by
+ * routes whose URL is well-formed but matches nothing. A component can't set
+ * the status, so the page has to do it: Astro.response.status = 404.
+ */
+import Layout from '@layouts/Layout.astro';
+import { CITIES } from '@lib/cities';
+---
+
+<Layout
+  title='Page Not Found — Electricians in Phoenix'
+  description='That page is not here. Go back to the Phoenix electrician directory or pick a city.'
+  noindex
+>
+  <section class='pb-8 pt-16'>
+    <p class='label'>404</p>
+    <h1
+      class='mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    >
+      We can't find that page.
+    </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      The link may be old, or the listing may have been taken down. The full
+      directory is still here, or you can go straight to your city.
+    </p>
+    <a href='/' class='btn-flame mt-8'>Browse all electricians</a>
+
+    <h2 class='label mt-14'>Electricians by city</h2>
+    <ul class='mt-5 flex flex-wrap gap-3'>
+      {
+        CITIES.map((c) => (
+          <li>
+            <a href={`/electricians/${c.slug}`} class='btn-ghost'>
+              {c.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Layout>

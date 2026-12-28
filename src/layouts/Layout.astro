@@ -16,6 +16,7 @@ interface Props {
   image?: string;
 }
 
+import Analytics from '@components/Analytics.astro';
 import Footer from '@components/Footer.astro';
 import TopBar from '@components/TopBar.astro';
 import '@src/site.css';
@@ -29,9 +30,11 @@ const {
   next,
   noindex = false,
   ogType = 'website',
-  // There is no /og.png in public/, so default to a real photo that ships.
-  image = '/chris-tingom-BaDrWEr794Q-unsplash.jpg',
+  // 1200×630 compressed copy of chris-tingom-BaDrWEr794Q-unsplash.jpg.
+  image = '/og-share.jpg',
 } = Astro.props;
+
+const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
 const siteOrigin = Astro.site ?? new URL(Astro.url.origin);
 // SSR routes answer on both `/about` and `/about/`; without an explicit
@@ -89,6 +92,7 @@ const siteJsonLd = {
     <meta name='viewport' content='width=device-width, initial-scale=1' />
     <meta name='description' content={description} />
     {noindex && <meta name='robots' content='noindex, follow' />}
+    {gscToken && <meta name='google-site-verification' content={gscToken} />}
     <link rel='canonical' href={canonical.href} />
     {prevHref && <link rel='prev' href={prevHref} />}
     {nextHref && <link rel='next' href={nextHref} />}
@@ -129,6 +133,7 @@ const siteJsonLd = {
     <script is:inline defer src='https://unpkg.com/htmx.org@1.9.9'></script>
     <meta name='generator' content={Astro.generator} />
     <title>{title}</title>
+    <Analytics />
   </head>
   <body class='min-h-screen bg-canvas font-sans text-ink antialiased'>
     <a

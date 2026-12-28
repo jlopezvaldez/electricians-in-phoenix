@@ -3,9 +3,10 @@ import SearchBar from '@components/SearchBar.astro';
 
 interface Props {
   q?: string;
+  page?: number;
 }
 
-const { q = '' } = Astro.props;
+const { q = '', page = 1 } = Astro.props;
 
 const trust = [
   'AZ ROC license shown where on file',
@@ -29,15 +30,26 @@ const trust = [
   <p class='label'>Phoenix · Maricopa County · Checked by hand</p>
 
   <h1
-    class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.75rem]'
+    class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
   >
-    Every licensed electrician in Phoenix,<br class='hidden sm:block' />
-    <span class='text-navy'>in one honest list.</span>
+    {
+      page > 1 ? (
+        `Electricians in Phoenix, AZ - Page ${page}`
+      ) : (
+        <>
+          Electricians in Phoenix, AZ:{' '}
+          <span class='text-navy'>
+            local companies, direct phone numbers, and AZ ROC licenses where on
+            file.
+          </span>
+        </>
+      )
+    }
   </h1>
 
   <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
-    A free directory of electricians in Phoenix and across Maricopa County —
-    ratings, phone numbers, and service areas for every local company. No
+    A free directory of electricians in Phoenix and across Maricopa County.
+    Search by city, ZIP, or company name and call the company yourself. No
     lead-gen middleman, no fake urgency, just the list.
   </p>
 

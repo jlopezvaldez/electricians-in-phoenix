@@ -2,7 +2,7 @@
 import Layout from './Layout.astro';
 import { CITIES } from '@lib/cities';
 
-const { title, description, date, image } = Astro.props;
+const { title, description, summary, date, image } = Astro.props;
 
 const formattedDate = (date: string) =>
   new Date(date).toLocaleDateString('en-us', {
@@ -48,7 +48,7 @@ const jsonLd = {
 ---
 
 <Layout
-  title={`${title} — Electricians in Phoenix`}
+  title={title}
   description={description}
   canonical={canonical}
   ogType='article'
@@ -79,6 +79,13 @@ const jsonLd = {
       >
         {title}
       </h1>
+      {
+        summary && (
+          <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+            {summary}
+          </p>
+        )
+      }
     </header>
 
     <img

@@ -174,7 +174,11 @@ if (has('--refresh')) {
             // Listings store everything as text, so rating is a string here.
             if (fresh.phone) patch.phone = fresh.phone;
             if (fresh.website) patch.href = fresh.website;
-            if (fresh.rating) patch.rating = Number(fresh.rating).toFixed(1);
+            if (fresh.rating && fresh.reviews) {
+                patch.rating = Number(fresh.rating).toFixed(1);
+                patch.ratingSource = 'Google';
+                patch.reviewCount = String(fresh.reviews);
+            }
 
             // Saved one at a time, so an interrupted run keeps its progress.
             updateListing(record.id, patch);
