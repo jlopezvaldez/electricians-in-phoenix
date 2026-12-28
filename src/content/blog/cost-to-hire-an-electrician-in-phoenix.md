@@ -54,7 +54,7 @@ For the bigger jobs, see our guides to [200A panel upgrades](/blog/200-amp-panel
 
 Ask for the quote in writing, with the scope spelled out: what's being installed, what brand of panel or breaker, whether the permit is included, and whether drywall patching is your problem or theirs. If one bid is far below the others, that's usually a sign it's missing something — ask what.
 
-When you're ready, [browse the directory](/) for licensed electricians across Phoenix and the rest of the Valley, or start with your city: [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), or [Peoria](/electricians/peoria).
+When you're ready, [browse the directory](/) for licensed electricians across Phoenix and the rest of the Valley, or start with your city: [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), or [Peoria](/electricians/peoria). For work on a house, see the [residential electricians](/residential-electrician-phoenix) with an R-11 or CR-11 license on file.
 
 ## Sources
 

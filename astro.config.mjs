@@ -20,6 +20,7 @@ const SSR_PAGES = [
   'contact',
   'submit',
   'emergency-electrician-phoenix',
+  'residential-electrician-phoenix',
   'privacy',
   'terms',
   ...CITIES.map((c) => `electricians/${c.slug}`),

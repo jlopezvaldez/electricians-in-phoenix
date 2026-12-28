@@ -55,6 +55,18 @@ Then look at the house itself. ENERGY STAR puts the savings from sealing air lea
 
 If the A/C is tripping its breaker, that's a fault to fix, not an efficiency problem. See [why A/C breakers trip in summer](/blog/ac-breaker-keeps-tripping-phoenix-summer/).
 
+## Practical energy-saving steps for Phoenix homes
+
+If you searched for "energy saving" and want the short version, start with what you already have:
+
+1. Find your APS or SRP plan on the bill and note its peak hours.
+2. Run the pool pump, dryer, dishwasher, and EV charger outside those hours.
+3. Pre-cool the house before the peak, then let the temperature drift up.
+4. Check the A/C filter once a month, and have an HVAC technician clean the coils in spring.
+5. Look for leaky attic ducts and air leaks, and shade the west-facing windows.
+
+How much any of this changes your bill depends on your plan, your house, and how you use power, so we don't quote a figure.
+
 ## Rebates and tax credits
 
 SRP lists home rebates for efficient air conditioners, duct repair, insulation, and smart thermostats. Amounts and rules change, so read the [SRP rebate page](https://www.srpnet.com/energy-savings-rebates/home/rebates) before you buy anything. APS customers should check aps.com for what's open now.

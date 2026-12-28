@@ -55,6 +55,21 @@ export async function getElectricians({ q = '', city = '', limit = 24, page = 1 
     };
 }
 
+// R-11 is the residential class; CR-11 covers residential and commercial.
+const RESIDENTIAL_CLASSES = new Set(['R-11', 'CR-11']);
+
+/**
+ * Published listings whose license class on file covers homes. Listings with no
+ * class on file are left out, not guessed at.
+ *
+ * @returns {Promise<Record<string, any>[]>}
+ */
+export async function getResidentialElectricians() {
+    return RANKED.filter((r) =>
+        RESIDENTIAL_CLASSES.has(String(r.licenseClass ?? '').trim().toUpperCase())
+    );
+}
+
 /** Listings on the Featured plan (or with the older `featured` flag), A–Z. */
 export async function getFeatured({ limit = 1 } = {}) {
     return LIVE.filter((r) => tierOf(r) === 'featured').slice(0, limit);

@@ -7,6 +7,7 @@ Last updated: 2026-12-27
 ## Directory
 - [All Phoenix electricians](https://electriciansinphoenix.com/): searchable by city, ZIP, or company name
 - [Emergency electrician in Phoenix](https://electriciansinphoenix.com/emergency-electrician-phoenix): how to tell an electrical emergency from a nuisance, and who to call
+- [Residential electricians in Phoenix](https://electriciansinphoenix.com/residential-electrician-phoenix): only companies with an R-11 or CR-11 license on file, plus license lookup steps and typical home electrical prices
 - City pages: [Scottsdale](https://electriciansinphoenix.com/electricians/scottsdale), [Mesa](https://electriciansinphoenix.com/electricians/mesa), [Tempe](https://electriciansinphoenix.com/electricians/tempe), [Chandler](https://electriciansinphoenix.com/electricians/chandler), [Gilbert](https://electriciansinphoenix.com/electricians/gilbert), [Glendale](https://electriciansinphoenix.com/electricians/glendale), [Peoria](https://electriciansinphoenix.com/electricians/peoria)
 - [Every listing (XML)](https://electriciansinphoenix.com/sitemap-listings.xml)
 

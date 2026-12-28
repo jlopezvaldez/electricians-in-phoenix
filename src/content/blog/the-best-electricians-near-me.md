@@ -66,9 +66,13 @@ Two limits to know about. Some listings don't show a license number, which means
 
 Free listings appear in A–Z order. Companies marked "Featured" paid to be listed higher, and the label shows every time. Placement is not a recommendation. There's more on the [about page](/about).
 
-## Start calling
+## Find electricians near me by city or ZIP
 
-[Browse the directory](/) or go to your city: [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), or [Peoria](/electricians/peoria).
+This site doesn't use your location, so tell it where you are. Type your city or ZIP code into the search box on the [directory homepage](/). It matches the address each company has on file. If your ZIP comes up short, search the city instead, because many Valley electricians work well outside their own ZIP.
+
+Or go straight to a city page: [Scottsdale](/electricians/scottsdale), [Mesa](/electricians/mesa), [Tempe](/electricians/tempe), [Chandler](/electricians/chandler), [Gilbert](/electricians/gilbert), [Glendale](/electricians/glendale), or [Peoria](/electricians/peoria).
+
+For work on a house, our list of [residential electricians in Phoenix](/residential-electrician-phoenix) shows only companies with an R-11 or CR-11 license on file.
 
 ## Sources
 

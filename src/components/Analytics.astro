@@ -1,8 +1,8 @@
 ---
-// Both optional, set in Netlify → Site settings → Environment and picked up at
-// the next build. With neither set, no third-party script is loaded and the
-// click listener below finds nothing to report to.
-const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '';
+// Both can be set in Netlify → Site settings → Environment and are picked up at
+// the next build. A GA4 Measurement ID is public (it ships in the page), so the
+// live property is the fallback when the variable is missing.
+const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || 'G-B62S5672JQ';
 const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
 ---
 

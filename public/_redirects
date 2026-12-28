@@ -1,0 +1,5 @@
+# Netlify runs the SSR function before these rules, so the route in
+# src/pages/blog/is-it-safe-to-run-tv-power-cords-through-walls.ts is what
+# answers in production. Keep the two in step.
+/blog/is-it-safe-to-run-tv-power-cords-through-walls   /blog/  301
+/blog/is-it-safe-to-run-tv-power-cords-through-walls/  /blog/  301

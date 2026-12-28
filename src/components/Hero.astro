@@ -1,5 +1,6 @@
 ---
 import SearchBar from '@components/SearchBar.astro';
+import { FEATURED_PRICE } from '@lib/plans';
 
 interface Props {
   q?: string;
@@ -13,9 +14,18 @@ const trust = [
   'Calls ring the company directly',
   "We don't sell your call",
 ];
+
+const needs = [
+  { text: 'Residential electricians in Phoenix', href: '/residential-electrician-phoenix' },
+  { text: 'How to choose an electrician in Phoenix', href: '/blog/the-best-electricians-near-me/' },
+  { text: 'Check an AZ ROC license', href: '/blog/how-to-check-an-az-roc-license/' },
+  { text: 'Electrical contractor costs', href: '/blog/cost-to-hire-an-electrician-in-phoenix/' },
+  { text: 'Emergency electrician', href: '/emergency-electrician-phoenix' },
+  { text: 'Lower your electricity bill', href: '/blog/how-to-lower-electricity-bill-in-phoenix/' },
+];
 ---
 
-<section class='relative isolate pb-12 pt-14 sm:pb-16 sm:pt-20'>
+<section class='relative isolate pb-10 pt-6 sm:pb-16 sm:pt-16'>
   {/* Phoenix sun: a warm bloom behind the headline, barely there. */}
   <div
     class='pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center'
@@ -30,7 +40,7 @@ const trust = [
   <p class='label'>Phoenix · Maricopa County · Checked by hand</p>
 
   <h1
-    class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'
+    class='mt-3 max-w-3xl font-display text-3xl font-extrabold leading-[1.05] tracking-tight sm:mt-5 sm:text-5xl'
   >
     {
       page > 1 ? (
@@ -47,13 +57,15 @@ const trust = [
     }
   </h1>
 
-  <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
-    A free directory of electricians in Phoenix and across Maricopa County.
-    Search by city, ZIP, or company name and call the company yourself. No
-    lead-gen middleman, no fake urgency, just the list.
+  <p class='mt-4 max-w-reading text-base leading-relaxed text-ink-soft sm:mt-6 sm:text-lg'>
+    A free directory of electricians in Phoenix and across Maricopa County. The
+    list includes residential electricians and electrical contractors across
+    Phoenix and the East and West Valley. Search by city, ZIP, or company name
+    and call the company yourself. No lead-gen middleman, no fake urgency, just
+    the list.
   </p>
 
-  <div class='mt-9 max-w-2xl'>
+  <div class='mt-5 max-w-2xl sm:mt-9'>
     <SearchBar value={q} />
   </div>
 
@@ -86,4 +98,46 @@ const trust = [
       </a>
     </li>
   </ul>
+
+  {
+    page === 1 && !q && (
+      <>
+        <nav class='mt-8' aria-labelledby='browse-by-need'>
+          <h2 id='browse-by-need' class='label'>
+            Browse by need
+          </h2>
+          <ul class='mt-3 flex flex-wrap gap-2'>
+            {needs.map((need) => (
+              <li>
+                <a
+                  href={need.href}
+                  class='inline-block rounded-full border border-rule bg-surface px-3.5 py-2 text-sm text-navy transition-colors hover:border-navy'
+                >
+                  {need.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <aside
+          class='mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-dashed border-flame/50 bg-flame-soft px-4 py-2.5 text-sm'
+          aria-label='Advertising for contractors'
+        >
+          <span class='font-mono text-[0.625rem] font-semibold uppercase tracking-label text-flame-deep'>
+            For contractors
+          </span>
+          <span class='text-ink-soft'>
+            Own an electrical company?{' '}
+            <a
+              href='/advertise'
+              class='font-semibold text-flame-deep underline decoration-flame/40 underline-offset-4 hover:decoration-flame'
+            >
+              Get Featured from ${FEATURED_PRICE}/mo
+            </a>
+          </span>
+        </aside>
+      </>
+    )
+  }
 </section>

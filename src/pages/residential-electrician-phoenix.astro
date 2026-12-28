@@ -1,0 +1,249 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
+import ListingRow from '@components/ListingRow.astro';
+import { getResidentialElectricians } from '@lib/pocketbase';
+import { itemListJsonLd } from '@lib/directory';
+import { CITIES } from '@lib/cities';
+import { FEATURED_PRICE } from '@lib/plans';
+
+const PATH = '/residential-electrician-phoenix';
+const title = 'Residential Electricians in Phoenix, AZ';
+const heading = 'Residential electricians in Phoenix, AZ';
+const description =
+  'Residential electricians in Phoenix, AZ with R-11 or CR-11 licenses on file. Direct phone numbers, license lookup steps, and typical home electrical prices.';
+
+const items = await getResidentialElectricians();
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+const url = new URL(PATH, origin).href;
+
+// Same figures as /blog/cost-to-hire-an-electrician-in-phoenix/.
+const prices = [
+  { job: 'Replace a switch, outlet, or dimmer', range: '$120 – $250' },
+  { job: 'Add a new outlet or dedicated circuit', range: '$250 – $900' },
+  { job: 'Install or replace a ceiling fan', range: '$150 – $450' },
+  { job: 'Whole-home surge protector', range: '$250 – $600' },
+  { job: 'Install a 240V EV charger circuit', range: '$500 – $2,200' },
+  { job: 'Replace / upgrade the main panel to 200A', range: '$1,800 – $4,500' },
+  { job: 'Whole-home rewire', range: '$8,000 – $25,000+' },
+];
+
+const jobs = [
+  {
+    title: '200A panel upgrades',
+    text: 'Panel swap or full service upgrade, the permit, and APS or SRP coordination.',
+    href: '/blog/200-amp-panel-upgrade-cost-phoenix/',
+  },
+  {
+    title: 'Federal Pacific and Zinsco panels',
+    text: 'How to identify one safely, and what replacement involves.',
+    href: '/blog/federal-pacific-zinsco-panel-replacement-phoenix/',
+  },
+  {
+    title: 'EV charger installation',
+    text: 'Level 2 circuits, plug or hardwired, and whether your panel has room.',
+    href: '/blog/ev-charger-installation-phoenix/',
+  },
+  {
+    title: 'AC breaker tripping in summer',
+    text: 'Safe checks, and whether to call an electrician or an HVAC tech.',
+    href: '/blog/ac-breaker-keeps-tripping-phoenix-summer/',
+  },
+];
+
+// Visible below and mirrored into FAQPage JSON-LD, so the two can't drift.
+const faqs = [
+  {
+    q: 'What license does a residential electrician need in Arizona?',
+    a: 'R-11 is the AZ ROC residential electrical class. CR-11 covers both residential and commercial work, so either one fits a house. A C-11 license is commercial only.',
+  },
+  {
+    q: 'Does a small electrical job need a licensed contractor?',
+    a: 'Arizona requires a contractor’s license when labor and materials total $1,000 or more, or when the job needs a building permit. A new circuit or panel swap usually needs a permit, so it needs a licensed contractor even if the price is low.',
+  },
+  {
+    q: 'How much does a residential electrician charge in Phoenix?',
+    a: 'Typically a $75–$150 service call plus $90–$150 an hour, or a flat rate for the whole job. Get two or three written quotes, because access and the age of the home change the price.',
+  },
+  {
+    q: 'Why isn’t every company in the directory on this page?',
+    a: 'This page lists only companies with an R-11 or CR-11 license class on file with us. A company that isn’t here may still be licensed for homes, so ask for its ROC number and look it up.',
+  },
+];
+
+const graphs = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#page`,
+    name: heading,
+    description,
+    url,
+    isPartOf: { '@id': `${origin}#website` },
+    about: { '@type': 'Service', serviceType: 'Residential electrical work' },
+    mainEntity: { '@id': `${url}#list` },
+  },
+  {
+    ...itemListJsonLd(items, { origin, name: heading, limit: items.length }),
+    '@id': `${url}#list`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Electricians in Phoenix', item: origin },
+      { '@type': 'ListItem', position: 2, name: heading, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const linkClass =
+  'text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy';
+---
+
+<Layout title={title} description={description} canonical={PATH} image='/og-share.jpg'>
+  {graphs.map((graph) => (
+    <script type='application/ld+json' is:inline set:html={JSON.stringify(graph)} />
+  ))}
+
+  <nav class='pt-8' aria-label='Breadcrumb'>
+    <a
+      href='/'
+      class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'
+    >
+      <span aria-hidden='true'>←</span> All Phoenix electricians
+    </a>
+  </nav>
+
+  <section class='pb-10 pt-6'>
+    <p class='label'>Phoenix metro · R-11 and CR-11</p>
+    <h1 class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'>
+      {heading}
+    </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      A residential electrician installs, repairs, and upgrades the wiring in
+      homes: outlets, circuits, panels, ceiling fans, and EV chargers. In Arizona
+      the residential electrical license class is R-11, and CR-11 covers both
+      homes and commercial buildings. Every company below has one of those two
+      classes on file with us, and its phone number rings the company directly.
+    </p>
+  </section>
+
+  <section class='pb-8'>
+    <Section
+      label='Residential electricians · A–Z'
+      meta={`${items.length} ${items.length === 1 ? 'company' : 'companies'}`}
+    />
+    <ol class='mt-2'>
+      {items.map((company, i) => (
+        <ListingRow company={company} index={i + 1} />
+      ))}
+    </ol>
+  </section>
+
+  <section class='mt-12'>
+    <Section label='How to check a residential license' />
+    <ol class='mt-6 max-w-reading list-decimal space-y-2 pl-5 text-[0.9375rem] leading-relaxed text-ink-soft'>
+      <li>
+        Search the company name or license number at{' '}
+        <a href='https://roc.az.gov/' rel='nofollow noopener' target='_blank' class={linkClass}>roc.az.gov</a>.
+      </li>
+      <li>Confirm the status is Active. It can change after we record it.</li>
+      <li>Confirm the class is R-11 or CR-11.</li>
+      <li>Check that the name matches your quote, then read the bond and complaint history.</li>
+    </ol>
+    <p class='mt-4 text-[0.9375rem]'>
+      <a href='/blog/how-to-check-an-az-roc-license/' class={linkClass}>Full AZ ROC license guide →</a>
+    </p>
+  </section>
+
+  <section class='mt-14'>
+    <Section label='What home electrical work costs' />
+    <p class='mt-6 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+      Most Phoenix electricians charge a $75–$150 service call plus $90–$150 an
+      hour, or a flat rate for the job. These are our own 2026 ballpark ranges,
+      not quotes.
+    </p>
+    <table class='mt-6 w-full max-w-reading text-sm'>
+      <caption class='sr-only'>Typical Phoenix prices for home electrical jobs, 2026</caption>
+      <tbody class='divide-y divide-rule border-y border-rule'>
+        {prices.map((p) => (
+          <tr>
+            <th scope='row' class='py-3 pr-4 text-left font-normal text-ink-soft'>{p.job}</th>
+            <td class='whitespace-nowrap py-3 text-right font-mono tabular-nums text-ink'>{p.range}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class='mt-4 text-[0.9375rem]'>
+      <a href='/blog/cost-to-hire-an-electrician-in-phoenix/' class={linkClass}>What moves the price up or down →</a>
+    </p>
+  </section>
+
+  <section class='mt-14'>
+    <Section label='Common home electrical jobs' />
+    <ul class='mt-6 grid gap-3 sm:grid-cols-2'>
+      {jobs.map((job) => (
+        <li>
+          <a
+            href={job.href}
+            class='block h-full rounded-xl border border-rule px-4 py-3 transition-colors hover:border-flame hover:bg-surface'
+          >
+            <span class='font-display font-bold tracking-tight'>{job.title}</span>
+            <span class='mt-1 block text-sm leading-relaxed text-ink-soft'>{job.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class='mt-14'>
+    <Section label='Common questions' />
+    <dl class='mt-6 divide-y divide-rule border-y border-rule'>
+      {faqs.map((faq) => (
+        <div class='py-6'>
+          <dt class='font-display text-lg font-bold tracking-tight'>{faq.q}</dt>
+          <dd class='mt-2 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>{faq.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <aside
+    class='mt-14 rounded-2xl border border-dashed border-flame/50 bg-flame-soft px-6 py-8 text-center'
+    aria-label='Advertising for contractors'
+  >
+    <p class='font-mono text-[0.6875rem] uppercase tracking-label text-flame-deep'>
+      For contractors · Advertising
+    </p>
+    <p class='mt-3 font-display text-xl font-bold tracking-tight'>
+      Residential electrical company?
+    </p>
+    <p class='mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft'>
+      Featured listings are paid, labeled, and sorted above free ones.
+    </p>
+    <a href='/advertise' class='btn-flame mt-5'>Get Featured from ${FEATURED_PRICE}/mo</a>
+  </aside>
+
+  <section class='mt-14 pb-8'>
+    <Section label='Electricians by city' />
+    <ul class='mt-5 flex flex-wrap gap-3'>
+      <li><a href='/' class='btn-ghost'>All of Phoenix</a></li>
+      {CITIES.map((c) => (
+        <li>
+          <a href={`/electricians/${c.slug}`} class='btn-ghost'>Electricians in {c.name}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

@@ -6,7 +6,7 @@ import { FORM_ENDPOINT, FORM_NAME } from '@lib/submissions';
 ---
 
 <Layout
-  title='Add Your Company — Electricians in Phoenix'
+  title='Add Your Electrical Company to the Phoenix Directory — Free'
   description='List your electrical company in the Phoenix directory for free. Takes about a minute. No contract, no lead resale.'
 >
   <section class='pb-12 pt-16'>
@@ -187,10 +187,16 @@ import { FORM_ENDPOINT, FORM_NAME } from '@lib/submissions';
       We check every submission by hand before it goes live — usually within a
       day. We'll email you at the address you gave us once it's published.
     </p>
-    <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
-      <a href='/' class='btn-ghost'>Back to the directory</a>
-      <a href='/advertise' class='btn-flame'>Get Featured — ${FEATURED_PRICE}/mo</a>
+    <div class='mx-auto mt-8 max-w-md rounded-xl border border-rule bg-surface px-5 py-6'>
+      <p class='label'>Optional paid placement</p>
+      <p class='mt-3 text-[0.9375rem] leading-relaxed text-ink-soft'>
+        Featured adds a badge and sorts you above every free listing on your
+        city page, from ${FEATURED_PRICE}/mo. Your free listing goes ahead
+        either way.
+      </p>
+      <a href='/advertise' class='btn-flame mt-5'>See Featured, from ${FEATURED_PRICE}/mo</a>
     </div>
+    <a href='/' class='btn-ghost mt-6'>Back to the directory</a>
   </div>
 
   <section class='pb-8'>

@@ -146,7 +146,12 @@ const facts1 = [
   company.licenseNumber && `AZ ROC #${company.licenseNumber}`,
   company.phone && `Call ${company.phone}`,
 ].filter(Boolean).join(' · ');
-const description = company.body
+// `seoTitle` / `seoDescription` are optional per-listing overrides in
+// listings.json. Every other profile uses the generated text.
+const title = company.seoTitle || `${company.companyName} — Electrician in ${cityName}, AZ`;
+const description = company.seoDescription
+  ? company.seoDescription
+  : company.body
   ? clip(`${company.companyName}, electrician in ${cityName}, AZ. ${String(company.body)}`, 158)
   : clip(
       `${company.companyName} is an electrician in ${cityName}, AZ.${facts1 ? ` ${facts1}.` : ''} Address, website, and license details.`,
@@ -155,7 +160,7 @@ const description = company.body
 ---
 
 <Layout
-  title={`${company.companyName} — Electrician in ${cityName}, AZ`}
+  title={title}
   description={description}
   canonical={`/electrician/${canonicalSlug}`}
 >
@@ -276,6 +281,17 @@ const description = company.body
           )
         }
       </div>
+
+      <p class='mt-6 text-sm text-ink-soft'>
+        Own this business or spotted something wrong?{' '}
+        <a
+          href={`mailto:holidaysmith524@gmail.com?subject=${encodeURIComponent(
+            `Listing update: ${company.companyName}`
+          )}`}
+          class='text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'
+          >Claim or correct this listing</a
+        >.
+      </p>
     </header>
 
     <div class='grid gap-12 py-12 lg:grid-cols-[1fr_18rem]'>
@@ -321,17 +337,6 @@ const description = company.body
             }
           </dl>
         </section>
-
-        <p class='mt-8 text-sm text-ink-faint'>
-          Own this business or spotted something wrong?{' '}
-          <a
-            href={`mailto:holidaysmith524@gmail.com?subject=${encodeURIComponent(
-              `Listing update: ${company.companyName}`
-            )}`}
-            class='text-flame underline decoration-flame/30 underline-offset-4 hover:decoration-flame'
-            >Claim or correct this listing</a
-          >.
-        </p>
 
         {
           nearby.length > 0 && (

@@ -5,6 +5,7 @@
  */
 export {
     getElectricians,
+    getResidentialElectricians,
     getFeatured,
     getSponsor,
     getAllLiveListings,
