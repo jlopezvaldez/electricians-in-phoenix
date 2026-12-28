@@ -16,6 +16,8 @@ const blog = defineCollection({
         }),
         /** Slugs shown in the "Related guides" block. */
         related: z.array(reference('blog')).optional(),
+        /** Shown under the article and mirrored into FAQPage JSON-LD. Plain text. */
+        faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
     })
 })
 

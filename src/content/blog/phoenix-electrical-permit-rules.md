@@ -4,8 +4,8 @@ description: 'When an electrical permit is required in the City of Phoenix, what
 summary: 'In Phoenix you generally need an electrical permit when you add to or change the system: new circuits, panel upgrades, rewiring, and 240V circuits for EV chargers. Swapping a fixture, switch, or outlet for the same type usually does not need one. A licensed contractor normally pulls the permit as part of the job.'
 date: 2026-09-02
 image:
-  src: '/og-share.jpg'
-  alt: 'The Phoenix skyline with Camelback Mountain behind it.'
+  src: '/images/blog/phoenix-electrical-permit-rules.jpg'
+  alt: 'Person reviewing printed paperwork and forms held in an orange folder'
 related:
   - 200-amp-panel-upgrade-cost-phoenix
   - ev-charger-installation-phoenix
@@ -24,9 +24,9 @@ As a rule, you need an electrical permit in Phoenix when you **add to or change*
 - Rewiring, or replacing a significant run of wiring
 - New or relocated lighting that involves new wiring
 - 240V circuits for [EV chargers](/blog/ev-charger-installation-phoenix/), ranges, dryers, or A/C
-- Hot tubs, spas, and pool equipment bonding
-- Solar, battery storage, and generator interlocks or transfer switches
-- Sub-panels, and some low-voltage work (the city exempts low-voltage landscape accent lighting)
+- [Hot tubs, spas, and pool equipment bonding](/blog/pool-hot-tub-electrical-phoenix/)
+- Solar, battery storage, and [generator interlocks or transfer switches](/blog/standby-generator-transfer-switch-phoenix/)
+- [Sub-panels](/blog/subpanel-installation-cost-phoenix/), and some low-voltage work (the city exempts low-voltage landscape accent lighting)
 
 ## Work that usually doesn't
 

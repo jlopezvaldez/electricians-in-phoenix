@@ -5,8 +5,8 @@ summary: 'A Nest runs on the low-voltage (24V) wiring most central A/C systems u
 date: 2024-04-10
 dateModified: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/electricians-that-install-google-nest-in-phoenix.jpg'
+  alt: 'Hand adjusting a wall-mounted smart thermostat next to a second digital thermostat'
 related:
   - how-to-lower-electricity-bill-in-phoenix
   - ac-breaker-keeps-tripping-phoenix-summer

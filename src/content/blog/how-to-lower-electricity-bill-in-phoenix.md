@@ -5,8 +5,8 @@ summary: 'Start with your rate plan, then your air conditioner. On APS time-of-u
 date: 2024-04-01
 dateModified: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/how-to-lower-electricity-bill-in-phoenix.jpg'
+  alt: 'Stack of household electricity bills and energy statements spread on a table'
 related:
   - electricians-that-install-google-nest-in-phoenix
   - ac-breaker-keeps-tripping-phoenix-summer

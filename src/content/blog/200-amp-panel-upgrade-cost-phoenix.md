@@ -4,13 +4,16 @@ description: 'What a 100A to 200A panel upgrade costs in Phoenix, what pushes th
 summary: 'Replacing or upgrading a main panel to 200 amps typically runs $1,800 to $4,500 in Phoenix. If the utility mast, meter base, and service wires have to change too, expect $2,500 to $6,500. The job needs a city permit and inspection, and usually a shutoff by APS or SRP.'
 date: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/200-amp-panel-upgrade-cost-phoenix.jpg'
+  alt: 'Rows of circuit breakers and color-coded wiring inside a modern electrical panel'
 related:
   - cost-to-hire-an-electrician-in-phoenix
   - federal-pacific-zinsco-panel-replacement-phoenix
   - ev-charger-installation-phoenix
   - phoenix-electrical-permit-rules
+  - subpanel-installation-cost-phoenix
+  - whole-house-surge-protector-phoenix
+  - standby-generator-transfer-switch-phoenix
 ---
 
 "Panel upgrade" can mean two quite different jobs, which is why two quotes for the same house can be thousands apart. Sort out which one you need and the numbers start to make sense.
@@ -33,12 +36,12 @@ Ask for a **load calculation** first. It adds up the square footage, A/C, range,
 Common reasons it comes back over 100 amps in the Valley:
 
 - a second A/C unit, or a larger one
-- a pool or spa
+- a [pool or spa](/blog/pool-hot-tub-electrical-phoenix/)
 - an [EV charger](/blog/ev-charger-installation-phoenix/)
 - swapping gas appliances for electric
 - a casita or an addition
 
-If you're only out of breaker spaces, a subpanel may cost less than a new service. If the panel itself is a known problem brand, see [Federal Pacific and Zinsco panels](/blog/federal-pacific-zinsco-panel-replacement-phoenix/).
+If you're only out of breaker spaces, [a subpanel](/blog/subpanel-installation-cost-phoenix/) may cost less than a new service. If the panel itself is a known problem brand, see [Federal Pacific and Zinsco panels](/blog/federal-pacific-zinsco-panel-replacement-phoenix/).
 
 ## What raises the price
 
@@ -69,7 +72,7 @@ Ask how long the power will be off, and what happens if the inspection slips a d
 - whether the meter base, mast, and service wires are included
 - the permit, the inspection, and the utility coordination
 - grounding and bonding
-- surge protection, if you want it (typically $250 to $600)
+- [surge protection](/blog/whole-house-surge-protector-phoenix/) (typically $250 to $600), which Phoenix's current code requires when service equipment is replaced
 - stucco or drywall repair, and who does it
 
 Check that the contractor holds an active **R-11 or CR-11** license [on the AZ ROC register](/blog/how-to-check-an-az-roc-license/), then [call two or three from the directory](/).
@@ -82,3 +85,4 @@ The price ranges are our own ballpark estimates, not official figures.
 - [Construction Services](https://www.srpnet.com/doing-business/builders-developers-contractors/construction-services), SRP: new, upgraded, or relocated power service.
 - [Residential Inspections](https://www.phoenix.gov/administration/departments/pdd/residential-building/residential-inspections.html), City of Phoenix Planning & Development.
 - [How to Obtain a Residential Building Permit (PDF)](https://www.phoenix.gov/content/dam/phoenix/pddsite/documents/trt/external/dsd_trt_pdf_00823.pdf), City of Phoenix Planning & Development: lists adding or relocating electrical circuits among projects that may need a permit.
+- [Building Construction Codes](https://www.phoenix.gov/administration/departments/pdd/tools-resources/codes-ordinance/building-code.html), City of Phoenix, and [Major Changes in the 2023 NEC](https://iaeimagazine.org/standards/powering-forward-major-changes-in-the-2023-nec/), International Association of Electrical Inspectors: the surge protection requirement.

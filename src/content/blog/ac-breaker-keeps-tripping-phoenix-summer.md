@@ -4,13 +4,14 @@ description: 'Why A/C breakers trip in 110°F Phoenix heat, what a homeowner can
 summary: 'An A/C breaker that trips in extreme heat usually means the unit is drawing too much current (dirty coils, a weak capacitor, a failing compressor) or the breaker or its wiring is worn or loose. Check the filter, clear around the outdoor unit, and reset the breaker once. If it trips again, leave it off and call a pro.'
 date: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/ac-breaker-keeps-tripping-phoenix-summer.jpg'
+  alt: 'Outdoor air conditioning condenser unit mounted on the exterior wall of a building'
 related:
   - cost-to-hire-an-electrician-in-phoenix
   - 200-amp-panel-upgrade-cost-phoenix
   - federal-pacific-zinsco-panel-replacement-phoenix
   - how-to-lower-electricity-bill-in-phoenix
+  - whole-house-surge-protector-phoenix
 ---
 
 It's 112°F, the house is warming up, and the A/C breaker has tripped again. The breaker is doing its job: something is pulling too much current or getting too hot. Forcing it back on over and over can turn a small repair into a new compressor, or a fire.
@@ -79,6 +80,8 @@ If the panel is old or full, the A/C may just be the first thing to show it. See
 ## Keep it from happening again
 
 Have the A/C serviced in spring, before the rush. ENERGY STAR's checklist includes cleaning the coils, tightening the electrical connections, and measuring voltage and current on the motors. That covers several of the causes above in one visit.
+
+A [whole-house surge protector](/blog/whole-house-surge-protector-phoenix/) won't stop a breaker from tripping, but it helps protect the A/C's control board during monsoon season.
 
 Need someone now? Start with the [emergency page](/emergency-electrician-phoenix), or [browse the directory](/) and ask about same-day visits.
 

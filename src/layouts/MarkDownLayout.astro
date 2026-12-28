@@ -1,6 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import { CITIES } from '@lib/cities';
+import { FEATURED_PRICE } from '@lib/plans';
 
 interface Props {
   title: string;
@@ -10,6 +11,7 @@ interface Props {
   dateModified?: Date;
   image: { src: string; alt: string };
   related?: { title: string; href: string }[];
+  faqs?: { q: string; a: string }[];
 }
 
 const {
@@ -20,6 +22,7 @@ const {
   dateModified,
   image,
   related = [],
+  faqs = [],
 } = Astro.props;
 
 const lastTouched = dateModified ?? date;
@@ -66,6 +69,19 @@ const jsonLd = {
         { '@type': 'ListItem', position: 3, name: title, item: canonical },
       ],
     },
+    // Same array as the visible "Common questions" block, so the two can't drift.
+    ...(faqs.length > 0
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -115,12 +131,33 @@ const jsonLd = {
     <img
       src={image.src}
       alt={image.alt}
-      class='mt-10 h-64 w-full rounded-2xl border border-rule object-cover sm:h-80'
+      width='1200'
+      height='630'
+      fetchpriority='high'
+      class='mt-10 aspect-[1200/630] h-auto w-full rounded-2xl border border-rule object-cover'
     />
 
     <div id='markdown' class='mt-12 max-w-reading'>
       <slot />
     </div>
+
+    {
+      faqs.length > 0 && (
+        <section class='mt-14 max-w-reading'>
+          <h2 class='font-display text-2xl font-semibold tracking-tight sm:text-3xl'>
+            Common questions
+          </h2>
+          <dl class='mt-6 divide-y divide-rule border-y border-rule'>
+            {faqs.map((faq) => (
+              <div class='py-6'>
+                <dt class='font-display text-lg font-bold tracking-tight'>{faq.q}</dt>
+                <dd class='mt-2 text-[0.9375rem] leading-relaxed text-ink-soft'>{faq.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
 
     {
       related.length > 0 && (
@@ -163,6 +200,23 @@ const jsonLd = {
         >
       </div>
     </div>
+
+    {/* Analytics.astro reports /advertise clicks as `advertise_click`. */}
+    <aside
+      class='mt-12 rounded-2xl border border-dashed border-flame/50 bg-flame-soft px-6 py-8 text-center'
+      aria-label='Advertising for contractors'
+    >
+      <p class='font-mono text-[0.6875rem] uppercase tracking-label text-flame-deep'>
+        For contractors · Advertising
+      </p>
+      <p class='mt-3 font-display text-xl font-bold tracking-tight'>
+        Do this work in the Valley?
+      </p>
+      <p class='mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft'>
+        Featured listings are paid, labeled, and sorted above free ones.
+      </p>
+      <a href='/advertise' class='btn-flame mt-5'>Get Featured from ${FEATURED_PRICE}/mo</a>
+    </aside>
 
     <nav class='mt-12' aria-label='Electricians by city'>
       <h2 class='label'>Electricians by city</h2>

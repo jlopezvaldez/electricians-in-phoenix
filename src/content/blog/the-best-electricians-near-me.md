@@ -5,8 +5,8 @@ summary: 'The best electrician for your job is one with an active AZ ROC license
 date: 2024-04-04
 dateModified: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/the-best-electricians-near-me.jpg'
+  alt: 'Electrician in a hard hat and blue work shirt inspecting an open residential breaker panel'
 related:
   - how-to-check-an-az-roc-license
   - cost-to-hire-an-electrician-in-phoenix

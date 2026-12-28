@@ -29,6 +29,7 @@ const related = (await getEntries(post.data.related ?? [])).map((r) => ({
   dateModified={post.data.dateModified}
   image={post.data.image}
   related={related}
+  faqs={post.data.faqs}
 >
   <Content />
 </MarkDownLayout>

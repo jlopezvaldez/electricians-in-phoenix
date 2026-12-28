@@ -4,8 +4,8 @@ description: 'A step-by-step guide to looking up an Arizona electrical contracto
 summary: 'Search the company name or license number at roc.az.gov and confirm the status is Active. For work on a house, the classification should be R-11 (residential) or CR-11 (residential and commercial). Then check the bond and the complaint history. The whole lookup takes about two minutes.'
 date: 2026-08-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/how-to-check-an-az-roc-license.jpg'
+  alt: 'Framed certificate of completion displayed beside a statue of Lady Justice'
 related:
   - the-best-electricians-near-me
   - cost-to-hire-an-electrician-in-phoenix

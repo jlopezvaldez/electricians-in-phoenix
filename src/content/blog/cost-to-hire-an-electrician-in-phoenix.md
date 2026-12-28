@@ -4,8 +4,8 @@ description: 'Ballpark 2026 prices for common electrical jobs in Phoenix — ser
 summary: 'Most Phoenix electricians charge a $75 to $150 service call plus $90 to $150 an hour, or a flat rate for the whole job. Replacing an outlet or switch typically runs $120 to $250, a 240V EV charger circuit $500 to $2,200, and a 200A panel upgrade $1,800 to $4,500. Treat these as starting points and get two or three written quotes.'
 date: 2026-08-20
 image:
-  src: '/micheile-henderson-SoT4-mZhyhE-unsplash.jpg'
-  alt: 'Stacked coins, standing in for the cost of electrical work.'
+  src: '/images/blog/cost-to-hire-an-electrician-in-phoenix.jpg'
+  alt: 'Calculator resting on US dollar bills and paperwork, suggesting the cost of a service'
 related:
   - 200-amp-panel-upgrade-cost-phoenix
   - ev-charger-installation-phoenix
@@ -41,7 +41,7 @@ Neither is a scam. Flat-rate feels safer for homeowners; hourly can be cheaper o
 
 The spread is wide for a reason. A panel swap in a garage with clear access is a different job from one buried behind a water heater in a hallway closet, and a rewire on a 1,100 sq ft block house is not a rewire on a 3,000 sq ft two-story.
 
-For the bigger jobs, see our guides to [200A panel upgrades](/blog/200-amp-panel-upgrade-cost-phoenix/) and [EV charger installation](/blog/ev-charger-installation-phoenix/).
+For more on specific jobs, see our guides to [200A panel upgrades](/blog/200-amp-panel-upgrade-cost-phoenix/), [EV charger installation](/blog/ev-charger-installation-phoenix/), [subpanels](/blog/subpanel-installation-cost-phoenix/), [whole-house surge protectors](/blog/whole-house-surge-protector-phoenix/), and [pool and hot tub wiring](/blog/pool-hot-tub-electrical-phoenix/).
 
 ## What drives the Phoenix number up
 

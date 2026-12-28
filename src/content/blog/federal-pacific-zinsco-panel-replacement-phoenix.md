@@ -4,13 +4,14 @@ description: 'How to spot a Federal Pacific or Zinsco panel in an older Phoenix 
 summary: 'Federal Pacific Stab-Lok and Zinsco panels turn up in Valley homes built from the 1950s to the 1980s, and their breakers have a reputation for not tripping when they should. You can usually identify one from the label inside the door. Replacing it with a 200A panel typically runs $1,800 to $4,500 in Phoenix, permit required.'
 date: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'The Phoenix skyline with Camelback Mountain behind it.'
+  src: '/images/blog/federal-pacific-zinsco-panel-replacement-phoenix.jpg'
+  alt: 'Older electrical distribution board with rows of breakers, meters, and exposed wiring'
 related:
   - 200-amp-panel-upgrade-cost-phoenix
   - phoenix-electrical-permit-rules
   - cost-to-hire-an-electrician-in-phoenix
   - how-to-check-an-az-roc-license
+  - home-electrical-inspection-phoenix
 ---
 
 These two names come up again and again in Phoenix home inspections. A panel like this can look fine and run for decades. The worry is what happens on the day a circuit overloads and the breaker is supposed to shut it off.
@@ -44,7 +45,7 @@ Don't open the door at all if the panel is hot, buzzing, wet, or smells burnt. S
 
 Some insurers won't write or renew a policy on a home with one of these panels, or will ask for a replacement first. Rules differ by company, so ask yours, and get the answer in writing.
 
-In a sale, expect the inspector to flag it. Buyers often ask for a replacement or a credit. If you're selling, getting quotes before you list puts you in a better position than negotiating with a deadline.
+In a sale, expect the inspector to flag it. A separate [home electrical inspection](/blog/home-electrical-inspection-phoenix/) can confirm the brand and check what else needs work. Buyers often ask for a replacement or a credit. If you're selling, getting quotes before you list puts you in a better position than negotiating with a deadline.
 
 ## What replacement costs
 

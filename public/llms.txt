@@ -18,6 +18,11 @@ Last updated: 2026-12-27
 - [200 amp panel upgrade cost in Phoenix](https://electriciansinphoenix.com/blog/200-amp-panel-upgrade-cost-phoenix/): panel swap vs. full service upgrade, what raises the price, the permit, and APS/SRP coordination
 - [Federal Pacific and Zinsco panel replacement in Phoenix](https://electriciansinphoenix.com/blog/federal-pacific-zinsco-panel-replacement-phoenix/): how to identify one safely, insurance and inspection flags, and replacement cost
 - [EV charger installation in Phoenix](https://electriciansinphoenix.com/blog/ev-charger-installation-phoenix/): Level 2 cost, NEMA 14-50 vs. hardwired, panel capacity, permits, and SRP/APS programs
+- [Subpanel installation cost in Phoenix](https://electriciansinphoenix.com/blog/subpanel-installation-cost-phoenix/): 60A vs. 100A for a garage, casita, or ADU, trenching, grounding, and when a 200A upgrade is needed instead
+- [Whole-house surge protector cost in Phoenix](https://electriciansinphoenix.com/blog/whole-house-surge-protector-phoenix/): Type 1 vs. Type 2, the NEC 230.67 requirement, and what still needs protection at the outlet
+- [Pool and hot tub electrical in Phoenix](https://electriciansinphoenix.com/blog/pool-hot-tub-electrical-phoenix/): bonding, GFCI protection, 240V circuits, the city permit, and cost factors
+- [Standby generator and transfer switch installation in Phoenix](https://electriciansinphoenix.com/blog/standby-generator-transfer-switch-phoenix/): generator vs. battery in the heat, interlock vs. transfer switch, permits, and APS/SRP rules
+- [Home electrical inspection in Phoenix](https://electriciansinphoenix.com/blog/home-electrical-inspection-phoenix/): what an electrician checks beyond a home inspector, red flags, and next steps for buyers and sellers
 - [AC breaker keeps tripping in Phoenix summer heat](https://electriciansinphoenix.com/blog/ac-breaker-keeps-tripping-phoenix-summer/): causes, safe checks, and electrician vs. HVAC tech
 - [Nest thermostat installation in Phoenix](https://electriciansinphoenix.com/blog/electricians-that-install-google-nest-in-phoenix/): C wire, 24V vs. line voltage, heat pumps, and who to call
 - [How to lower your electricity bill in Phoenix](https://electriciansinphoenix.com/blog/how-to-lower-electricity-bill-in-phoenix/): APS and SRP rate plans and peak hours, pre-cooling, and A/C upkeep

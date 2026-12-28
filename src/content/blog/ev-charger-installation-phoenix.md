@@ -4,8 +4,8 @@ description: 'What a Level 2 home EV charger costs to install in Phoenix, NEMA 1
 summary: 'A 240V circuit for a home EV charger typically costs $500 to $2,200 in Phoenix, not counting the charger. It needs a permit. A 100A panel sometimes has room, but only a load calculation can tell you. If it doesn’t, a 200A panel upgrade adds roughly $1,800 to $4,500, or a load-managed charger may avoid it.'
 date: 2026-12-27
 image:
-  src: '/og-share.jpg'
-  alt: 'Camelback Mountain above Phoenix, Arizona.'
+  src: '/images/blog/ev-charger-installation-phoenix.jpg'
+  alt: 'Person plugging a charging cable into a wall-mounted electric vehicle charger beside a blue car'
 related:
   - 200-amp-panel-upgrade-cost-phoenix
   - cost-to-hire-an-electrician-in-phoenix
