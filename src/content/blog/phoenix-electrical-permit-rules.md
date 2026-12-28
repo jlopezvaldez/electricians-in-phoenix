@@ -6,6 +6,11 @@ date: 2026-09-02
 image:
   src: '/og-share.jpg'
   alt: 'The Phoenix skyline with Camelback Mountain behind it.'
+related:
+  - 200-amp-panel-upgrade-cost-phoenix
+  - ev-charger-installation-phoenix
+  - federal-pacific-zinsco-panel-replacement-phoenix
+  - how-to-check-an-az-roc-license
 ---
 
 Permits feel like red tape until you sell the house and the inspection turns up unpermitted work. In the City of Phoenix, electrical permits are handled by the Planning &amp; Development Department, and the rules are more predictable than people expect. Here's the short version. Always confirm the current requirements with the city before you start — codes and fees change.
@@ -15,10 +20,10 @@ Permits feel like red tape until you sell the house and the inspection turns up 
 As a rule, you need an electrical permit in Phoenix when you **add to or change** the electrical system, not just when you replace a part. That includes:
 
 - New branch circuits or outlets, or moving them
-- Panel replacement or upgrade, and any service change
+- [Panel replacement or upgrade](/blog/200-amp-panel-upgrade-cost-phoenix/), and any service change
 - Rewiring, or replacing a significant run of wiring
 - New or relocated lighting that involves new wiring
-- 240V circuits for EV chargers, ranges, dryers, or A/C
+- 240V circuits for [EV chargers](/blog/ev-charger-installation-phoenix/), ranges, dryers, or A/C
 - Hot tubs, spas, and pool equipment bonding
 - Solar, battery storage, and generator interlocks or transfer switches
 - Sub-panels, and some low-voltage work (the city exempts low-voltage landscape accent lighting)

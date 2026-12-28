@@ -6,6 +6,10 @@ date: 2026-08-27
 image:
   src: '/og-share.jpg'
   alt: 'Camelback Mountain above Phoenix, Arizona.'
+related:
+  - the-best-electricians-near-me
+  - cost-to-hire-an-electrician-in-phoenix
+  - phoenix-electrical-permit-rules
 ---
 
 In Arizona, almost any electrical job worth hiring out needs a licensed contractor. Checking that license takes about two minutes, and it's the single best filter you have against bad work. Here's how to do it.

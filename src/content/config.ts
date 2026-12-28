@@ -1,4 +1,4 @@
-import { z, defineCollection } from 'astro:content'
+import { z, defineCollection, reference } from 'astro:content'
 
 const blog = defineCollection({ 
     type: 'content',
@@ -8,10 +8,14 @@ const blog = defineCollection({
         /** Direct answer shown under the H1. */
         summary: z.string().optional(),
         date: z.date(),
+        /** Last substantial rewrite, when later than `date`. */
+        dateModified: z.date().optional(),
         image: z.object({
             src: z.string(),
             alt: z.string(),
-        })
+        }),
+        /** Slugs shown in the "Related guides" block. */
+        related: z.array(reference('blog')).optional(),
     })
 })
 

@@ -2,13 +2,36 @@
 import Layout from './Layout.astro';
 import { CITIES } from '@lib/cities';
 
-const { title, description, summary, date, image } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  summary?: string;
+  date: Date;
+  dateModified?: Date;
+  image: { src: string; alt: string };
+  related?: { title: string; href: string }[];
+}
 
-const formattedDate = (date: string) =>
-  new Date(date).toLocaleDateString('en-us', {
+const {
+  title,
+  description,
+  summary,
+  date,
+  dateModified,
+  image,
+  related = [],
+} = Astro.props;
+
+const lastTouched = dateModified ?? date;
+
+// Frontmatter dates are UTC midnight; formatting them in local time shows the
+// day before when the site is built in Phoenix.
+const formattedDate = (date: Date) =>
+  date.toLocaleDateString('en-us', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+    timeZone: 'UTC',
   });
 
 const origin = (Astro.site ?? Astro.url.origin).toString();
@@ -26,8 +49,8 @@ const jsonLd = {
       '@type': 'BlogPosting',
       headline: title,
       ...(description && { description }),
-      datePublished: new Date(date).toISOString(),
-      dateModified: new Date(date).toISOString(),
+      datePublished: date.toISOString(),
+      dateModified: lastTouched.toISOString(),
       image: new URL(image.src, origin).href,
       author: { '@type': 'Person', name: 'Jonathan', url: new URL('/about', origin).href },
       publisher: { '@id': `${origin}#org` },
@@ -71,7 +94,8 @@ const jsonLd = {
 
     <header class='mt-8'>
       <p class='label'>
-        <time datetime={new Date(date).toISOString()}>{formattedDate(date)}</time>
+        {dateModified && 'Updated '}
+        <time datetime={lastTouched.toISOString()}>{formattedDate(lastTouched)}</time>
         {' · '}By <a href='/about' class='hover:text-flame'>Jonathan</a>
       </p>
       <h1
@@ -97,6 +121,29 @@ const jsonLd = {
     <div id='markdown' class='mt-12 max-w-reading'>
       <slot />
     </div>
+
+    {
+      related.length > 0 && (
+        <nav
+          class='mt-14 max-w-reading border-t border-rule pt-8'
+          aria-label='Related guides'
+        >
+          <h2 class='label'>Related guides</h2>
+          <ul class='mt-4 space-y-2.5 text-[0.9375rem]'>
+            {related.map((guide) => (
+              <li>
+                <a
+                  href={guide.href}
+                  class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'
+                >
+                  {guide.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
     <div
       class='mt-16 rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'

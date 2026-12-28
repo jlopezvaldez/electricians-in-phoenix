@@ -2,7 +2,7 @@
 export const prerender = true;
 
 import MarkDownLayout from '@layouts/MarkDownLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntries } from 'astro:content';
 
 export async function getStaticPaths() {
   let posts = await getCollection('blog');
@@ -15,6 +15,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+const related = (await getEntries(post.data.related ?? [])).map((r) => ({
+  title: r.data.title,
+  href: `/blog/${r.slug}/`,
+}));
 ---
 
 <MarkDownLayout
@@ -22,7 +26,9 @@ const { Content } = await post.render();
   description={post.data.description}
   summary={post.data.summary}
   date={post.data.date}
+  dateModified={post.data.dateModified}
   image={post.data.image}
+  related={related}
 >
   <Content />
 </MarkDownLayout>

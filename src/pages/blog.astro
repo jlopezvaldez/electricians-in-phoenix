@@ -7,15 +7,23 @@ import { getCollection } from 'astro:content';
 
 let posts = await getCollection('blog');
 
+// A rewritten guide counts from its rewrite, not its first publication.
+const lastTouched = (post: (typeof posts)[number]) =>
+  post.data.dateModified ?? post.data.date;
+
 posts = posts.sort(
-  (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+  (a, b) =>
+    lastTouched(b).valueOf() - lastTouched(a).valueOf() ||
+    b.data.date.valueOf() - a.data.date.valueOf()
 );
 
 const formattedDate = (date: Date) =>
-  new Date(date).toLocaleDateString('en-us', {
+  date.toLocaleDateString('en-us', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+    // Frontmatter dates are UTC midnight.
+    timeZone: 'UTC',
   });
 ---
 
@@ -62,7 +70,8 @@ const formattedDate = (date: Date) =>
               />
               <div class='min-w-0 flex-1'>
                 <p class='font-mono text-xs uppercase tracking-label text-ink-faint'>
-                  {formattedDate(post.data.date)}
+                  {post.data.dateModified && 'Updated '}
+                  {formattedDate(lastTouched(post))}
                 </p>
                 <h2 class='mt-2 font-display text-xl font-bold tracking-tight group-hover:text-navy sm:text-2xl'>
                   {post.data.title}

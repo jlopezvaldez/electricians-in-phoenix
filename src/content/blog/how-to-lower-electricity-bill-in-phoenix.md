@@ -1,56 +1,77 @@
 ---
 title: How to Lower Your Electricity Bill in Phoenix
-description: 'Ten ways to use less power in a Phoenix home or business, including programmable thermostats, LED lighting, insulation, solar, and HVAC maintenance.'
+description: 'How to cut a Phoenix power bill: APS and SRP rate plans and peak hours, pre-cooling, A/C upkeep, pool pumps, and duct sealing, with links to the official utility pages.'
+summary: 'Start with your rate plan, then your air conditioner. On APS time-of-use plans, power costs the most from 4 to 7 p.m. on weekdays. On SRP’s it’s 6 to 9 p.m. or 5 to 10 p.m., depending on the plan. Cool the house before the peak, run the pool pump, dryer, and EV charger outside it, and keep the A/C filter and coils clean.'
 date: 2024-04-01
+dateModified: 2026-12-27
 image:
-  src: '/micheile-henderson-SoT4-mZhyhE-unsplash.jpg'
-  alt: 'Image of coins growing alluding to saving money.'
+  src: '/og-share.jpg'
+  alt: 'Camelback Mountain above Phoenix, Arizona.'
+related:
+  - electricians-that-install-google-nest-in-phoenix
+  - ac-breaker-keeps-tripping-phoenix-summer
+  - ev-charger-installation-phoenix
 ---
 
-In the heart of the desert, Phoenix, Arizona, faces unique challenges when it comes to managing electricity consumption. The sweltering summers and overall warm climate contribute to high energy usage, making efficient electricity use a priority for homeowners and businesses alike. Fortunately, there are several strategies that can help reduce your electricity bill while contributing to a more sustainable environment. This guide offers practical tips and insights from experienced electricians in the Phoenix area to help you save money and energy.
+In a Phoenix summer, the air conditioner is usually the biggest load in the house. LED bulbs and smart plugs help a little, but the real money is in two places: when you use power, and how hard the A/C has to work. The first one is free to fix.
 
-## Understand Your Energy Use
+## Know your rate plan
 
-The first step in reducing your electricity bill is understanding where your energy is going. Consider conducting an energy audit through a licensed electrician in Phoenix. This can reveal areas of high energy use and inefficiencies in your home or business.
+Your utility depends on your address. Check the bill, then compare plans on the utility's own site. Plan names, hours, and prices change, so treat this as a snapshot from December 2026.
 
-## Upgrade to Energy-Efficient Appliances
+| Plan | Most expensive hours |
+|---|---|
+| APS Time-of-Use 4pm-7pm Weekdays | 4–7 p.m. weekdays |
+| APS Time-of-Use 4pm-7pm Weekdays with Demand Charge | 4–7 p.m. weekdays, plus a demand charge |
+| APS Fixed Energy Charge Plan | No peak hours |
+| SRP Conserve 6-9 p.m. and Save (E-28) | 6–9 p.m. Monday–Friday |
+| SRP Manage Demand 5-10 p.m. and Save (E-16) | 5–10 p.m. Monday–Friday, plus a demand charge |
+| SRP Basic | No peak hours |
 
-Old, inefficient appliances can be a significant drain on your electricity. Look for ENERGY STAR-certified products when upgrading appliances. These are designed to use less energy without sacrificing performance. Local electricians can recommend the best options for your specific needs.
+There are cheaper windows too. E-28 and E-16 have a super off-peak period from 8 a.m. to 3 p.m. every day. The two APS 4–7 p.m. plans have one from 10 a.m. to 3 p.m. on weekdays, on November through April bills. Weekends and the utility's listed holidays are outside the peak on all four.
 
-## Install a Programmable Thermostat
+APS also has an EV plan with overnight pricing from 11 p.m. to 5 a.m. on weekdays. You need an EV to join it.
 
-Managing your cooling and heating efficiently can lead to substantial savings, especially in Phoenix's climate. Programmable thermostats can adjust the temperature based on your schedule, ensuring you're not cooling an empty house or overheating an unoccupied space.
+## Watch out for demand charges
 
-## Optimize Lighting Solutions
+A demand charge is based on how much power you pull at once, not on your total for the month. APS bases it on your highest single hour during on-peak hours. SRP averages each day's highest on-peak hour.
 
-Switching to LED lighting can drastically reduce your electricity consumption. LEDs are more energy-efficient and have a longer lifespan than traditional bulbs. Consider consulting with an electrician to upgrade your lighting system for maximum efficiency.
+So on those plans, running the A/C, oven, dryer, and car charger together at 6 p.m. is the expensive mistake. If your household can't stagger big loads, a plan without a demand charge may suit you better.
 
-## Embrace Solar Power
+## Shift the big loads
 
-Phoenix's sunny climate makes it an ideal location for solar energy. Installing solar panels can significantly reduce your electricity bill and may qualify you for tax credits and rebates. An experienced electrician specializing in solar installations can provide a customized solution based on your property's needs.
+- **Pre-cool.** Drop the thermostat a few degrees before the peak starts, then let it drift up until the peak ends. This works best in a house with decent insulation.
+- **Pool pump.** Put it on a timer or variable-speed schedule that avoids the peak. An old pump timer that lost its settings in an outage may be running at the worst hour of the day.
+- **EV charger, dryer, dishwasher.** Set them to run overnight or in the super off-peak window.
+- **Electric water heater.** Ask an electrician whether a timer makes sense for yours.
 
-## Seal and Insulate Your Home
+A [smart thermostat](/blog/electricians-that-install-google-nest-in-phoenix/) can handle the pre-cooling schedule for you.
 
-Proper insulation and sealing can keep the cool air in and the hot air out, reducing the need for constant air conditioning. Focus on sealing windows, doors, and any leaks in your ductwork. A qualified electrician can recommend the best insulation types and methods for your home or business.
+## Make the A/C's job easier
 
-## Use Smart Power Strips
+ENERGY STAR's maintenance checklist says to inspect, clean, or change the filter once a month. In dust season that's good advice here. It also lists cleaning the coils and tightening electrical connections, which is work for an HVAC technician, ideally in spring.
 
-Many devices consume energy even when turned off, known as phantom loads. Smart power strips can cut power to devices that are not in use, helping to eliminate this wasted energy.
+Then look at the house itself. ENERGY STAR puts the savings from sealing air leaks and adding insulation at up to 10% of annual energy bills. In the Valley, leaky ducts in a hot attic are a common place to start. Shade on west-facing windows helps in the late afternoon, which is right when the peak rates hit.
 
-## Regular Maintenance
+If the A/C is tripping its breaker, that's a fault to fix, not an efficiency problem. See [why A/C breakers trip in summer](/blog/ac-breaker-keeps-tripping-phoenix-summer/).
 
-Regular maintenance of your HVAC system and other major appliances can improve efficiency and prevent costly repairs. Schedule an annual check-up with a certified electrician or HVAC technician to ensure everything is running smoothly.
+## Rebates and tax credits
 
-## Consider Energy-Efficient Windows
+SRP lists home rebates for efficient air conditioners, duct repair, insulation, and smart thermostats. Amounts and rules change, so read the [SRP rebate page](https://www.srpnet.com/energy-savings-rebates/home/rebates) before you buy anything. APS customers should check aps.com for what's open now.
 
-Upgrading to energy-efficient windows can help block some of the heat from entering your home or business, reducing the load on your air conditioning. Look for windows with low-E coatings and consider adding shading devices like awnings or solar screens.
+Be careful with old advice about solar. The IRS says the federal residential clean energy credit isn't available for property placed in service after **December 31, 2025**. If a solar quote still counts on that credit, ask them to redo the math.
 
-## Educate Your Family or Staff
+## Where an electrician fits in
 
-Encourage energy-saving habits among your family members or employees. Simple actions like turning off lights when leaving a room, using natural light during the day, and adjusting thermostats sensibly can make a big difference in your energy consumption.
+Most of this list doesn't need one. Call an electrician for a new pump timer or dedicated circuit, an EV charger, a load calculation, or a breaker or outlet that runs warm. Call an HVAC contractor for the A/C itself. If something is using a lot of power and you can't work out what it is, an electrician can measure circuits at the panel.
 
-## Conclusion
+[Browse the directory](/) for Valley electricians, and check [typical prices](/blog/cost-to-hire-an-electrician-in-phoenix/) before you call.
 
-Lowering your electricity bill in Phoenix, AZ, doesn't have to be complicated. By implementing these strategies and working with skilled electricians, homeowners and businesses can enjoy significant savings while contributing to a greener planet. Remember, every small change adds up to big savings over time. Start taking steps today to reduce your energy usage and watch your electricity bills decrease.
+## Sources
 
-Leveraging the expertise of local electricians can also guide you in making the right upgrades and improvements to your electrical systems, further enhancing your savings and ensuring safety. Whether you're considering a full solar installation or simply updating your lighting, there's no better time than now to make your home or business more energy-efficient.
+- [Compare Service Plans](https://www.aps.com/en/Residential/Service-Plans/Compare-Service-Plans), APS: current residential plans, peak hours, and demand charges.
+- [Compare residential price plans](https://www.srpnet.com/price-plans/residential-electric/compare-plans), SRP: current residential plans.
+- [Conserve 6-9 p.m. and Save (E-28)](https://www.srpnet.com/price-plans/residential-electric/conserve-6-9pm-and-save) and [Manage Demand 5-10 p.m. and Save (E-16)](https://www.srpnet.com/price-plans/residential-electric/manage-demand-5-10-pm-and-save), SRP: hours and how the demand charge works.
+- [Home rebates](https://www.srpnet.com/energy-savings-rebates/home/rebates), SRP.
+- [Maintenance checklist](https://www.energystar.gov/saveathome/heating-cooling/maintenance-checklist) and [Seal and insulate](https://www.energystar.gov/saveathome/seal_insulate), ENERGY STAR.
+- [Residential Clean Energy Credit](https://www.irs.gov/credits-deductions/residential-clean-energy-credit), IRS.

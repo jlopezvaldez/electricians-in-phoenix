@@ -6,6 +6,11 @@ date: 2026-08-20
 image:
   src: '/micheile-henderson-SoT4-mZhyhE-unsplash.jpg'
   alt: 'Stacked coins, standing in for the cost of electrical work.'
+related:
+  - 200-amp-panel-upgrade-cost-phoenix
+  - ev-charger-installation-phoenix
+  - federal-pacific-zinsco-panel-replacement-phoenix
+  - the-best-electricians-near-me
 ---
 
 The honest answer is "it depends," but that's not helpful when you're trying to figure out if a quote is fair. Here's a plain-English guide to what electrical work tends to cost in the Phoenix area as of 2026, and why the numbers land where they do.
@@ -36,9 +41,11 @@ Neither is a scam. Flat-rate feels safer for homeowners; hourly can be cheaper o
 
 The spread is wide for a reason. A panel swap in a garage with clear access is a different job from one buried behind a water heater in a hallway closet, and a rewire on a 1,100 sq ft block house is not a rewire on a 3,000 sq ft two-story.
 
+For the bigger jobs, see our guides to [200A panel upgrades](/blog/200-amp-panel-upgrade-cost-phoenix/) and [EV charger installation](/blog/ev-charger-installation-phoenix/).
+
 ## What drives the Phoenix number up
 
-- **Older west-side and central homes.** Aluminum branch wiring, cloth-insulated conductors, and Federal Pacific or Zinsco panels all add labor and parts.
+- **Older west-side and central homes.** Aluminum branch wiring, cloth-insulated conductors, and [Federal Pacific or Zinsco panels](/blog/federal-pacific-zinsco-panel-replacement-phoenix/) all add labor and parts.
 - **Attic work in summer.** Running new circuits through a Phoenix attic in July is slow, miserable work, and it's priced that way. If the job can wait for winter, it may cost less.
 - **Permits and inspection.** Panel and service work in Phoenix needs a permit and a city inspection. Expect that on the quote as a line item.
 - **HOA and utility coordination.** Service upgrades often need an APS or SRP disconnect and reconnect, which adds scheduling time.
