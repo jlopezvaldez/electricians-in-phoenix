@@ -1,0 +1,40 @@
+---
+import ListingRow from '@components/ListingRow.astro';
+import { GUIDE_SERVICE, OTHER_SERVICES, getServiceByKey } from '@lib/services';
+import { getByService, getResidentialElectricians, pickListings } from '@lib/pocketbase';
+
+interface Props {
+  /** Guide slug: decides which kind of company is shown, and which three. */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+const key = (GUIDE_SERVICE as Record<string, string>)[slug];
+const service = key ? getServiceByKey(key) : null;
+const work = service?.work ?? (OTHER_SERVICES as Record<string, { label: string }>)[key]?.label;
+
+const pool = key ? getByService(key) : await getResidentialElectricians();
+const picks = pickListings(pool, slug, 3);
+const more = service
+  ? { href: `/services/${service.slug}`, text: `See all ${pool.length} companies` }
+  : key
+    ? { href: '/services', text: 'Find an electrician by service' }
+    : { href: '/residential-electrician-phoenix', text: `See all ${pool.length} residential electricians` };
+---
+
+{picks.length > 0 && (
+  <section class='mt-14' aria-labelledby='guide-listings'>
+    <h2 id='guide-listings' class='font-display text-2xl font-semibold tracking-tight sm:text-3xl'>
+      {work ? `Electricians who advertise ${work}` : 'Licensed residential electricians to call'}
+    </h2>
+    <p class='mt-3 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+      {`${picks.length} of the ${pool.length} we list, not ranked. `}
+      {work ? 'Each one advertises this work on its own website. ' : 'Each one has a residential license number on file with us. '}
+      Calls ring the company directly.
+    </p>
+    <ol class='mt-2'>
+      {picks.map((company) => <ListingRow company={company} />)}
+    </ol>
+    <a href={more.href} class='btn-ghost mt-6'>{more.text} →</a>
+  </section>
+)}

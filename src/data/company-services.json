@@ -1,0 +1,1048 @@
+{
+ "checked": "2026-12-28",
+ "companies": {
+  "00ld5xjmdsog9r3": {
+   "services": {
+    "ev-charger": "https://www.thundervalleyelectric.com",
+    "panel-upgrade": "https://www.thundervalleyelectric.com",
+    "pool-spa": "https://www.thundervalleyelectric.com",
+    "landscape-lighting": "https://www.thundervalleyelectric.com/residential-lighting",
+    "ceiling-fan": "https://www.thundervalleyelectric.com",
+    "troubleshooting": "https://www.thundervalleyelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.thundervalleyelectric.com",
+    "Scottsdale": "https://www.thundervalleyelectric.com",
+    "Mesa": "https://www.thundervalleyelectric.com",
+    "Tempe": "https://www.thundervalleyelectric.com",
+    "Chandler": "https://www.thundervalleyelectric.com",
+    "Gilbert": "https://www.thundervalleyelectric.com",
+    "Glendale": "https://www.thundervalleyelectric.com",
+    "Peoria": "https://www.thundervalleyelectric.com",
+    "Surprise": "https://www.thundervalleyelectric.com",
+    "Goodyear": "https://www.thundervalleyelectric.com",
+    "Avondale": "https://www.thundervalleyelectric.com",
+    "Queen Creek": "https://www.thundervalleyelectric.com",
+    "San Tan Valley": "https://www.thundervalleyelectric.com",
+    "Paradise Valley": "https://www.thundervalleyelectric.com",
+    "Sun City": "https://www.thundervalleyelectric.com",
+    "Ahwatukee": "https://www.thundervalleyelectric.com"
+   }
+  },
+  "03egn9fp5osh33n": {
+   "services": {
+    "ev-charger": "https://www.simpleelectricaz.com",
+    "panel-upgrade": "https://www.simpleelectricaz.com",
+    "landscape-lighting": "https://www.simpleelectricaz.com",
+    "ceiling-fan": "https://www.simpleelectricaz.com",
+    "troubleshooting": "https://www.simpleelectricaz.com/our-services/electrical-panels",
+    "commercial": "https://www.simpleelectricaz.com"
+   },
+   "areas": {}
+  },
+  "0d5jmol5kdkjumn": {
+   "services": {
+    "panel-upgrade": "https://princeelectric.net",
+    "pool-spa": "https://princeelectric.net",
+    "landscape-lighting": "https://princeelectric.net",
+    "ceiling-fan": "https://princeelectric.net",
+    "emergency": "https://princeelectric.net",
+    "commercial": "https://princeelectric.net"
+   },
+   "areas": {}
+  },
+  "14vmanra6uclfi2": {
+   "services": {
+    "ev-charger": "https://czrelectric.com",
+    "panel-upgrade": "https://czrelectric.com",
+    "ceiling-fan": "https://czrelectric.com",
+    "troubleshooting": "https://czrelectric.com"
+   },
+   "areas": {
+    "Scottsdale": "https://czrelectric.com",
+    "Mesa": "https://czrelectric.com",
+    "Tempe": "https://czrelectric.com",
+    "Chandler": "https://czrelectric.com",
+    "Gilbert": "https://czrelectric.com",
+    "Queen Creek": "https://czrelectric.com",
+    "San Tan Valley": "https://czrelectric.com",
+    "Apache Junction": "https://czrelectric.com"
+   }
+  },
+  "1frae2if3gtusd3": {
+   "services": {
+    "ev-charger": "https://www.apolloelectricaz.com",
+    "panel-upgrade": "https://www.apolloelectricaz.com",
+    "generator": "https://www.apolloelectricaz.com/residential-electrician",
+    "surge-protection": "https://www.apolloelectricaz.com",
+    "pool-spa": "https://www.apolloelectricaz.com",
+    "landscape-lighting": "https://www.apolloelectricaz.com",
+    "ceiling-fan": "https://www.apolloelectricaz.com",
+    "rewiring": "https://www.apolloelectricaz.com",
+    "troubleshooting": "https://www.apolloelectricaz.com",
+    "commercial": "https://www.apolloelectricaz.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.apolloelectricaz.com",
+    "Scottsdale": "https://www.apolloelectricaz.com",
+    "Mesa": "https://www.apolloelectricaz.com",
+    "Tempe": "https://www.apolloelectricaz.com",
+    "Chandler": "https://www.apolloelectricaz.com",
+    "Gilbert": "https://www.apolloelectricaz.com",
+    "Paradise Valley": "https://www.apolloelectricaz.com"
+   }
+  },
+  "2he557m6swnqjm2": {
+   "services": {
+    "ev-charger": "https://www.jenthebuilderelectric.com",
+    "panel-upgrade": "https://www.jenthebuilderelectric.com",
+    "landscape-lighting": "https://www.jenthebuilderelectric.com",
+    "rewiring": "https://www.jenthebuilderelectric.com",
+    "troubleshooting": "https://www.jenthebuilderelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.jenthebuilderelectric.com",
+    "Scottsdale": "https://www.jenthebuilderelectric.com",
+    "Cave Creek": "https://www.jenthebuilderelectric.com",
+    "Paradise Valley": "https://www.jenthebuilderelectric.com"
+   }
+  },
+  "2surnce7ima5706": {
+   "services": {
+    "panel-upgrade": "https://gorsuchelectric.com",
+    "troubleshooting": "https://gorsuchelectric.com",
+    "commercial": "https://gorsuchelectric.com"
+   },
+   "areas": {}
+  },
+  "3j3arqizj1mkxds": {
+   "services": {
+    "ev-charger": "https://rabagoelectric.com/services/",
+    "panel-upgrade": "https://rabagoelectric.com",
+    "surge-protection": "https://rabagoelectric.com/about/",
+    "ceiling-fan": "https://rabagoelectric.com/about/",
+    "rewiring": "https://rabagoelectric.com/about/",
+    "troubleshooting": "https://rabagoelectric.com",
+    "commercial": "https://rabagoelectric.com"
+   },
+   "areas": {}
+  },
+  "3tv9x6yx8wk0gbb": {
+   "services": {
+    "generator": "https://englandelectricaz.com",
+    "landscape-lighting": "https://englandelectricaz.com"
+   },
+   "areas": {}
+  },
+  "46vq8jszp6k1hqh": {
+   "services": {
+    "ev-charger": "https://shawkeselectric.com",
+    "panel-upgrade": "https://shawkeselectric.com",
+    "surge-protection": "https://shawkeselectric.com/services/",
+    "pool-spa": "https://shawkeselectric.com",
+    "ceiling-fan": "https://shawkeselectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://shawkeselectric.com",
+    "Scottsdale": "https://shawkeselectric.com",
+    "Mesa": "https://shawkeselectric.com",
+    "Chandler": "https://shawkeselectric.com",
+    "Gilbert": "https://shawkeselectric.com",
+    "Queen Creek": "https://shawkeselectric.com",
+    "Ahwatukee": "https://shawkeselectric.com",
+    "Apache Junction": "https://shawkeselectric.com"
+   }
+  },
+  "4heztdhcc87q08d": {
+   "services": {
+    "panel-upgrade": "https://shockyelectric.deco-apparel.com/page/main-electrical-panel",
+    "pool-spa": "https://shockyelectric.deco-apparel.com",
+    "landscape-lighting": "https://shockyelectric.deco-apparel.com",
+    "ceiling-fan": "https://shockyelectric.deco-apparel.com",
+    "rewiring": "https://shockyelectric.deco-apparel.com",
+    "troubleshooting": "https://shockyelectric.deco-apparel.com/page/commercial-and-residential",
+    "emergency": "https://shockyelectric.deco-apparel.com/page/commercial-and-residential",
+    "commercial": "https://shockyelectric.deco-apparel.com"
+   },
+   "areas": {
+    "Phoenix": "https://shockyelectric.deco-apparel.com",
+    "Scottsdale": "https://shockyelectric.deco-apparel.com",
+    "Mesa": "https://shockyelectric.deco-apparel.com",
+    "Tempe": "https://shockyelectric.deco-apparel.com",
+    "Gilbert": "https://shockyelectric.deco-apparel.com",
+    "Glendale": "https://shockyelectric.deco-apparel.com",
+    "Peoria": "https://shockyelectric.deco-apparel.com",
+    "Queen Creek": "https://shockyelectric.deco-apparel.com",
+    "Cave Creek": "https://shockyelectric.deco-apparel.com",
+    "Fountain Hills": "https://shockyelectric.deco-apparel.com",
+    "Paradise Valley": "https://shockyelectric.deco-apparel.com",
+    "Ahwatukee": "https://shockyelectric.deco-apparel.com"
+   }
+  },
+  "4ln7ot7pfveptz8": {
+   "services": {
+    "ev-charger": "https://deltahomeservices.com",
+    "panel-upgrade": "https://deltahomeservices.com",
+    "surge-protection": "https://deltahomeservices.com/electrical-services/",
+    "ceiling-fan": "https://deltahomeservices.com/electrical-services/",
+    "rewiring": "https://deltahomeservices.com/electrical-services/",
+    "troubleshooting": "https://deltahomeservices.com"
+   },
+   "areas": {
+    "Phoenix": "https://deltahomeservices.com",
+    "Scottsdale": "https://deltahomeservices.com",
+    "Mesa": "https://deltahomeservices.com",
+    "Tempe": "https://deltahomeservices.com",
+    "Chandler": "https://deltahomeservices.com",
+    "Gilbert": "https://deltahomeservices.com",
+    "Glendale": "https://deltahomeservices.com",
+    "Peoria": "https://deltahomeservices.com",
+    "Surprise": "https://deltahomeservices.com",
+    "Goodyear": "https://deltahomeservices.com",
+    "Avondale": "https://deltahomeservices.com",
+    "Buckeye": "https://deltahomeservices.com",
+    "Queen Creek": "https://deltahomeservices.com",
+    "Cave Creek": "https://deltahomeservices.com",
+    "Paradise Valley": "https://deltahomeservices.com",
+    "Sun City": "https://deltahomeservices.com",
+    "Litchfield Park": "https://deltahomeservices.com",
+    "Apache Junction": "https://deltahomeservices.com"
+   }
+  },
+  "4lp56ajyqm3ptbc": {
+   "services": {
+    "ev-charger": "https://www.coreelectricaz.com",
+    "panel-upgrade": "https://www.coreelectricaz.com/circuit-breakers-residential/",
+    "generator": "https://www.coreelectricaz.com/other-electrical-services-residential/",
+    "surge-protection": "https://www.coreelectricaz.com/circuit-breakers-residential/",
+    "landscape-lighting": "https://www.coreelectricaz.com/lighting-residential/",
+    "rewiring": "https://www.coreelectricaz.com/new-construction-remodels-residential/",
+    "troubleshooting": "https://www.coreelectricaz.com/circuit-breakers-residential/",
+    "commercial": "https://www.coreelectricaz.com"
+   },
+   "areas": {}
+  },
+  "4mui7y4txfgicy6": {
+   "services": {
+    "panel-upgrade": "https://superiorelectricllc.com",
+    "generator": "https://superiorelectricllc.com",
+    "rewiring": "https://superiorelectricllc.com/services/",
+    "troubleshooting": "https://superiorelectricllc.com",
+    "emergency": "https://superiorelectricllc.com",
+    "commercial": "https://superiorelectricllc.com"
+   },
+   "areas": {
+    "Phoenix": "https://superiorelectricllc.com",
+    "Scottsdale": "https://superiorelectricllc.com",
+    "Mesa": "https://superiorelectricllc.com",
+    "Tempe": "https://superiorelectricllc.com",
+    "Chandler": "https://superiorelectricllc.com",
+    "Glendale": "https://superiorelectricllc.com",
+    "Peoria": "https://superiorelectricllc.com",
+    "Surprise": "https://superiorelectricllc.com",
+    "Goodyear": "https://superiorelectricllc.com",
+    "Buckeye": "https://superiorelectricllc.com",
+    "Queen Creek": "https://superiorelectricllc.com",
+    "San Tan Valley": "https://superiorelectricllc.com",
+    "Cave Creek": "https://superiorelectricllc.com",
+    "Fountain Hills": "https://superiorelectricllc.com",
+    "Apache Junction": "https://superiorelectricllc.com"
+   }
+  },
+  "5eb720qse7ht9ni": {
+   "services": {
+    "generator": "https://dpelectric.com/service/special-projects-division/",
+    "commercial": "https://dpelectric.com"
+   },
+   "areas": {}
+  },
+  "5k2shhy62m41qm8": {
+   "services": {
+    "ev-charger": "https://whitebrotherselectric.com",
+    "panel-upgrade": "https://whitebrotherselectric.com",
+    "generator": "https://whitebrotherselectric.com/services/commercial-electrician/",
+    "pool-spa": "https://whitebrotherselectric.com",
+    "landscape-lighting": "https://whitebrotherselectric.com/services/led-lighting/",
+    "ceiling-fan": "https://whitebrotherselectric.com",
+    "rewiring": "https://whitebrotherselectric.com",
+    "troubleshooting": "https://whitebrotherselectric.com",
+    "emergency": "https://whitebrotherselectric.com",
+    "commercial": "https://whitebrotherselectric.com"
+   },
+   "areas": {}
+  },
+  "79af4anvz7r6utn": {
+   "services": {
+    "ev-charger": "https://www.acostaelectric.com",
+    "panel-upgrade": "https://www.acostaelectric.com",
+    "landscape-lighting": "https://www.acostaelectric.com",
+    "ceiling-fan": "https://www.acostaelectric.com",
+    "troubleshooting": "https://www.acostaelectric.com",
+    "commercial": "https://www.acostaelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.acostaelectric.com",
+    "Scottsdale": "https://www.acostaelectric.com",
+    "Glendale": "https://www.acostaelectric.com",
+    "Peoria": "https://www.acostaelectric.com",
+    "Surprise": "https://www.acostaelectric.com",
+    "Goodyear": "https://www.acostaelectric.com",
+    "Avondale": "https://www.acostaelectric.com",
+    "Cave Creek": "https://www.acostaelectric.com",
+    "Sun City": "https://www.acostaelectric.com"
+   }
+  },
+  "7z6ipd6qv2z1niv": {
+   "services": {
+    "ev-charger": "https://www.siloelectricaz.com",
+    "panel-upgrade": "https://www.siloelectricaz.com",
+    "pool-spa": "https://www.siloelectricaz.com"
+   },
+   "areas": {
+    "Scottsdale": "https://www.siloelectricaz.com",
+    "Mesa": "https://www.siloelectricaz.com",
+    "Tempe": "https://www.siloelectricaz.com",
+    "Chandler": "https://www.siloelectricaz.com",
+    "Gilbert": "https://www.siloelectricaz.com",
+    "Queen Creek": "https://www.siloelectricaz.com"
+   }
+  },
+  "871xf9gv79azn6c": {
+   "services": {},
+   "areas": {
+    "Phoenix": "https://sunnyenergyrx.com",
+    "Scottsdale": "https://sunnyenergyrx.com",
+    "Mesa": "https://sunnyenergyrx.com",
+    "Tempe": "https://sunnyenergyrx.com",
+    "Chandler": "https://sunnyenergyrx.com",
+    "Gilbert": "https://sunnyenergyrx.com",
+    "Glendale": "https://sunnyenergyrx.com/service-areas",
+    "Peoria": "https://sunnyenergyrx.com/service-areas",
+    "Surprise": "https://sunnyenergyrx.com/service-areas",
+    "Goodyear": "https://sunnyenergyrx.com/service-areas",
+    "Avondale": "https://sunnyenergyrx.com/service-areas",
+    "Buckeye": "https://sunnyenergyrx.com/service-areas",
+    "Queen Creek": "https://sunnyenergyrx.com/service-areas",
+    "San Tan Valley": "https://sunnyenergyrx.com/service-areas",
+    "Cave Creek": "https://sunnyenergyrx.com/service-areas",
+    "Fountain Hills": "https://sunnyenergyrx.com/service-areas",
+    "Sun City": "https://sunnyenergyrx.com/service-areas",
+    "Litchfield Park": "https://sunnyenergyrx.com/service-areas",
+    "Apache Junction": "https://sunnyenergyrx.com/service-areas"
+   }
+  },
+  "88b4rn9us120rgo": {
+   "services": {
+    "ev-charger": "https://americanelectricsolutions.com",
+    "panel-upgrade": "https://americanelectricsolutions.com",
+    "rewiring": "https://americanelectricsolutions.com",
+    "troubleshooting": "https://americanelectricsolutions.com",
+    "commercial": "https://americanelectricsolutions.com"
+   },
+   "areas": {}
+  },
+  "8bbd95hunbsqgpj": {
+   "services": {
+    "emergency": "https://pceaz.com",
+    "commercial": "https://pceaz.com"
+   },
+   "areas": {}
+  },
+  "8hg59qtigjwq0h6": {
+   "services": {
+    "panel-upgrade": "https://jesscoelectric.com/services/",
+    "commercial": "https://jesscoelectric.com/services/"
+   },
+   "areas": {}
+  },
+  "8pg8yk307azgojz": {
+   "services": {
+    "commercial": "https://tiltonelectric.com"
+   },
+   "areas": {}
+  },
+  "9w4v9qxecjrlo1h": {
+   "services": {
+    "panel-upgrade": "https://www.independentelectricaz.com",
+    "surge-protection": "https://www.independentelectricaz.com"
+   },
+   "areas": {}
+  },
+  "asuznp56xm6zqou": {
+   "services": {
+    "commercial": "https://laffertydevelopment.com"
+   },
+   "areas": {}
+  },
+  "bfkpcdaltax4d7n": {
+   "services": {
+    "pool-spa": "https://hagartyelec.com",
+    "commercial": "https://hagartyelec.com"
+   },
+   "areas": {}
+  },
+  "bqwve1quj3saug6": {
+   "services": {
+    "ev-charger": "https://barbagalloelectric.com",
+    "panel-upgrade": "https://barbagalloelectric.com",
+    "generator": "https://barbagalloelectric.com/residentialservice",
+    "pool-spa": "https://barbagalloelectric.com",
+    "rewiring": "https://barbagalloelectric.com",
+    "troubleshooting": "https://barbagalloelectric.com",
+    "emergency": "https://barbagalloelectric.com",
+    "commercial": "https://barbagalloelectric.com"
+   },
+   "areas": {}
+  },
+  "burev37bj553je5": {
+   "services": {
+    "panel-upgrade": "https://kortmaninc.com/schedule-service/",
+    "troubleshooting": "https://kortmaninc.com/schedule-service/",
+    "emergency": "https://kortmaninc.com",
+    "commercial": "https://kortmaninc.com/services/electrical-construction-division/"
+   },
+   "areas": {}
+  },
+  "djfahr2kudhdoaq": {
+   "services": {
+    "commercial": "https://greaterphoenixelectric.com"
+   },
+   "areas": {}
+  },
+  "drpq69r6h0me2jt": {
+   "services": {
+    "ev-charger": "https://www.shamrockelectricaz.com",
+    "panel-upgrade": "https://www.shamrockelectricaz.com",
+    "surge-protection": "https://www.shamrockelectricaz.com/does-your-electrical-panel-need-service",
+    "ceiling-fan": "https://www.shamrockelectricaz.com",
+    "rewiring": "https://www.shamrockelectricaz.com",
+    "troubleshooting": "https://www.shamrockelectricaz.com",
+    "emergency": "https://www.shamrockelectricaz.com",
+    "commercial": "https://www.shamrockelectricaz.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.shamrockelectricaz.com",
+    "Scottsdale": "https://www.shamrockelectricaz.com",
+    "Mesa": "https://www.shamrockelectricaz.com",
+    "Tempe": "https://www.shamrockelectricaz.com",
+    "Chandler": "https://www.shamrockelectricaz.com",
+    "Gilbert": "https://www.shamrockelectricaz.com",
+    "Glendale": "https://www.shamrockelectricaz.com/service-area",
+    "Peoria": "https://www.shamrockelectricaz.com/service-area",
+    "Queen Creek": "https://www.shamrockelectricaz.com",
+    "San Tan Valley": "https://www.shamrockelectricaz.com",
+    "Fountain Hills": "https://www.shamrockelectricaz.com",
+    "Paradise Valley": "https://www.shamrockelectricaz.com",
+    "Ahwatukee": "https://www.shamrockelectricaz.com",
+    "Apache Junction": "https://www.shamrockelectricaz.com"
+   }
+  },
+  "dshhhg4omsx3u9g": {
+   "services": {
+    "generator": "https://aet-az.com",
+    "troubleshooting": "https://aet-az.com/services/metering-equipment-services/",
+    "commercial": "https://aet-az.com"
+   },
+   "areas": {}
+  },
+  "ei652nfjv0ap8cg": {
+   "services": {
+    "ev-charger": "https://www.energiaservicegroup.com/residential-electrical",
+    "panel-upgrade": "https://www.energiaservicegroup.com",
+    "troubleshooting": "https://www.energiaservicegroup.com/services-overview"
+   },
+   "areas": {}
+  },
+  "f6zdj6dqxsnjueo": {
+   "services": {
+    "ev-charger": "https://georgebrazilplumbingelectrical.com",
+    "panel-upgrade": "https://georgebrazilplumbingelectrical.com",
+    "generator": "https://georgebrazilplumbingelectrical.com",
+    "surge-protection": "https://georgebrazilplumbingelectrical.com",
+    "ceiling-fan": "https://georgebrazilplumbingelectrical.com",
+    "rewiring": "https://georgebrazilplumbingelectrical.com/about-us/",
+    "troubleshooting": "https://georgebrazilplumbingelectrical.com",
+    "emergency": "https://georgebrazilplumbingelectrical.com",
+    "commercial": "https://georgebrazilplumbingelectrical.com"
+   },
+   "areas": {
+    "Phoenix": "https://georgebrazilplumbingelectrical.com",
+    "Scottsdale": "https://georgebrazilplumbingelectrical.com",
+    "Mesa": "https://georgebrazilplumbingelectrical.com",
+    "Tempe": "https://georgebrazilplumbingelectrical.com",
+    "Chandler": "https://georgebrazilplumbingelectrical.com",
+    "Gilbert": "https://georgebrazilplumbingelectrical.com",
+    "Glendale": "https://georgebrazilplumbingelectrical.com",
+    "Peoria": "https://georgebrazilplumbingelectrical.com",
+    "Surprise": "https://georgebrazilplumbingelectrical.com",
+    "Goodyear": "https://georgebrazilplumbingelectrical.com",
+    "Avondale": "https://georgebrazilplumbingelectrical.com",
+    "Buckeye": "https://georgebrazilplumbingelectrical.com",
+    "Queen Creek": "https://georgebrazilplumbingelectrical.com",
+    "San Tan Valley": "https://georgebrazilplumbingelectrical.com",
+    "Cave Creek": "https://georgebrazilplumbingelectrical.com",
+    "Fountain Hills": "https://georgebrazilplumbingelectrical.com",
+    "Paradise Valley": "https://georgebrazilplumbingelectrical.com",
+    "Sun City": "https://georgebrazilplumbingelectrical.com",
+    "Litchfield Park": "https://georgebrazilplumbingelectrical.com",
+    "Ahwatukee": "https://georgebrazilplumbingelectrical.com/plumbing-services/",
+    "Apache Junction": "https://georgebrazilplumbingelectrical.com"
+   }
+  },
+  "ftslw3724zyxo1f": {
+   "services": {
+    "panel-upgrade": "https://www.arelectricaz.com",
+    "ceiling-fan": "https://www.arelectricaz.com",
+    "rewiring": "https://www.arelectricaz.com"
+   },
+   "areas": {}
+  },
+  "g5mm413l32o11po": {
+   "services": {
+    "ev-charger": "https://4kingselectric.com",
+    "panel-upgrade": "https://4kingselectric.com",
+    "surge-protection": "https://4kingselectric.com/services/",
+    "pool-spa": "https://4kingselectric.com/services/",
+    "landscape-lighting": "https://4kingselectric.com/services/",
+    "ceiling-fan": "https://4kingselectric.com",
+    "rewiring": "https://4kingselectric.com",
+    "troubleshooting": "https://4kingselectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://4kingselectric.com",
+    "Scottsdale": "https://4kingselectric.com",
+    "Glendale": "https://4kingselectric.com",
+    "Peoria": "https://4kingselectric.com",
+    "Surprise": "https://4kingselectric.com",
+    "Goodyear": "https://4kingselectric.com",
+    "Avondale": "https://4kingselectric.com",
+    "Buckeye": "https://4kingselectric.com",
+    "Cave Creek": "https://4kingselectric.com",
+    "Sun City": "https://4kingselectric.com",
+    "Litchfield Park": "https://4kingselectric.com"
+   }
+  },
+  "hef2ltshpcvz362": {
+   "services": {
+    "ev-charger": "https://www.woodyselectrical.com/services",
+    "panel-upgrade": "https://www.woodyselectrical.com",
+    "pool-spa": "https://www.woodyselectrical.com/services",
+    "landscape-lighting": "https://www.woodyselectrical.com/services",
+    "ceiling-fan": "https://www.woodyselectrical.com/services",
+    "rewiring": "https://www.woodyselectrical.com",
+    "troubleshooting": "https://www.woodyselectrical.com"
+   },
+   "areas": {}
+  },
+  "ia2pq073oehqmar": {
+   "services": {
+    "ev-charger": "https://lookelectric.com",
+    "panel-upgrade": "https://lookelectric.com",
+    "pool-spa": "https://lookelectric.com/electrical-services-in-maricopa-county-az/",
+    "ceiling-fan": "https://lookelectric.com/electrical-services-in-maricopa-county-az/",
+    "rewiring": "https://lookelectric.com",
+    "troubleshooting": "https://lookelectric.com",
+    "emergency": "https://lookelectric.com",
+    "commercial": "https://lookelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://lookelectric.com",
+    "Scottsdale": "https://lookelectric.com",
+    "Mesa": "https://lookelectric.com",
+    "Tempe": "https://lookelectric.com",
+    "Chandler": "https://lookelectric.com",
+    "Gilbert": "https://lookelectric.com",
+    "Paradise Valley": "https://lookelectric.com"
+   }
+  },
+  "ib5hgwavc7b5ypp": {
+   "services": {
+    "panel-upgrade": "https://adamelectricaz.com/services",
+    "generator": "https://adamelectricaz.com/services",
+    "surge-protection": "https://adamelectricaz.com/services",
+    "ceiling-fan": "https://adamelectricaz.com/services",
+    "rewiring": "https://adamelectricaz.com/services",
+    "troubleshooting": "https://adamelectricaz.com/services",
+    "commercial": "https://adamelectricaz.com"
+   },
+   "areas": {}
+  },
+  "j4zhppkisz88l1r": {
+   "services": {
+    "ev-charger": "https://luxelectricaz.com",
+    "landscape-lighting": "https://luxelectricaz.com",
+    "troubleshooting": "https://luxelectricaz.com"
+   },
+   "areas": {}
+  },
+  "jzqkzo3hqlgqlx9": {
+   "services": {
+    "panel-upgrade": "https://noirelectric.com",
+    "pool-spa": "https://noirelectric.com/electrical-services.php",
+    "landscape-lighting": "https://noirelectric.com",
+    "troubleshooting": "https://noirelectric.com",
+    "commercial": "https://noirelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://noirelectric.com",
+    "Mesa": "https://noirelectric.com",
+    "Glendale": "https://noirelectric.com",
+    "Queen Creek": "https://noirelectric.com"
+   }
+  },
+  "lt6suxqe4x0vdw8": {
+   "services": {
+    "ev-charger": "https://www.sparkproelectric.com",
+    "panel-upgrade": "https://www.sparkproelectric.com",
+    "landscape-lighting": "https://www.sparkproelectric.com",
+    "ceiling-fan": "https://www.sparkproelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.sparkproelectric.com",
+    "Scottsdale": "https://www.sparkproelectric.com",
+    "Tempe": "https://www.sparkproelectric.com",
+    "Glendale": "https://www.sparkproelectric.com",
+    "Peoria": "https://www.sparkproelectric.com",
+    "Surprise": "https://www.sparkproelectric.com",
+    "Goodyear": "https://www.sparkproelectric.com"
+   }
+  },
+  "lthmkxl1f5yk08f": {
+   "services": {
+    "ev-charger": "https://azdcelectric.com",
+    "panel-upgrade": "https://azdcelectric.com",
+    "generator": "https://azdcelectric.com",
+    "pool-spa": "https://azdcelectric.com",
+    "landscape-lighting": "https://azdcelectric.com",
+    "ceiling-fan": "https://azdcelectric.com",
+    "rewiring": "https://azdcelectric.com",
+    "troubleshooting": "https://azdcelectric.com",
+    "emergency": "https://azdcelectric.com",
+    "commercial": "https://azdcelectric.com"
+   },
+   "areas": {
+    "Phoenix": "https://azdcelectric.com",
+    "Scottsdale": "https://azdcelectric.com",
+    "Mesa": "https://azdcelectric.com",
+    "Tempe": "https://azdcelectric.com",
+    "Chandler": "https://azdcelectric.com",
+    "Gilbert": "https://azdcelectric.com",
+    "Glendale": "https://azdcelectric.com",
+    "Peoria": "https://azdcelectric.com",
+    "Surprise": "https://azdcelectric.com",
+    "Goodyear": "https://azdcelectric.com",
+    "Avondale": "https://azdcelectric.com",
+    "Queen Creek": "https://azdcelectric.com",
+    "San Tan Valley": "https://azdcelectric.com",
+    "Cave Creek": "https://azdcelectric.com",
+    "Fountain Hills": "https://azdcelectric.com",
+    "Paradise Valley": "https://azdcelectric.com",
+    "Sun City": "https://azdcelectric.com",
+    "Ahwatukee": "https://azdcelectric.com"
+   }
+  },
+  "m7hx5tore3y21mr": {
+   "services": {
+    "troubleshooting": "https://sellersandsons.com/about/",
+    "commercial": "https://sellersandsons.com"
+   },
+   "areas": {}
+  },
+  "no1y4yn824qbocb": {
+   "services": {
+    "ev-charger": "https://www.gideonservicecompany.com/",
+    "panel-upgrade": "https://www.gideonservicecompany.com/",
+    "surge-protection": "https://www.gideonservicecompany.com/",
+    "pool-spa": "https://www.gideonservicecompany.com/",
+    "landscape-lighting": "https://www.gideonservicecompany.com/",
+    "ceiling-fan": "https://www.gideonservicecompany.com/",
+    "rewiring": "https://www.gideonservicecompany.com/",
+    "troubleshooting": "https://www.gideonservicecompany.com/",
+    "emergency": "https://www.gideonservicecompany.com/",
+    "commercial": "https://www.gideonservicecompany.com/"
+   },
+   "areas": {
+    "Phoenix": "https://www.gideonservicecompany.com/",
+    "Scottsdale": "https://www.gideonservicecompany.com/",
+    "Mesa": "https://www.gideonservicecompany.com/",
+    "Tempe": "https://www.gideonservicecompany.com/",
+    "Chandler": "https://www.gideonservicecompany.com/",
+    "Gilbert": "https://www.gideonservicecompany.com/",
+    "Glendale": "https://www.gideonservicecompany.com/",
+    "Peoria": "https://www.gideonservicecompany.com/",
+    "Surprise": "https://www.gideonservicecompany.com/",
+    "Goodyear": "https://www.gideonservicecompany.com/",
+    "Avondale": "https://www.gideonservicecompany.com/",
+    "Buckeye": "https://www.gideonservicecompany.com/",
+    "Cave Creek": "https://www.gideonservicecompany.com/",
+    "Paradise Valley": "https://www.gideonservicecompany.com/",
+    "Sun City": "https://www.gideonservicecompany.com/",
+    "Litchfield Park": "https://www.gideonservicecompany.com/",
+    "Ahwatukee": "https://www.gideonservicecompany.com/about-us/"
+   }
+  },
+  "ofpktt6pi3n09h4": {
+   "services": {
+    "ev-charger": "https://mrfriedmanselectric.com",
+    "panel-upgrade": "https://mrfriedmanselectric.com",
+    "generator": "https://mrfriedmanselectric.com",
+    "surge-protection": "https://mrfriedmanselectric.com",
+    "pool-spa": "https://mrfriedmanselectric.com/services/",
+    "ceiling-fan": "https://mrfriedmanselectric.com/services/",
+    "rewiring": "https://mrfriedmanselectric.com",
+    "troubleshooting": "https://mrfriedmanselectric.com",
+    "emergency": "https://mrfriedmanselectric.com/services/"
+   },
+   "areas": {
+    "Phoenix": "https://mrfriedmanselectric.com",
+    "Scottsdale": "https://mrfriedmanselectric.com",
+    "Mesa": "https://mrfriedmanselectric.com",
+    "Tempe": "https://mrfriedmanselectric.com",
+    "Chandler": "https://mrfriedmanselectric.com",
+    "Gilbert": "https://mrfriedmanselectric.com",
+    "Queen Creek": "https://mrfriedmanselectric.com"
+   }
+  },
+  "pag9e0mmxycbtza": {
+   "services": {
+    "ev-charger": "https://www.swainelectric.com",
+    "commercial": "https://www.swainelectric.com"
+   },
+   "areas": {}
+  },
+  "pgp859pt16ms7o6": {
+   "services": {
+    "ev-charger": "https://brightonev.com",
+    "panel-upgrade": "https://brightonev.com",
+    "generator": "https://brightonev.com",
+    "surge-protection": "https://brightonev.com",
+    "pool-spa": "https://brightonev.com",
+    "landscape-lighting": "https://brightonev.com",
+    "rewiring": "https://brightonev.com/services/residential-electrical-services/",
+    "troubleshooting": "https://brightonev.com",
+    "commercial": "https://brightonev.com"
+   },
+   "areas": {
+    "Phoenix": "https://brightonev.com",
+    "Scottsdale": "https://brightonev.com",
+    "Mesa": "https://brightonev.com",
+    "Tempe": "https://brightonev.com",
+    "Chandler": "https://brightonev.com",
+    "Gilbert": "https://brightonev.com",
+    "Queen Creek": "https://brightonev.com",
+    "San Tan Valley": "https://brightonev.com",
+    "Paradise Valley": "https://brightonev.com",
+    "Apache Junction": "https://brightonev.com"
+   }
+  },
+  "phn5rl7fgt3xfue": {
+   "services": {
+    "panel-upgrade": "https://azwatts.com/services",
+    "generator": "https://azwatts.com/services",
+    "surge-protection": "https://azwatts.com/services",
+    "ceiling-fan": "https://azwatts.com/services",
+    "rewiring": "https://azwatts.com/services",
+    "troubleshooting": "https://azwatts.com",
+    "commercial": "https://azwatts.com"
+   },
+   "areas": {}
+  },
+  "r6eamnksbthf6px": {
+   "services": {
+    "landscape-lighting": "https://www.jdtmultitechservice.com",
+    "troubleshooting": "https://www.jdtmultitechservice.com",
+    "commercial": "https://www.jdtmultitechservice.com"
+   },
+   "areas": {}
+  },
+  "r9qegr7ty9mli22": {
+   "services": {
+    "ev-charger": "https://ereksonelectric.com",
+    "panel-upgrade": "https://ereksonelectric.com",
+    "surge-protection": "https://ereksonelectric.com",
+    "landscape-lighting": "https://ereksonelectric.com",
+    "ceiling-fan": "https://ereksonelectric.com/services/",
+    "rewiring": "https://ereksonelectric.com"
+   },
+   "areas": {}
+  },
+  "re42s1qglxif8am": {
+   "services": {
+    "ev-charger": "https://valleytechelectric.net",
+    "panel-upgrade": "https://valleytechelectric.net",
+    "surge-protection": "https://valleytechelectric.net",
+    "troubleshooting": "https://valleytechelectric.net",
+    "commercial": "https://valleytechelectric.net"
+   },
+   "areas": {
+    "Peoria": "https://valleytechelectric.net",
+    "Surprise": "https://valleytechelectric.net",
+    "Goodyear": "https://valleytechelectric.net",
+    "Avondale": "https://valleytechelectric.net",
+    "Buckeye": "https://valleytechelectric.net",
+    "Litchfield Park": "https://valleytechelectric.net"
+   }
+  },
+  "s4ysx7ztyywue4m": {
+   "services": {
+    "panel-upgrade": "https://raptorelectric.com",
+    "generator": "https://raptorelectric.com",
+    "pool-spa": "https://raptorelectric.com",
+    "landscape-lighting": "https://raptorelectric.com",
+    "ceiling-fan": "https://raptorelectric.com",
+    "troubleshooting": "https://raptorelectric.com",
+    "commercial": "https://raptorelectric.com"
+   },
+   "areas": {}
+  },
+  "s80ij4f5abb260r": {
+   "services": {
+    "ev-charger": "https://clselectriccorporation.com",
+    "commercial": "https://clselectriccorporation.com"
+   },
+   "areas": {}
+  },
+  "s99eg8jzwqz5l88": {
+   "services": {
+    "panel-upgrade": "https://kerelectric.com/commercial/",
+    "troubleshooting": "https://kerelectric.com/commercial/",
+    "commercial": "https://kerelectric.com"
+   },
+   "areas": {}
+  },
+  "sfq48l4fv05z9gl": {
+   "services": {
+    "ev-charger": "https://www.rdselectric.com/residential-electric/",
+    "panel-upgrade": "https://www.rdselectric.com/commercial-electric/",
+    "surge-protection": "https://www.rdselectric.com/commercial-electric/",
+    "ceiling-fan": "https://www.rdselectric.com/solar-energy/",
+    "troubleshooting": "https://www.rdselectric.com",
+    "emergency": "https://www.rdselectric.com",
+    "commercial": "https://www.rdselectric.com"
+   },
+   "areas": {}
+  },
+  "t3q2mb7hhdwpqdh": {
+   "services": {
+    "ev-charger": "https://eliteelectricaz.com",
+    "panel-upgrade": "https://eliteelectricaz.com",
+    "landscape-lighting": "https://eliteelectricaz.com",
+    "ceiling-fan": "https://eliteelectricaz.com",
+    "rewiring": "https://eliteelectricaz.com",
+    "troubleshooting": "https://eliteelectricaz.com"
+   },
+   "areas": {}
+  },
+  "t3q6vwk8difwhus": {
+   "services": {
+    "ev-charger": "https://www.phoenixelectricianstoday.com",
+    "panel-upgrade": "https://www.phoenixelectricianstoday.com",
+    "generator": "https://www.phoenixelectricianstoday.com",
+    "surge-protection": "https://www.phoenixelectricianstoday.com",
+    "pool-spa": "https://www.phoenixelectricianstoday.com",
+    "landscape-lighting": "https://www.phoenixelectricianstoday.com/about-us",
+    "ceiling-fan": "https://www.phoenixelectricianstoday.com",
+    "rewiring": "https://www.phoenixelectricianstoday.com",
+    "troubleshooting": "https://www.phoenixelectricianstoday.com",
+    "emergency": "https://www.phoenixelectricianstoday.com",
+    "commercial": "https://www.phoenixelectricianstoday.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.phoenixelectricianstoday.com",
+    "Scottsdale": "https://www.phoenixelectricianstoday.com",
+    "Mesa": "https://www.phoenixelectricianstoday.com",
+    "Tempe": "https://www.phoenixelectricianstoday.com",
+    "Chandler": "https://www.phoenixelectricianstoday.com",
+    "Gilbert": "https://www.phoenixelectricianstoday.com",
+    "Glendale": "https://www.phoenixelectricianstoday.com",
+    "Peoria": "https://www.phoenixelectricianstoday.com",
+    "Surprise": "https://www.phoenixelectricianstoday.com",
+    "Goodyear": "https://www.phoenixelectricianstoday.com",
+    "Buckeye": "https://www.phoenixelectricianstoday.com",
+    "Cave Creek": "https://www.phoenixelectricianstoday.com",
+    "Fountain Hills": "https://www.phoenixelectricianstoday.com",
+    "Paradise Valley": "https://www.phoenixelectricianstoday.com",
+    "Sun City": "https://www.phoenixelectricianstoday.com",
+    "Litchfield Park": "https://www.phoenixelectricianstoday.com"
+   }
+  },
+  "trtg4i6r269uy3b": {
+   "services": {
+    "troubleshooting": "https://canyonstateelectric.com/about-us",
+    "commercial": "https://canyonstateelectric.com"
+   },
+   "areas": {}
+  },
+  "twab4gn2qh2v8ub": {
+   "services": {
+    "panel-upgrade": "https://warnerelectricservice.com",
+    "landscape-lighting": "https://warnerelectricservice.com",
+    "rewiring": "https://warnerelectricservice.com/services",
+    "troubleshooting": "https://warnerelectricservice.com",
+    "emergency": "https://warnerelectricservice.com",
+    "commercial": "https://warnerelectricservice.com"
+   },
+   "areas": {}
+  },
+  "unk85j8yxlsnk7u": {
+   "services": {
+    "ev-charger": "https://www.waltonelectric.tech",
+    "troubleshooting": "https://www.waltonelectric.tech/service-repair",
+    "commercial": "https://www.waltonelectric.tech"
+   },
+   "areas": {}
+  },
+  "uog6yy7wsah8qmy": {
+   "services": {
+    "ev-charger": "https://asquaredelectric.com",
+    "panel-upgrade": "https://asquaredelectric.com",
+    "surge-protection": "https://asquaredelectric.com/services-1",
+    "pool-spa": "https://asquaredelectric.com/services-1",
+    "landscape-lighting": "https://asquaredelectric.com",
+    "ceiling-fan": "https://asquaredelectric.com/services-1",
+    "troubleshooting": "https://asquaredelectric.com/services-1"
+   },
+   "areas": {}
+  },
+  "uoht2aw7ws48jfb": {
+   "services": {
+    "panel-upgrade": "https://deervalleyelectric.net/services"
+   },
+   "areas": {
+    "Phoenix": "https://deervalleyelectric.net/services",
+    "Glendale": "https://deervalleyelectric.net/services",
+    "Surprise": "https://deervalleyelectric.net/services",
+    "Goodyear": "https://deervalleyelectric.net/services",
+    "Buckeye": "https://deervalleyelectric.net/services"
+   }
+  },
+  "upt51liworylh24": {
+   "services": {
+    "troubleshooting": "https://tilmannelectric.com",
+    "commercial": "https://tilmannelectric.com"
+   },
+   "areas": {}
+  },
+  "vekvbrwhb88irav": {
+   "services": {
+    "ev-charger": "https://sparksbyrabbit.com",
+    "panel-upgrade": "https://sparksbyrabbit.com",
+    "surge-protection": "https://sparksbyrabbit.com/electrical-panel-upgrades/",
+    "pool-spa": "https://sparksbyrabbit.com",
+    "landscape-lighting": "https://sparksbyrabbit.com",
+    "ceiling-fan": "https://sparksbyrabbit.com",
+    "rewiring": "https://sparksbyrabbit.com",
+    "troubleshooting": "https://sparksbyrabbit.com",
+    "emergency": "https://sparksbyrabbit.com"
+   },
+   "areas": {
+    "Phoenix": "https://sparksbyrabbit.com",
+    "Scottsdale": "https://sparksbyrabbit.com",
+    "Mesa": "https://sparksbyrabbit.com",
+    "Tempe": "https://sparksbyrabbit.com",
+    "Chandler": "https://sparksbyrabbit.com",
+    "Gilbert": "https://sparksbyrabbit.com",
+    "Glendale": "https://sparksbyrabbit.com/service-area/",
+    "Peoria": "https://sparksbyrabbit.com/service-area/",
+    "Surprise": "https://sparksbyrabbit.com/service-area/",
+    "Goodyear": "https://sparksbyrabbit.com/service-area/",
+    "Avondale": "https://sparksbyrabbit.com/service-area/",
+    "Queen Creek": "https://sparksbyrabbit.com/service-area/",
+    "San Tan Valley": "https://sparksbyrabbit.com/service-area/",
+    "Cave Creek": "https://sparksbyrabbit.com",
+    "Fountain Hills": "https://sparksbyrabbit.com",
+    "Paradise Valley": "https://sparksbyrabbit.com",
+    "Sun City": "https://sparksbyrabbit.com/service-area/",
+    "Ahwatukee": "https://sparksbyrabbit.com/service-area/"
+   }
+  },
+  "vsxb7yf1k2xdcae": {
+   "services": {
+    "ev-charger": "https://pickpower.com",
+    "panel-upgrade": "https://pickpower.com"
+   },
+   "areas": {}
+  },
+  "w809ce9kps9e8rr": {
+   "services": {
+    "panel-upgrade": "https://smartwayelectric.com/services/",
+    "rewiring": "https://smartwayelectric.com",
+    "commercial": "https://smartwayelectric.com"
+   },
+   "areas": {}
+  },
+  "wdw531frj09tbt3": {
+   "services": {
+    "ev-charger": "https://www.dobisenergy.com",
+    "panel-upgrade": "https://www.dobisenergy.com"
+   },
+   "areas": {}
+  },
+  "xeoev65wu0aewop": {
+   "services": {
+    "ev-charger": "https://sureconnectionsaz.com",
+    "panel-upgrade": "https://sureconnectionsaz.com",
+    "surge-protection": "https://sureconnectionsaz.com",
+    "pool-spa": "https://sureconnectionsaz.com/services",
+    "landscape-lighting": "https://sureconnectionsaz.com",
+    "ceiling-fan": "https://sureconnectionsaz.com/services",
+    "troubleshooting": "https://sureconnectionsaz.com"
+   },
+   "areas": {
+    "Phoenix": "https://sureconnectionsaz.com",
+    "Glendale": "https://sureconnectionsaz.com",
+    "Peoria": "https://sureconnectionsaz.com",
+    "Surprise": "https://sureconnectionsaz.com",
+    "Goodyear": "https://sureconnectionsaz.com",
+    "Avondale": "https://sureconnectionsaz.com",
+    "Buckeye": "https://sureconnectionsaz.com",
+    "Sun City": "https://sureconnectionsaz.com",
+    "Litchfield Park": "https://sureconnectionsaz.com"
+   }
+  },
+  "xi8mjzs7cyd5j7h": {
+   "services": {
+    "ev-charger": "https://www.leapfrogelectrical.com",
+    "panel-upgrade": "https://www.leapfrogelectrical.com",
+    "surge-protection": "https://www.leapfrogelectrical.com",
+    "ceiling-fan": "https://www.leapfrogelectrical.com/about-us/",
+    "rewiring": "https://www.leapfrogelectrical.com",
+    "troubleshooting": "https://www.leapfrogelectrical.com",
+    "emergency": "https://www.leapfrogelectrical.com/services/commercial-electrician-in-tempe-az/",
+    "commercial": "https://www.leapfrogelectrical.com"
+   },
+   "areas": {
+    "Phoenix": "https://www.leapfrogelectrical.com/about-us/",
+    "Scottsdale": "https://www.leapfrogelectrical.com",
+    "Mesa": "https://www.leapfrogelectrical.com",
+    "Tempe": "https://www.leapfrogelectrical.com",
+    "Chandler": "https://www.leapfrogelectrical.com",
+    "Gilbert": "https://www.leapfrogelectrical.com",
+    "Peoria": "https://www.leapfrogelectrical.com/about-us/",
+    "Buckeye": "https://www.leapfrogelectrical.com/about-us/",
+    "Queen Creek": "https://www.leapfrogelectrical.com/about-us/",
+    "San Tan Valley": "https://www.leapfrogelectrical.com/about-us/",
+    "Cave Creek": "https://www.leapfrogelectrical.com/about-us/",
+    "Fountain Hills": "https://www.leapfrogelectrical.com/about-us/",
+    "Paradise Valley": "https://www.leapfrogelectrical.com",
+    "Apache Junction": "https://www.leapfrogelectrical.com/about-us/"
+   }
+  },
+  "y1vvnsn52ebv8x4": {
+   "services": {
+    "panel-upgrade": "https://ruofelectric.com",
+    "generator": "https://ruofelectric.com",
+    "commercial": "https://ruofelectric.com"
+   },
+   "areas": {}
+  },
+  "yhz6oyebr3lq4er": {
+   "services": {
+    "generator": "https://z1electricalsolutions.com",
+    "troubleshooting": "https://z1electricalsolutions.com",
+    "commercial": "https://z1electricalsolutions.com"
+   },
+   "areas": {}
+  }
+ }
+}

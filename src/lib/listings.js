@@ -7,6 +7,7 @@
  * unpublished ones included, to the browser.
  */
 import data from '../data/listings.json';
+import advertised from '../data/company-services.json';
 import { sortByTier, tierOf } from './plans.js';
 
 /** @type {Record<string, any>[]} */
@@ -70,20 +71,74 @@ export async function getResidentialElectricians() {
     );
 }
 
+/** When the companies' websites were last read for services and areas. */
+export const SERVICES_CHECKED = advertised.checked;
+
+/**
+ * What a company's own website says it does and where it says it works, each
+ * with the page that says so. Empty objects when we have nothing on file.
+ *
+ * @returns {{ services: Record<string, string>, areas: Record<string, string> }}
+ */
+export function getAdvertised(id) {
+    /** @type {Record<string, any>} */
+    const companies = advertised.companies;
+    return companies[id] ?? { services: {}, areas: {} };
+}
+
+/**
+ * Published listings whose website advertises a service, paid first.
+ * @returns {Record<string, any>[]}
+ */
+export function getByService(key) {
+    return RANKED.filter((r) => key in getAdvertised(r.id).services);
+}
+
+/**
+ * Published listings based elsewhere whose website names a city as a service area.
+ * @returns {Record<string, any>[]}
+ */
+export function getServingCity(city) {
+    return RANKED.filter((r) => r.city !== city && city in getAdvertised(r.id).areas);
+}
+
+const hash = (s) => {
+    let h = 2166136261;
+    for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    // Final mix, so ids that share a seed prefix still spread out.
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    return (h ^ (h >>> 13)) >>> 0;
+};
+
+/**
+ * A few listings to show beside an article. Paid ones come first; the rest are
+ * in an order that is fixed per page but differs between pages, so free
+ * listings share the exposure instead of the letter A getting all of it.
+ *
+ * @param {Record<string, any>[]} items
+ * @param {string} seed
+ * @returns {Record<string, any>[]}
+ */
+export function pickListings(items, seed, limit = 3) {
+    const mixed = [...items].sort((a, b) => hash(seed + a.id) - hash(seed + b.id));
+    return sortByTier(mixed).slice(0, limit);
+}
+
 /** Listings on the Featured plan (or with the older `featured` flag), A–Z. */
 export async function getFeatured({ limit = 1 } = {}) {
     return LIVE.filter((r) => tierOf(r) === 'featured').slice(0, limit);
 }
 
 /**
- * The City Sponsor for one city (Phoenix → the homepage card), or [].
+ * The City Sponsor for one city (Phoenix → the homepage card), or []. A company
+ * can sponsor a city it isn't based in: set `sponsorCity` on its listing.
  *
  * With no Phoenix sponsor, the homepage falls back to the first listing that
  * has only the original `featured` flag. A listing with an explicit
  * `plan: "featured"` doesn't qualify: that plan doesn't include the card.
  */
 export async function getSponsor({ city = 'Phoenix' } = {}) {
-    const sponsor = LIVE.find((r) => r.city === city && tierOf(r) === 'sponsor');
+    const sponsor = LIVE.find((r) => (r.sponsorCity || r.city) === city && tierOf(r) === 'sponsor');
     if (sponsor) return [sponsor];
     if (city !== 'Phoenix') return [];
     return LIVE.filter((r) => r.featured === true && !r.plan).slice(0, 1);

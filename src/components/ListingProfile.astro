@@ -4,7 +4,8 @@ import RatingStars from '@components/RatingStars.astro';
 import LicenseBadge from '@components/LicenseBadge.astro';
 import Section from '@components/Section.astro';
 import ListingRow from '@components/ListingRow.astro';
-import { getElectricians } from '@lib/pocketbase';
+import { getElectricians, getAdvertised, SERVICES_CHECKED } from '@lib/pocketbase';
+import { SERVICES, OTHER_SERVICES } from '@lib/services';
 import { toSlug } from '@lib/slug';
 import { isPaid, FEATURED_PRICE } from '@lib/plans';
 import { CITIES } from '@lib/cities';
@@ -44,6 +45,20 @@ const mapsHref = streetLine
       `${company.companyName} ${streetLine}`
     )}`
   : null;
+
+// What the company's own website says, with the page that says it.
+const advertised = getAdvertised(company.id);
+const services = [
+  ...SERVICES.map((s) => ({ key: s.key, label: s.work, href: `/services/${s.slug}` })),
+  ...Object.entries(OTHER_SERVICES).map(([key, s]) => ({ key, ...s })),
+].filter((s) => s.key in advertised.services);
+const areas = Object.keys(advertised.areas).map((name) => ({
+  name,
+  hub: name === 'Phoenix' ? '/' : CITIES.find((c) => c.name === name)?.slug,
+}));
+const checkedOn = new Date(SERVICES_CHECKED).toLocaleDateString('en-us', {
+  year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+});
 
 const rating = sourcedRating(company);
 
@@ -106,7 +121,10 @@ const jsonLd = {
         },
       }
     : {}),
-  areaServed: { '@type': 'City', name: cityName },
+  areaServed: [...new Set([cityName, ...areas.map((a) => a.name)])].map((name) => ({
+    '@type': 'City',
+    name,
+  })),
   ...(company.licenseNumber && {
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
@@ -148,7 +166,9 @@ const facts1 = [
 ].filter(Boolean).join(' · ');
 // `seoTitle` / `seoDescription` are optional per-listing overrides in
 // listings.json. Every other profile uses the generated text.
-const title = company.seoTitle || `${company.companyName} — Electrician in ${cityName}, AZ`;
+const title =
+  company.seoTitle ||
+  `${company.companyName}, ${cityName} AZ — ${company.licenseNumber ? 'Phone & AZ ROC License' : 'Phone & Details'}`;
 const description = company.seoDescription
   ? company.seoDescription
   : company.body
@@ -337,6 +357,43 @@ const description = company.seoDescription
             }
           </dl>
         </section>
+
+        {
+          (services.length > 0 || areas.length > 0) && (
+            <section class='mt-12'>
+              <Section label='Services and areas' />
+              {services.length > 0 && (
+                <ul class='mt-5 flex flex-wrap gap-2'>
+                  {services.map((s) => (
+                    <li>
+                      <a href={s.href} class='inline-block rounded-full border border-rule bg-surface px-3.5 py-2 text-sm text-navy transition-colors first-letter:uppercase hover:border-navy'>
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {areas.length > 0 && (
+                <p class='mt-5 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+                  Says it serves{' '}
+                  {areas.map((a, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      {a.hub ? (
+                        <a href={a.hub === '/' ? '/' : `/electricians/${a.hub}`} class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'>{a.name}</a>
+                      ) : (
+                        a.name
+                      )}
+                    </>
+                  ))}.
+                </p>
+              )}
+              <p class='mt-4 text-sm text-ink-soft'>
+                From the company’s own website, checked {checkedOn}. Call to confirm.
+              </p>
+            </section>
+          )
+        }
 
         {
           nearby.length > 0 && (

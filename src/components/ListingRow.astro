@@ -8,9 +8,11 @@ interface Props {
   company: Record<string, any>;
   /** 1-based position in the visible list, shown in the rule margin. */
   index?: number;
+  /** Cities for the client-side filter on service pages. */
+  cities?: string[];
 }
 
-const { company, index } = Astro.props;
+const { company, index, cities } = Astro.props;
 
 const href = profileUrl(company);
 const paid = isPaid(company);
@@ -32,6 +34,7 @@ const delay = `${Math.min((index ?? 0) * 35, 420)}ms`;
     paid && 'border-l-2 border-l-flame bg-flame-soft/40 pl-3 sm:pl-4',
   ]}
   style={`animation-delay: ${delay}`}
+  data-cities={cities?.join('|')}
 >
   <div class='flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:gap-6'>
     {

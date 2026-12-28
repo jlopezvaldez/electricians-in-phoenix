@@ -10,5 +10,10 @@ export {
     getSponsor,
     getAllLiveListings,
     getElectricianById,
+    getAdvertised,
+    getByService,
+    getServingCity,
+    pickListings,
+    SERVICES_CHECKED,
 } from './listings.js';
 export { createElectricians } from './submissions.js';

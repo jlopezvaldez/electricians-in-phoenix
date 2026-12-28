@@ -5,6 +5,7 @@ import 'dotenv/config';
 
 import sitemap from "@astrojs/sitemap";
 import { CITIES } from './src/lib/cities.js';
+import { servicePaths } from './src/lib/services.js';
 
 const SITE = 'https://electriciansinphoenix.com/';
 
@@ -24,6 +25,7 @@ const SSR_PAGES = [
   'privacy',
   'terms',
   ...CITIES.map((c) => `electricians/${c.slug}`),
+  ...servicePaths.map((p) => p.slice(1)),
 ];
 const customPages = SSR_PAGES.map((p) => `${SITE}${p}`);
 const ssrWithSlash = new Set(SSR_PAGES.map((p) => `${SITE}${p}/`));

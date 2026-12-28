@@ -2,13 +2,20 @@
 import Layout from '@layouts/Layout.astro';
 import DirectoryResults from '@components/DirectoryResults.astro';
 import Section from '@components/Section.astro';
-import { getSponsor } from '@lib/pocketbase';
+import ListingRow from '@components/ListingRow.astro';
+import { getSponsor, getServingCity } from '@lib/pocketbase';
+import { SERVICES } from '@lib/services';
 import { CITIES } from '@lib/cities';
 import { FEATURED_PRICE, SPONSOR_PRICE } from '@lib/plans';
 import { pageUrl, seriesLinks, itemListJsonLd } from '@lib/directory';
 
 interface Props {
-  city: (typeof CITIES)[number];
+  city: (typeof CITIES)[number] & {
+    gov?: string;
+    county?: string;
+    utility?: string;
+    permit?: { text: string; href: string };
+  };
   basePath: string;
   items: Record<string, any>[];
   page: number;
@@ -21,6 +28,11 @@ const { city, basePath, items, page, totalItems, totalPages, limit: LIMIT } = As
 
 // One paid City Sponsor per hub, shown above the list on page 1 only.
 const featured = page > 1 ? [] : await getSponsor({ city: city.name });
+
+// Based elsewhere, but their own website names this city. Page 1 only.
+const serving =
+  page > 1 ? [] : getServingCity(city.name).filter((c) => !featured.some((f) => f.id === c.id));
+const gov = city.gov ?? `City of ${city.name}`;
 
 const results = {
   items,
@@ -68,7 +80,7 @@ const faqs = [
   },
   {
     q: `Do I need a permit for electrical work in ${city.name}?`,
-    a: `Permits for a ${city.name} address go through the City of ${city.name}'s building department, not Phoenix. New circuits, panel upgrades, and EV charger circuits usually need one, and swapping a fixture or outlet for the same type usually doesn't. Each city sets its own rules, so confirm with ${city.name} before work starts.`,
+    a: `Permits for a ${city.name} address go through the ${gov}'s building department, not Phoenix. New circuits, panel upgrades, and EV charger circuits usually need one, and swapping a fixture or outlet for the same type usually doesn't. Each city sets its own rules, so confirm with ${city.name} before work starts.`,
     link: { href: '/blog/phoenix-electrical-permit-rules/', text: 'How the rules work in Phoenix' },
   },
   {
@@ -89,8 +101,8 @@ const faqLd = {
 };
 
 const itemList =
-  items.length > 0
-    ? itemListJsonLd(items, {
+  items.length + serving.length > 0
+    ? itemListJsonLd([...items, ...serving], {
         origin,
         name: `Electricians in ${city.name}, AZ`,
         page,
@@ -149,20 +161,46 @@ const nearby = city.nearby.flatMap((s) => {
       {city.intro}
     </p>
     <p class='mt-4 font-mono text-xs uppercase tracking-label text-ink-faint'>
-      {`${totalItems} ${totalItems === 1 ? 'company' : 'companies'} listed · `}
+      {[
+        totalItems > 0 && `${totalItems} based here`,
+        serving.length > 0 && `${serving.length} ${totalItems > 0 ? 'more ' : ''}serve ${city.name}`,
+      ].filter(Boolean).join(' · ')}
+      {' · '}
       <a href='/' class='text-flame hover:underline'>search the full Valley directory →</a>
     </p>
   </section>
 
   <div id='electrician-results' class='pb-8'>
-    <DirectoryResults {...results} />
+    {(totalItems > 0 || featured.length > 0) && <DirectoryResults {...results} />}
   </div>
+
+  {serving.length > 0 && (
+    <section class='pb-8 pt-6'>
+      <Section label={`Also serve ${city.name}`} meta={`${serving.length} companies`} />
+      <p class='mt-4 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+        Based elsewhere in the Valley, but their own website names {city.name} as
+        a service area.
+      </p>
+      <ol class='mt-2'>
+        {serving.map((company) => <ListingRow company={company} />)}
+      </ol>
+    </section>
+  )}
+
+  <section class='mt-8'>
+    <Section label='Browse by service' />
+    <ul class='mt-5 flex flex-wrap gap-3'>
+      {SERVICES.map((s) => (
+        <li><a href={`/services/${s.slug}`} class='btn-ghost'>{s.name}</a></li>
+      ))}
+    </ul>
+  </section>
 
   <section class='mt-16'>
     <Section label={`Getting electrical work done in ${city.name}`} />
     <div class='mt-6 max-w-reading space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
       <p>
-        {city.name} is in Maricopa County, so electrical contractors here are
+        {city.name} is {city.county ?? 'in Maricopa County'}, so electrical contractors here are
         licensed by the Arizona Registrar of Contractors (AZ ROC) and permits
         are pulled through the {city.name} building department. Before you
         hire, check the license is current and matches the work — R-11 for
@@ -175,9 +213,18 @@ const nearby = city.nearby.flatMap((s) => {
           >AZ ROC register</a
         >. Where we have a license number on file it's shown on the listing.
       </p>
+      {(city.utility || city.permit) && (
+        <p>
+          {city.utility}{' '}
+          {city.permit && (
+            <a href={city.permit.href} rel='nofollow noopener' target='_blank' class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'>
+              {city.permit.text}
+            </a>
+          )}
+        </p>
+      )}
       <p>
-        Companies on this page list a {city.name} address. Areas covered
-        include {city.districts.join(', ')}, and ZIP codes{' '}
+        {city.name} areas include {city.districts.join(', ')}, in ZIP codes{' '}
         {city.zips.join(', ')}. Many electricians based in Phoenix and the
         surrounding suburbs also serve {city.name} — the{' '}
         <a

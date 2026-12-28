@@ -1,10 +1,13 @@
 ---
+import { CITIES } from '@lib/cities';
+
 const columns = [
   {
     title: 'Directory',
     rows: [
       { title: 'Browse electricians', url: '/' },
       { title: 'Residential electricians', url: '/residential-electrician-phoenix' },
+      { title: 'Electricians by service', url: '/services' },
       { title: 'Add your company', url: '/submit' },
       { title: 'Get Featured — pricing', url: '/advertise' },
     ],
@@ -59,15 +62,9 @@ const columns = [
 // Cities with their own hub page; the rest render as plain text.
 const cityAreas = [
   { name: 'Phoenix', url: '/' },
-  { name: 'Scottsdale', url: '/electricians/scottsdale' },
-  { name: 'Mesa', url: '/electricians/mesa' },
-  { name: 'Tempe', url: '/electricians/tempe' },
-  { name: 'Chandler', url: '/electricians/chandler' },
-  { name: 'Gilbert', url: '/electricians/gilbert' },
-  { name: 'Glendale', url: '/electricians/glendale' },
-  { name: 'Peoria', url: '/electricians/peoria' },
+  ...CITIES.map((c) => ({ name: c.name, url: `/electricians/${c.slug}` })),
 ];
-const moreAreas = ['Surprise', 'Avondale', 'Goodyear', 'Buckeye'];
+const moreAreas = ['Avondale'];
 
 const year = new Date().getFullYear();
 ---

@@ -1,0 +1,67 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Section from '@components/Section.astro';
+import { SERVICES } from '@lib/services';
+import { getByService, SERVICES_CHECKED } from '@lib/pocketbase';
+
+const checked = new Date(SERVICES_CHECKED).toLocaleDateString('en-us', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
+const emergency = getByService('emergency').length;
+const linkClass =
+  'text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy';
+---
+
+<Layout
+  title='Find a Phoenix Electrician by Service'
+  description='Phoenix electricians sorted by the work they advertise: EV chargers, panel upgrades, repairs, generators, pools, rewiring, fans, lighting, and commercial.'
+  canonical='/services'
+>
+  <section class='pb-10 pt-14'>
+    <p class='label'>Phoenix metro · By type of work</p>
+    <h1 class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'>
+      Find a Phoenix electrician by service
+    </h1>
+    <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
+      Not every electrician does every job. Pick the work you need and see the
+      companies that advertise it, with their direct phone numbers.
+    </p>
+  </section>
+
+  <ul class='grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+    {SERVICES.map((s) => (
+      <li>
+        <a href={`/services/${s.slug}`} class='block h-full rounded-xl border border-rule px-4 py-4 transition-colors hover:border-flame hover:bg-surface'>
+          <span class='font-display text-lg font-bold tracking-tight'>{s.name}</span>
+          <span class='mt-1 block font-mono text-[0.6875rem] uppercase tracking-label text-ink-faint'>
+            {getByService(s.key).length} companies
+          </span>
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href='/emergency-electrician-phoenix' class='block h-full rounded-xl border border-flame/40 bg-flame-soft px-4 py-4 transition-colors hover:border-flame'>
+        <span class='font-display text-lg font-bold tracking-tight text-flame-deep'>Emergency electricians</span>
+        <span class='mt-1 block font-mono text-[0.6875rem] uppercase tracking-label text-ink-faint'>{emergency} companies</span>
+      </a>
+    </li>
+  </ul>
+
+  <section class='mt-14 pb-8'>
+    <Section label='How companies get on these pages' />
+    <div class='mt-6 max-w-reading space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft'>
+      <p>
+        We read each listed company’s own website and recorded the services it
+        advertises, along with the page that says so. Last checked {checked}.
+        If a site doesn’t mention a service, or we couldn’t open it, the
+        company isn’t on that page. It may still do the work, so
+        {' '}<a href='/' class={linkClass}>the full directory</a> is worth a look too.
+      </p>
+      <p>
+        Advertising a service isn’t proof of skill or licensing. Check the
+        license before you hire:
+        {' '}<a href='/blog/how-to-check-an-az-roc-license/' class={linkClass}>how to look up an AZ ROC number</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

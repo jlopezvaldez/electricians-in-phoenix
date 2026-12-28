@@ -1,9 +1,11 @@
 ---
 import Layout from './Layout.astro';
+import GuideListings from '@components/GuideListings.astro';
 import { CITIES } from '@lib/cities';
 import { FEATURED_PRICE } from '@lib/plans';
 
 interface Props {
+  slug: string;
   title: string;
   description?: string;
   summary?: string;
@@ -15,6 +17,7 @@ interface Props {
 }
 
 const {
+  slug,
   title,
   description,
   summary,
@@ -140,6 +143,8 @@ const jsonLd = {
     <div id='markdown' class='mt-12 max-w-reading'>
       <slot />
     </div>
+
+    <GuideListings slug={slug} />
 
     {
       faqs.length > 0 && (

@@ -22,6 +22,7 @@ const related = (await getEntries(post.data.related ?? [])).map((r) => ({
 ---
 
 <MarkDownLayout
+  slug={post.slug}
   title={post.data.title}
   description={post.data.description}
   summary={post.data.summary}

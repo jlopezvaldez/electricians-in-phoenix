@@ -7,6 +7,8 @@ import {
   PLANS,
   PHOENIX_SPONSOR_PRICE,
   CONTACT_EMAIL,
+  FOUNDING,
+  foundingHref,
   checkoutHref,
   isStripe,
   VENMO_HANDLE,
@@ -35,7 +37,7 @@ const allConfigured = payOptions.every((o) => o.detail) && payLinks.length === 2
 const included = [
   {
     title: 'A higher spot in the list',
-    text: 'Featured listings sort above every free listing on the Phoenix directory, on your city page, and in search results here.',
+    text: 'Featured listings sort above every free listing on the Phoenix directory, your city page, service pages, and in search results here.',
   },
   {
     title: 'A visible label',
@@ -61,12 +63,20 @@ const jobs = [
 
 const faqs = [
   {
+    q: 'How does the founding offer work?',
+    a: `The first ${FOUNDING.spots} licensed companies to email us get Featured free for ${FOUNDING.freeDays} days. We don't take a card. Before it ends we'll send you what we measured: views of your profile, and taps on your phone number and website link. If you want to stay Featured it's $${featuredPlan.price} a month. If not, you keep your free listing.`,
+  },
+  {
+    q: 'How much traffic does the site get?',
+    a: 'Not much yet, and we would rather say so. We are building it with service pages, city pages, and guides. Ask us and we will send you the current Google Search Console numbers.',
+  },
+  {
     q: 'What exactly does Featured change?',
-    a: `Your listing gets a “Featured” badge and is sorted above every free listing on your city page, the Phoenix directory, and in search results. Your profile page also drops the “other electricians nearby” list that free profiles show. It costs $${featuredPlan.price} a month.`,
+    a: `Your listing gets a “Featured” badge and is sorted above every free listing on your city page, service pages, the Phoenix directory, and in search results. Your profile page also drops the “other electricians nearby” list that free profiles show. It costs $${featuredPlan.price} a month.`,
   },
   {
     q: 'How is City Sponsor different?',
-    a: `A City Sponsor gets the large card at the very top of one city page — Mesa, Scottsdale, Tempe, Chandler, Gilbert, Glendale, or Peoria — for $${sponsorPlan.price} a month, and includes everything in Featured. There is one sponsor per city. The Phoenix sponsor holds the homepage card for $${PHOENIX_SPONSOR_PRICE} a month.`,
+    a: `A City Sponsor gets the large card at the very top of one city page (${CITIES.map((c) => c.name).join(', ')}) for $${sponsorPlan.price} a month, and includes everything in Featured. There is one sponsor per city. The Phoenix sponsor holds the homepage card for $${PHOENIX_SPONSOR_PRICE} a month.`,
   },
   {
     q: 'Does paying change my rating?',
@@ -142,7 +152,7 @@ const serviceLd = {
 ---
 
 <Layout
-  title={`Advertise Your Phoenix Electrical Company — From $${featuredPlan.price}/mo`}
+  title='Advertise Your Phoenix Electrical Company'
   description={`List your electrical company free, or get Featured above every free listing for $${featuredPlan.price}/mo. One City Sponsor per city. Calls go straight to you — no lead fees, no contract.`}
   canonical='/advertise'
 >
@@ -162,25 +172,25 @@ const serviceLd = {
     <h1
       class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.5rem]'
     >
-      One panel upgrade pays for <span class='text-flame'>a year of Featured.</span>
+      Be listed first, <span class='text-flame'>free for {FOUNDING.freeDays} days.</span>
     </h1>
 
     <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>
-      Homeowners land here searching “electrician in Phoenix” and call straight
-      from the list. Featured puts your number above every free listing for
-      ${featuredPlan.price} a month — ${yearOfFeatured} a year, less than the
-      low end of a single 200A panel job in the Valley.
+      We’re a growing directory, and our search traffic is still small. So the
+      first {FOUNDING.spots} companies get Featured free for {FOUNDING.freeDays} days.
+      Keep it for ${featuredPlan.price} a month if it’s worth it to you, or do
+      nothing and go back to your free listing. No card needed.
     </p>
 
     <div class='mt-9 flex flex-wrap items-center gap-3'>
-      <a href={checkoutHref('featured')} data-track='advertise_plan_click' data-plan='featured' class='btn-flame py-3 text-base'>
-        Get Featured — ${featuredPlan.price}/mo
+      <a href={foundingHref()} data-track='advertise_plan_click' data-plan='founding' class='btn-flame py-3 text-base'>
+        Claim a founding spot
       </a>
       <a href='#plans' class='btn-ghost py-3'>Compare plans</a>
     </div>
 
     <p class='mt-5 font-mono text-xs uppercase tracking-label text-ink-faint'>
-      No lead fees · No call tracking · Month to month
+      No lead fees · No tracking numbers · Month to month
       {totalItems > 0 && <> · {totalItems} Valley companies listed</>}
     </p>
   </section>
@@ -417,14 +427,14 @@ const serviceLd = {
   <section class='pb-8'>
     <div class='rounded-2xl border border-rule bg-surface px-6 py-10 text-center sm:px-12'>
       <h2 class='mx-auto max-w-xl font-display text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl'>
-        Homeowners call the first licensed number they trust.
+        Try the top spot before you pay for it.
       </h2>
       <p class='mx-auto mt-4 max-w-reading text-[0.9375rem] text-ink-soft'>
-        Make it yours for ${featuredPlan.price} a month. Questions first? Email{' '}
+        {FOUNDING.freeDays} days free for the first {FOUNDING.spots} companies, then ${featuredPlan.price} a month if you stay. Questions first? Email{' '}
         <a href={`mailto:${CONTACT_EMAIL}`} class='text-navy underline underline-offset-4'>{CONTACT_EMAIL}</a>.
       </p>
       <div class='mt-8 flex flex-wrap items-center justify-center gap-3'>
-        <a href={checkoutHref('featured')} data-track='advertise_plan_click' data-plan='featured' class='btn-flame'>Get Featured</a>
+        <a href={foundingHref()} data-track='advertise_plan_click' data-plan='founding' class='btn-flame'>Claim a founding spot</a>
         <a href={checkoutHref('sponsor')} data-track='advertise_plan_click' data-plan='sponsor' class='btn-ghost'>Ask about City Sponsor</a>
         <a href='/submit' class='btn-ghost'>Just list me free</a>
       </div>

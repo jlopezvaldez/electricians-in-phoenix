@@ -5,9 +5,10 @@ import DirectoryResults from '@components/DirectoryResults.astro';
 import ListingRows from '@components/ListingRows.astro';
 import NotFound from '@components/NotFound.astro';
 import Section from '@components/Section.astro';
-import { getElectricians, getSponsor } from '@lib/pocketbase';
+import { getElectricians, getSponsor, getByService } from '@lib/pocketbase';
 import { pageUrl, seriesLinks, itemListJsonLd } from '@lib/directory';
 import { CITIES } from '@lib/cities';
+import { SERVICES } from '@lib/services';
 import { FEATURED_PRICE } from '@lib/plans';
 
 // Visible on the page and mirrored into FAQPage JSON-LD below — keep them in
@@ -192,6 +193,25 @@ const faqLd = {
             before you call.
           </p>
         </div>
+      </section>
+
+      <section class='mt-14'>
+        <Section label='Electricians by service' />
+        <ul class='mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
+          {SERVICES.map((s) => (
+            <li>
+              <a
+                href={`/services/${s.slug}`}
+                class='block h-full rounded-xl border border-rule px-4 py-3 transition-colors hover:border-flame hover:bg-surface'
+              >
+                <span class='font-display font-bold tracking-tight'>{s.name}</span>
+                <span class='mt-1 block font-mono text-[0.6875rem] uppercase tracking-label text-ink-faint'>
+                  {getByService(s.key).length} companies
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section class='mt-14'>

@@ -48,7 +48,7 @@ export const PLANS = [
     features: [
       'Everything in Basic',
       '“Featured” badge on every row you appear in',
-      'Sorted above all Basic listings on your city page and in search',
+      'Sorted above all Basic listings on your city page, service pages, and in search',
       'No competitor listings on your profile page — Basic profiles show “other electricians nearby”',
       'Month to month, cancel by email',
     ],
@@ -71,6 +71,17 @@ export const PLANS = [
 ];
 
 export const PHOENIX_SPONSOR_PRICE = 249;
+
+/** Launch offer on /advertise. Set `spots` to 0 to take it down. */
+export const FOUNDING = { spots: 10, freeDays: 60 };
+
+export function foundingHref() {
+  const body = [
+    'I want a founding Featured spot.', '',
+    'Company name:', 'Phone:', 'Website:', 'City:', 'AZ ROC license #:',
+  ].join('\n');
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Founding Featured spot — Electricians in Phoenix')}&body=${encodeURIComponent(body)}`;
+}
 export const FEATURED_PRICE = PLANS.find((p) => p.id === 'featured').price;
 export const SPONSOR_PRICE = PLANS.find((p) => p.id === 'sponsor').price;
 // Also printed in public/llms.txt — update it when prices change.

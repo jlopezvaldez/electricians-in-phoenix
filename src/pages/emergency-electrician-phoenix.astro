@@ -2,11 +2,15 @@
 import Layout from '@layouts/Layout.astro';
 import Section from '@components/Section.astro';
 import ListingRow from '@components/ListingRow.astro';
-import { getElectricians } from '@lib/pocketbase';
+import { getElectricians, getByService, SERVICES_CHECKED } from '@lib/pocketbase';
 import { CITIES } from '@lib/cities';
 
-const PREVIEW = 12;
-const { items, totalItems } = await getElectricians({ page: 1, limit: PREVIEW });
+// Only companies whose own website advertises emergency or 24/7 electrical service.
+const items = getByService('emergency');
+const { totalItems } = await getElectricians({ limit: 1 });
+const checked = new Date(SERVICES_CHECKED).toLocaleDateString('en-us', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
 
 const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
 
@@ -31,7 +35,7 @@ const notEmergency = [
 const faqs = [
   {
     q: 'Do the electricians in this directory offer 24/7 service?',
-    a: 'Some do, some don’t. This is a directory, not a dispatch service, so call and ask about after-hours and weekend availability. Many Valley shops run an on-call line for exactly this.',
+    a: 'Some do. The companies on this page advertise emergency or 24/7 service on their own websites. This is a directory, not a dispatch service, so call and confirm someone can come out now.',
   },
   {
     q: 'What counts as an electrical emergency?',
@@ -69,7 +73,7 @@ const pageLd = {
 ---
 
 <Layout
-  title='Emergency Electrician in Phoenix — 24/7 Urgent Electrical Help'
+  title='Emergency Electricians in Phoenix — Who Advertises 24/7 Service'
   description='Sparks, a burning smell, or sudden power loss? How to tell an electrical emergency from a nuisance, what to do first, and Phoenix electricians to call for after-hours work.'
   canonical='/emergency-electrician-phoenix'
 >
@@ -117,6 +121,39 @@ const pageLd = {
         your property.
       </p>
     </div>
+  </section>
+
+  <section class='pb-12'>
+    <Section
+      label='Phoenix electricians to call'
+      meta={`${items.length} companies`}
+    />
+    <p class='mt-4 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+      Each of these advertises emergency or 24/7 service on its own website, last
+      checked {checked}. Hours vary, so confirm someone can come out now and ask
+      for the after-hours rate.
+    </p>
+    {items.length > 0 && (
+      <ol class='mt-2'>
+        {items.map((company, i) => (
+          <ListingRow company={company} index={i + 1} />
+        ))}
+      </ol>
+    )}
+    <a href='/' class='btn-flame mt-8'>
+      {totalItems > 0 ? `See all ${totalItems} electricians` : 'Browse the directory'}
+    </a>
+    <p class='mt-6 text-sm text-ink-soft'>
+      Outside Phoenix?{' '}
+      {CITIES.map((c, i) => (
+        <>
+          {i > 0 && ' · '}
+          <a href={`/electricians/${c.slug}`} class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'>
+            {c.name}
+          </a>
+        </>
+      ))}
+    </p>
   </section>
 
   <section class='pb-12'>
@@ -181,38 +218,6 @@ const pageLd = {
         Describe what you saw and smelled, and ask for the after-hours rate.
       </li>
     </ol>
-  </section>
-
-  <section class='pb-12'>
-    <Section
-      label='Phoenix electricians to call'
-      meta={totalItems > 0 ? `${totalItems} listed` : undefined}
-    />
-    <p class='mt-4 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
-      A sample from the directory. Not every company runs a 24-hour line, so
-      call and ask about after-hours availability.
-    </p>
-    {items.length > 0 && (
-      <ol class='mt-2'>
-        {items.map((company, i) => (
-          <ListingRow company={company} index={i + 1} />
-        ))}
-      </ol>
-    )}
-    <a href='/' class='btn-flame mt-8'>
-      {totalItems > 0 ? `See all ${totalItems} electricians` : 'Browse the directory'}
-    </a>
-    <p class='mt-6 text-sm text-ink-soft'>
-      Outside Phoenix?{' '}
-      {CITIES.map((c, i) => (
-        <>
-          {i > 0 && ' · '}
-          <a href={`/electricians/${c.slug}`} class='text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy'>
-            {c.name}
-          </a>
-        </>
-      ))}
-    </p>
   </section>
 
   <section class='pb-8'>

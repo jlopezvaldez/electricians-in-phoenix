@@ -1,0 +1,229 @@
+---
+import { getEntries } from 'astro:content';
+import Layout from '@layouts/Layout.astro';
+import NotFound from '@components/NotFound.astro';
+import Section from '@components/Section.astro';
+import ListingRow from '@components/ListingRow.astro';
+import { SERVICES, getService } from '@lib/services';
+import { getByService, getAdvertised, SERVICES_CHECKED } from '@lib/pocketbase';
+import { itemListJsonLd } from '@lib/directory';
+import { FEATURED_PRICE } from '@lib/plans';
+
+const service = getService(Astro.params.service);
+if (!service) Astro.response.status = 404;
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).toString();
+const path = `/services/${service?.slug}`;
+const url = new URL(path, origin).href;
+
+const items = service ? getByService(service.key) : [];
+const rows = items.map((company) => ({
+  company,
+  cities: [...new Set([String(company.city), ...Object.keys(getAdvertised(company.id).areas)])],
+}));
+
+// Only offer a city in the filter when it narrows to a useful list.
+const counts = new Map<string, number>();
+for (const r of rows) for (const c of r.cities) counts.set(c, (counts.get(c) ?? 0) + 1);
+const cityOptions = [...counts].filter(([, n]) => n >= 2).sort(([a], [b]) => a.localeCompare(b));
+
+const guides = service
+  ? (await getEntries(service.guides.map((slug) => ({ collection: 'blog' as const, slug })) as any)).map(
+      (g: any) => ({ title: g.data.title, href: `/blog/${g.slug}/` })
+    )
+  : [];
+
+const checked = new Date(SERVICES_CHECKED).toLocaleDateString('en-us', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+});
+
+// C-11 numbers these companies print on their own websites.
+const c11 = [
+  { id: 'Jessco Electric', number: '170305' },
+  { id: 'Simple Electric', number: '282334' },
+  { id: 'Swain Electric', number: '090437' },
+  { id: 'Warner Electric Service Corporation', number: '187308' },
+];
+
+const description = service
+  ? `${items.length} Phoenix-area companies that advertise ${service.work}. Direct phone numbers, a filter by city, ${service.prices.length ? 'typical prices, ' : ''}and what to ask before you hire.`
+  : undefined;
+
+const graphs = service
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: service.title,
+        description,
+        url,
+        isPartOf: { '@id': `${origin}#website` },
+        about: { '@type': 'Service', serviceType: service.work },
+      },
+      itemListJsonLd(items, { origin, name: service.title, limit: items.length }),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Electricians in Phoenix', item: origin },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: new URL('/services', origin).href },
+          { '@type': 'ListItem', position: 3, name: service.name, item: url },
+        ],
+      },
+    ]
+  : [];
+
+const linkClass =
+  'text-navy underline decoration-rule-strong underline-offset-4 hover:decoration-navy';
+---
+
+{!service && <NotFound />}
+
+{service && (
+  <Layout title={service.title} description={description} canonical={path}>
+    {graphs.map((g) => (
+      <script type='application/ld+json' is:inline set:html={JSON.stringify(g)} />
+    ))}
+
+    <nav class='pt-8' aria-label='Breadcrumb'>
+      <a href='/services' class='inline-flex items-center gap-2 font-mono text-xs uppercase tracking-label text-ink-faint transition-colors hover:text-flame'>
+        <span aria-hidden='true'>←</span> All services
+      </a>
+    </nav>
+
+    <section class='pb-8 pt-6'>
+      <p class='label'>Phoenix metro · {items.length} companies</p>
+      <h1 class='mt-5 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl'>
+        {service.name} in Phoenix
+      </h1>
+      <p class='mt-6 max-w-reading text-lg leading-relaxed text-ink-soft'>{service.intro}</p>
+    </section>
+
+    <section class='pb-8'>
+      <Section label='Companies · A–Z' meta={`${items.length} listed`} />
+      <div id='city-filter' class='mt-5' hidden>
+        <label for='serves' class='field-label'>Show companies that serve</label>
+        <select id='serves' class='field max-w-xs'>
+          <option value=''>Anywhere in the Valley</option>
+          {cityOptions.map(([c, n]) => <option value={c}>{`${c} (${n})`}</option>)}
+        </select>
+        <p id='filter-status' role='status' class='mt-2 text-sm text-ink-soft'></p>
+      </div>
+      <ol id='service-list' class='mt-2'>
+        {rows.map((r, i) => <ListingRow company={r.company} index={i + 1} cities={r.cities} />)}
+      </ol>
+      <p class='mt-5 max-w-reading text-sm leading-relaxed text-ink-soft'>
+        Listed because the company’s own website advertises {service.work}, last
+        checked {checked}. This isn’t a ranking or a recommendation. Companies
+        marked “Featured” paid to appear first.
+      </p>
+    </section>
+
+    {service.c11 && (
+      <section class='mt-8'>
+        <Section label='Commercial license numbers' />
+        <p class='mt-5 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>
+          The license shown on a listing above may be the company’s residential
+          one. These four print a separate C-11 commercial number on their own
+          websites. For anyone else, ask.
+        </p>
+        <ul class='mt-4 max-w-reading divide-y divide-rule border-y border-rule text-[0.9375rem]'>
+          {c11.map((c) => (
+            <li class='flex justify-between gap-4 py-3'>
+              <span>{c.id}</span><span class='font-mono text-ink-soft'>C-11 · ROC {c.number}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class='mt-12'>
+      <Section label='What to ask before you hire' />
+      <dl class='mt-6 divide-y divide-rule border-y border-rule'>
+        {service.ask.map(([q, why]) => (
+          <div class='py-5'>
+            <dt class='font-display text-lg font-bold tracking-tight'>{q}</dt>
+            <dd class='mt-2 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>{why}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class='mt-6 max-w-reading text-[0.9375rem] leading-relaxed text-ink-soft'>{service.before}</p>
+    </section>
+
+    {service.prices.length > 0 && (
+      <section class='mt-12'>
+        <Section label='Typical Phoenix prices' />
+        <table class='mt-6 w-full max-w-reading text-sm'>
+          <caption class='sr-only'>Typical Phoenix prices, 2026</caption>
+          <tbody class='divide-y divide-rule border-y border-rule'>
+            {service.prices.map(([job, range]) => (
+              <tr>
+                <th scope='row' class='py-3 pr-4 text-left font-normal text-ink-soft'>{job}</th>
+                <td class='py-3 text-right font-mono tabular-nums text-ink'>{range}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class='mt-4 max-w-reading text-sm leading-relaxed text-ink-soft'>
+          Our own 2026 ballpark ranges, not quotes.
+          {' '}<a href='/blog/cost-to-hire-an-electrician-in-phoenix/' class={linkClass}>What moves a price up or down</a>
+        </p>
+      </section>
+    )}
+
+    <section class='mt-12'>
+      <Section label='Read first' />
+      <ul class='mt-5 space-y-2.5 text-[0.9375rem]'>
+        {guides.map((g) => <li><a href={g.href} class={linkClass}>{g.title}</a></li>)}
+      </ul>
+    </section>
+
+    <section class='mt-12'>
+      <Section label='Other services' />
+      <ul class='mt-5 flex flex-wrap gap-3'>
+        {SERVICES.filter((s) => s.slug !== service.slug).map((s) => (
+          <li><a href={`/services/${s.slug}`} class='btn-ghost'>{s.name}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <aside class='mt-14 rounded-2xl border border-dashed border-flame/50 bg-flame-soft px-6 py-8 text-center' aria-label='Advertising for contractors'>
+      <p class='font-mono text-[0.6875rem] uppercase tracking-label text-flame-deep'>For contractors</p>
+      <p class='mt-3 font-display text-xl font-bold tracking-tight'>Do this work and not listed here?</p>
+      <p class='mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-soft'>
+        Listing is free. Featured placement is ${FEATURED_PRICE}/mo and always labeled.
+      </p>
+      <div class='mt-5 flex flex-wrap justify-center gap-3'>
+        <a href='/submit' class='btn-flame'>Add your company free</a>
+        <a href='/advertise' class='btn-ghost'>See Featured</a>
+      </div>
+    </aside>
+  </Layout>
+)}
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('#city-filter');
+  const select = document.querySelector<HTMLSelectElement>('#serves');
+  const status = document.querySelector<HTMLElement>('#filter-status');
+  const rows = [...document.querySelectorAll<HTMLElement>('#service-list > li')];
+
+  function apply() {
+    const city = select!.value;
+    let shown = 0;
+    for (const row of rows) {
+      const match = !city || (row.dataset.cities ?? '').split('|').includes(city);
+      row.hidden = !match;
+      if (match) shown += 1;
+    }
+    status!.textContent = city
+      ? `${shown} are based in ${city} or name it as a service area. Others may still travel there, so it’s worth asking.`
+      : '';
+  }
+
+  if (wrap && select && status) {
+    wrap.hidden = false;
+    select.addEventListener('change', apply);
+    // Browsers restore the select on back; keep the list in step with it.
+    window.addEventListener('pageshow', apply);
+  }
+</script>
